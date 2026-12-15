@@ -8,15 +8,15 @@
 <meta property="og:title" content="Disha Somani">
 <meta property="og:description" content="I write the stories behind Indian startups and brands, so people stop scrolling and start reading.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F3F4F6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFC42E'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' font-family='Arial' fill='%2314171F'%3EDS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F5F8FE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F83E3'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' font-family='Arial' fill='%2314171F'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
 <style>
 :root{
-  --ink:#14171F; --paper:#F3F4F6; --white:#FFFFFF; --yellow:#FFC42E; --coral:#FF5A36;
-  --indigo:#2B2FA0; --cream:#FFF3C9; --muted:#565B68; --soft:#C3C7D2;
+  --ink:#17233D; --paper:#F5F8FE; --white:#FFFFFF; --yellow:#4F83E3; --coral:#8BB6F5;
+  --indigo:#244B91; --cream:#EAF2FF; --muted:#5C6B82; --soft:#C9D7EC;
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -34,7 +34,7 @@ a{color:var(--indigo)} a:hover{color:var(--ink)}
 .f-disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
 .mono{font-family:'Space Mono',monospace}
 .ring{display:flex;flex:0 0 auto;border-radius:50%;background:linear-gradient(135deg,var(--yellow),var(--coral))}
-.ring > span{flex:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+.ring > span{flex:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;overflow:hidden}.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .top{display:flex;align-items:center;gap:20px}
 .top .ring{width:104px;height:104px;padding:4px}
 .top .ring > span{background:var(--yellow);border:4px solid var(--paper);font-size:34px;letter-spacing:-.03em}
@@ -49,11 +49,11 @@ h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-si
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{text-decoration:none;font-weight:600;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border:2px solid var(--ink);background:var(--white);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .btn.primary{background:var(--ink);color:var(--yellow)}
-.btn:hover{background:var(--yellow);color:var(--ink)}
+.btn:hover{background:var(--yellow);color:var(--ink);transform:translateY(-2px)}.btn{transition:transform .18s ease,background .18s ease,color .18s ease}
 .hl{display:flex;flex-wrap:wrap;gap:8px 14px}
 .hl a{display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;text-decoration:none;color:var(--ink);font-size:13px}
 .hl .ring{width:64px;height:64px;padding:3px}
-.hl .ring > span{background:var(--white);font-size:22px}
+.hl .ring > span{background:var(--white);font-size:22px}.hl a{transition:transform .18s ease}.hl a:hover{transform:translateY(-4px)}.hl .ring{box-shadow:0 0 0 1px rgba(36,75,145,.12)}
 .post{background:var(--white);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;min-width:0;scroll-margin-top:16px}
 .post-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:2px solid var(--ink)}
 .post-h .ring{width:38px;height:38px;padding:2px}
@@ -177,7 +177,7 @@ function start(){
     }
     return n;
   }
-  function ring(text, cls){ var r = el('span', {class:'ring'}, el('span', {}, text)); return r; }
+  function ring(text, cls, photo){ var inner = photo ? el('img', {src:photo, alt:'Profile photo of ' + P.name, loading:'eager'}) : el('span', {}, text); return el('span', {class:'ring'}, inner); }
   function head(sub, title){
     return el('div', {class:'post-h'}, ring(P.initials),
       el('div', {}, el('b', {}, title || P.name), el('span', {class:'cap-label mono'}, sub)));
@@ -209,7 +209,7 @@ function start(){
   /* ---------- profile ---------- */
   var prof = document.getElementById('profile');
   document.title = P.name;
-  prof.appendChild(el('div', {class:'top'}, ring(P.initials),
+  prof.appendChild(el('div', {class:'top'}, ring(P.initials, '', P.photo),
     el('div', {style:'display:flex;flex-direction:column;gap:2px;min-width:0'}, el('h1', {}, P.name), el('span', {class:'handle mono'}, P.handle))));
   var stats = el('div', {class:'stats'});
   P.stats.forEach(function(s){ stats.appendChild(el('div', {}, el('b', {}, s.n), el('span', {}, s.label))); });
@@ -402,7 +402,7 @@ function start(){
   /* ---------- build the feed in the order given by content.js ---------- */
   var feed = document.getElementById('posts');
   var order = S.sections || ['hire','articles','scripts','brands','praise','legal','writing','documents'];
-  var labels = {hire:['Hire me','H'], articles:['Articles','A'], scripts:['Scripts','S'], brands:['Brands','B'], praise:['Praise','P'], legal:['Legal','L'], agreements:['Contracts','K'], learning:['Learning','C'], writing:['Writing','W'], documents:['CV','D']};
+  var labels = {hire:['Hire me','✦'], articles:['Articles','✎'], scripts:['Scripts','▶'], brands:['Brands','◈'], praise:['Praise','♡'], legal:['Legal','§'], agreements:['Contracts','⌑'], learning:['Learning','✧'], writing:['Writing','☷'], documents:['CV','↓']};
   var hl = el('nav', {class:'hl', 'aria-label':'Jump to a section'});
   order.forEach(function(id){
     var build = B[id] || customBuilder(id);
