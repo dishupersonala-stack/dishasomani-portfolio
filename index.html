@@ -134,7 +134,7 @@ textarea{min-height:130px;resize:vertical}
 </style>
 
 <style id="site-admin-styles">
-#site-admin-entry,#site-admin-tools{position:fixed;right:16px;bottom:16px;z-index:10000}
+#site-admin-tools{right:16px;bottom:16px}\n.sa-inline-edit{display:none!important;margin-left:auto;border:1px solid #355b86!important;background:#e8edf3!important;color:#182230!important;border-radius:999px!important;padding:6px 11px!important;font:700 12px 'Instrument Sans',system-ui,sans-serif!important;cursor:pointer!important}\nbody.sa-admin-active .sa-inline-edit{display:inline-flex!important;align-items:center}\n.sa-media-note{padding:12px;border:1px dashed #8b9bb0;border-radius:8px;background:#fff;color:#526071;font-size:13px}\n#site-admin-entry,#site-admin-tools{position:fixed;right:16px;bottom:16px;z-index:10000}
 #site-admin-entry button,#site-admin-tools button{border:1px solid #182230;border-radius:999px;padding:9px 15px;background:#182230;color:#fff;font:600 13px 'Instrument Sans',system-ui,sans-serif;box-shadow:0 3px 12px #18223030;cursor:pointer}
 #site-admin-tools{display:flex;gap:8px;align-items:center}
 #site-admin-tools button:first-child{background:#355b86}
@@ -632,7 +632,7 @@ function start(){
  const entry=$('site-admin-entry'),tools=$('site-admin-tools'),login=$('site-admin-login'),editor=$('site-admin-editor');
  const loginForm=$('site-admin-login-form'),loginStatus=$('site-admin-login-status');
  const fieldHost=$('site-admin-fields'),status=$('site-admin-status');
- let content=null,active='profile',isAdmin=false;
+ let content=null,active='profile',isAdmin=false,pendingSection='';
  const sections=[
   ['profile','Profile & contact','Your name, profile photo, bio, social links and statistics.'],
   ['hire','Work with me','Your introduction and services.'],
@@ -686,7 +686,21 @@ function start(){
   return result;
  }
  function note(node,message,type){node.textContent=message||'';node.className=type||''}
- function showPrivate(yes){isAdmin=!!yes;entry.hidden=!!yes;tools.hidden=!yes}
+ function showPrivate(yes){isAdmin=!!yes;entry.hidden=!!yes;tools.hidden=!yes;document.body.classList.toggle('sa-admin-active',!!yes);syncInlineEditors()}
+ function syncInlineEditors(){
+  if(!isAdmin)return;
+  document.querySelectorAll('.post').forEach(function(card){
+   if(card.querySelector(':scope > .post-h .sa-inline-edit'))return;
+   const id=card.id;if(!id||!sections.some(x=>x[0]===id))return;
+   const head=card.querySelector(':scope > .post-h');if(!head)return;
+   const b=document.createElement('button');b.type='button';b.className='sa-inline-edit';b.textContent='Edit this section';b.addEventListener('click',function(){openEditorFor(id)});head.append(b);
+  });
+  const profile=document.getElementById('profile');
+  if(profile&&!profile.querySelector('.sa-profile-edit')){const b=document.createElement('button');b.type='button';b.className='btn sa-inline-edit sa-profile-edit';b.textContent='Edit profile';b.style.width='fit-content';b.addEventListener('click',function(){openEditorFor('profile')});profile.append(b)}
+ }
+ function openEditorFor(section){pendingSection=section;openEditor()}
+ const inlineObserver=new MutationObserver(function(){syncInlineEditors()});
+ inlineObserver.observe(document.getElementById('posts'),{childList:true,subtree:true});
  async function verify(){
   const tok=getToken();if(!tok){showPrivate(false);return false}
   try{const me=await request('/api/me');const ok=!!me.user;showPrivate(ok);if(!ok)sessionStorage.removeItem(KEY);return ok}
@@ -720,7 +734,7 @@ function start(){
   try{if(tok)await fetch(API+'/api/logout',{method:'POST',headers:{'Authorization':'Bearer '+tok},credentials:'include'})}catch(_){}
   closeDialog(editor);note(loginStatus,'You have signed out.');
  });
- $('site-admin-edit').addEventListener('click',openEditor);
+ $('site-admin-edit').addEventListener('click',function(){openEditorFor('profile')});
  $('site-admin-close').addEventListener('click',()=>closeDialog(editor));
  editor.addEventListener('click',e=>{if(e.target===editor)closeDialog(editor)});
  async function openEditor(){
@@ -730,7 +744,7 @@ function start(){
    const r=await request('/api/content');
    content=r.initialized&&r.content?r.content:JSON.parse(JSON.stringify(window.SITE||{}));
    if(!content.profile)throw new Error('The portfolio content could not be loaded.');
-   active='profile';buildNav();render();
+   active=pendingSection||'profile';pendingSection='';buildNav();render();
    note(status,'Loaded. Changes are private until you save.','success');openDialog(editor);
   }catch(err){note(status,err.message,'error')}
  }
