@@ -872,7 +872,8 @@ function start(){
   const meta=sections.find(x=>x[0]===active);$('site-admin-section-title').textContent=meta?meta[1]:active;
   $('site-admin-section-help').textContent=meta?meta[2]:'Edit this part of your portfolio.';
   fieldHost.replaceChildren();
-  if(active==='media'){renderMedia();return}\n    if(active==='settings'){
+  if(active==='media'){renderMedia();return}
+    if(active==='settings'){
    ['consultancyName','sections','scriptsCaption','praiseCaption','sheetCsvUrl','chatTawk'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(content,k))renderValue(content[k],[k],k,fieldHost)});
   }else if(active==='cv'){
    if(content.cv)renderValue(content.cv,['cv'],'CV & download link',fieldHost);
