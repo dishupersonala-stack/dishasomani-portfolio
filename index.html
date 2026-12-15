@@ -430,6 +430,7 @@ function start(){
   var legalBtn = document.getElementById('legal-mode');
   var modeNote = document.getElementById('mode-note');
   var legalSections = {legal:1, agreements:1, learning:1};
+  var sharedSections = {documents:1};
   function setPortfolioMode(mode){
     var legal = mode === 'legal';
     creativeBtn.setAttribute('aria-pressed', legal ? 'false' : 'true');
@@ -439,11 +440,11 @@ function start(){
       : 'Stories, content, brands, campaigns and creative work.';
     [].forEach.call(feed.children, function(node){
       var id = node.id || '';
-      node.hidden = legal ? !legalSections[id] : !!legalSections[id];
+      node.hidden = legal ? !(legalSections[id] || sharedSections[id]) : !!legalSections[id];
     });
     [].forEach.call(hl.children, function(link){
       var id = (link.getAttribute('href') || '').slice(1);
-      link.hidden = legal ? !legalSections[id] : !!legalSections[id];
+      link.hidden = legal ? !(legalSections[id] || sharedSections[id]) : !!legalSections[id];
     });
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, '', legal ? '#law-legal' : '#creative-business');
