@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F4F6">
+<title>Admin sign in | Disha Somani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14171F;--paper:#F3F4F6;--yellow:#FFC42E;--muted:#565B68;--white:#fff;--indigo:#2B2FA0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,460px);background:var(--white);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(24px,6vw,42px)}
+.mark{width:54px;height:54px;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font:800 21px 'Bricolage Grotesque',sans-serif;margin-bottom:28px}
+.eyebrow{font:700 11px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--indigo)}
+h1{font:800 clamp(34px,8vw,48px)/.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:10px 0 12px}
+.intro{color:var(--muted);line-height:1.55;margin:0 0 28px}
+label{display:block;font-weight:700;margin:18px 0 7px}
+input{width:100%;min-height:48px;padding:12px;border:2px solid var(--ink);border-radius:0;background:white;color:var(--ink);font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+button{width:100%;min-height:50px;margin-top:24px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--yellow);font:700 16px 'Instrument Sans',sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#status{min-height:1.5em;margin:18px 0 0;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+#status.error{color:#A32318}
+#status.success{color:#17643A}
+.foot{margin-top:28px;padding-top:18px;border-top:1px solid #D7D9DF;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px 'Space Mono',monospace;color:var(--muted)}
+a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">DS</div>
+  <div class="eyebrow">Private workspace</div>
+  <h1>Admin sign in.</h1>
+  <p class="intro">Sign in to manage the content and settings of Disha Somani’s portfolio. This area is restricted to authorised team members.</p>
+  <form id="login" novalidate>
+    <label for="email">Admin email</label>
+    <input id="email" name="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button id="submit" type="submit">Sign in</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="foot"><span>DISHA SOMANI / ADMIN</span><a href="../">Back to portfolio</a></div>
+</main>
+<script>
+(function(){
+  const API='https://dark-mud-185b.dishupersonala.workers.dev';
+  const form=document.getElementById('login');
+  const button=document.getElementById('submit');
+  const status=document.getElementById('status');
+  function message(text,type){
+    status.textContent=text;
+    status.className=type||'';
+  }
+  async function readJson(response){
+    try{return await response.json()}catch(_){return {}}
+  }
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    const email=document.getElementById('email').value.trim();
+    const password=document.getElementById('password').value;
+    if(!email||!password){message('Enter your admin email and password.','error');return}
+    button.disabled=true;
+    message('Signing you in…');
+    try{
+      const response=await fetch(API+'/api/login',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        credentials:'include',
+        body:JSON.stringify({email:email,password:password})
+      });
+      const result=await readJson(response);
+      if(!response.ok||result.success===false){
+        message(result.error||'Sign-in failed. Check your email and password and try again.','error');
+        return;
+      }
+      const check=await fetch(API+'/api/me',{method:'GET',credentials:'include'});
+      const session=await readJson(check);
+      if(check.ok&&session.success!==false){
+        message('You are signed in successfully. The admin dashboard is the next part we are building.','success');
+        form.reset();
+      }else{
+        message('Your password was accepted, but this browser did not confirm the session. Cookie restrictions may be blocking the sign-in session. We need to fix that before using the dashboard.','error');
+      }
+    }catch(error){
+      message('Could not connect to the sign-in service. Please try again in a moment.','error');
+    }finally{
+      button.disabled=false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
