@@ -14,7 +14,7 @@ function isAllowedOrigin(origin) {
 function corsHeaders(origin) {
   const h = {
     "Access-Control-Allow-Credentials": "true",
-    "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, X-Setup-Key, Authorization",
     "Vary": "Origin"
   };
@@ -85,7 +85,10 @@ function ensureSchema(db) {
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
       db.prepare(`CREATE TABLE IF NOT EXISTS analytics_daily (
         day TEXT NOT NULL, section TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0,
-        PRIMARY KEY(day, section))`)
+        PRIMARY KEY(day, section))`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS portfolio_media (
+        id TEXT PRIMARY KEY, name TEXT NOT NULL, mime TEXT NOT NULL, data_url TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`)
     ]).catch(err => { schemaReady = null; throw err; });
   }
   return schemaReady;
@@ -113,7 +116,7 @@ export default {
     if (method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (path === "/" && method === "GET") {
       return json({ success: true, service: "Disha Portfolio Admin API", status: "online",
-        endpoints: ["/api/setup", "/api/login", "/api/me", "/api/logout", "/api/content", "/api/track", "/api/analytics"] }, 200, origin);
+        endpoints: ["/api/setup", "/api/login", "/api/me", "/api/logout", "/api/content", "/api/media", "/api/track", "/api/analytics"] }, 200, origin);
     }
     if (!env.PORTFOLIO_DB) return json({ error: "Database binding missing" }, 500, origin);
     const db = env.PORTFOLIO_DB;
@@ -176,6 +179,43 @@ export default {
         const token = bearer || getCookie(request, "portfolio_session");
         if (token) await db.prepare("DELETE FROM sessions WHERE id = ?").bind(await hash(token)).run();
         return json({ success: true }, 200, origin, { "Set-Cookie": sessionCookie("", 0) });
+      }
+
+      if (path === "/api/media" && method === "GET") {
+        const user = await currentAdmin(request, db);
+        if (!user) return json({ error: "Please sign in to manage images" }, 401, origin);
+        const rows = await db.prepare("SELECT id,name,mime,created_at FROM portfolio_media ORDER BY created_at DESC LIMIT 100").all();
+        return json({ media: rows.results || [] }, 200, origin);
+      }
+
+      if (path === "/api/media" && method === "POST") {
+        const user = await currentAdmin(request, db);
+        if (!user) return json({ error: "Please sign in to upload images" }, 401, origin);
+        const body = await readJson(request);
+        const name = typeof body?.name === "string" ? body.name.trim().slice(0,120) : "Portfolio image";
+        const mime = typeof body?.mime === "string" ? body.mime.toLowerCase() : "";
+        const dataUrl = typeof body?.dataUrl === "string" ? body.dataUrl : "";
+        if (!["image/webp","image/jpeg","image/png"].includes(mime) || !dataUrl.startsWith("data:"+mime+";base64,") || dataUrl.length > 650000)
+          return json({ error: "Image must be JPG, PNG or WebP and smaller than 480 KB after compression." }, 400, origin);
+        const id = crypto.randomUUID();
+        await db.prepare("INSERT INTO portfolio_media (id,name,mime,data_url) VALUES (?,?,?,?)").bind(id,name || "Portfolio image",mime,dataUrl).run();
+        return json({ success:true, id, name, mime, url: new URL("/api/media/"+id, request.url).toString() }, 201, origin);
+      }
+
+      const mediaMatch = path.match(/^\\/api\\/media\\/([a-f0-9-]{36})$/i);
+      if (mediaMatch && method === "GET") {
+        const row = await db.prepare("SELECT mime,data_url FROM portfolio_media WHERE id = ?").bind(mediaMatch[1]).first();
+        if (!row) return new Response("Not found", { status:404, headers:corsHeaders(origin) });
+        const base64 = row.data_url.split(",")[1] || "";
+        const binary = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+        return new Response(binary, { status:200, headers:{...corsHeaders(origin),"Content-Type":row.mime,"Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff"} });
+      }
+
+      if (mediaMatch && method === "DELETE") {
+        const user = await currentAdmin(request, db);
+        if (!user) return json({ error:"Please sign in to delete images" },401,origin);
+        await db.prepare("DELETE FROM portfolio_media WHERE id = ?").bind(mediaMatch[1]).run();
+        return json({ success:true },200,origin);
       }
 
       if (path === "/api/content" && method === "GET") {
