@@ -132,6 +132,66 @@ textarea{min-height:130px;resize:vertical}
 @media print{.dlg{box-shadow:none;max-height:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.like svg,.dots i{transition:none}}
 </style>
+
+<style id="site-admin-styles">
+#site-admin-entry,#site-admin-tools{position:fixed;right:16px;bottom:16px;z-index:10000}
+#site-admin-entry button,#site-admin-tools button{border:1px solid #182230;border-radius:999px;padding:9px 15px;background:#182230;color:#fff;font:600 13px 'Instrument Sans',system-ui,sans-serif;box-shadow:0 3px 12px #18223030;cursor:pointer}
+#site-admin-tools{display:flex;gap:8px;align-items:center}
+#site-admin-tools button:first-child{background:#355b86}
+#site-admin-tools[hidden]{display:none!important}
+#site-admin-login,#site-admin-editor{border:1px solid #cbd3dd;border-radius:16px;background:#f3f5f8;color:#182230;box-shadow:0 20px 80px #0005;padding:0}
+#site-admin-login{width:min(430px,calc(100vw - 24px));padding:24px}
+#site-admin-editor{width:min(1180px,calc(100vw - 24px));height:min(850px,calc(100dvh - 24px));max-width:none;max-height:none}
+#site-admin-login::backdrop,#site-admin-editor::backdrop{background:#101722b8;backdrop-filter:blur(3px)}
+#site-admin-login h2,#site-admin-editor h2{margin:0;font:800 25px/1.1 'Bricolage Grotesque',system-ui,sans-serif}
+#site-admin-login p{color:#657181;font-size:14px}
+#site-admin-login label{display:block;margin:14px 0 5px;font-size:13px;font-weight:700}
+#site-admin-login input{width:100%;padding:11px;border:1px solid #cbd3dd;border-radius:8px;font:inherit;background:#fff;color:#182230}
+#site-admin-login button,#site-admin-editor button{font:600 13px 'Instrument Sans',system-ui,sans-serif;cursor:pointer;border:1px solid #cbd3dd;border-radius:8px;background:#fff;color:#182230;padding:9px 12px}
+#site-admin-login button.primary,#site-admin-editor button.primary{background:#355b86;color:#fff;border-color:#355b86}
+#site-admin-login button:disabled,#site-admin-editor button:disabled{opacity:.55;cursor:wait}
+#site-admin-login .sa-login-actions{display:flex;gap:8px;margin-top:18px}
+#site-admin-login .sa-login-actions button{flex:1}
+#site-admin-login-status,#site-admin-status{min-height:22px;margin-top:12px;font-size:13px;font-weight:700}
+#site-admin-login-status.error,#site-admin-status.error{color:#a32318}
+#site-admin-login-status.success,#site-admin-status.success{color:#17643a}
+#site-admin-editor .sa-head{height:66px;padding:12px 16px;background:#182230;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#site-admin-editor .sa-head small{display:block;color:#c3cfdd;font-size:11px}
+#site-admin-editor .sa-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+#site-admin-editor .sa-head button{background:#fff;color:#182230}
+#site-admin-editor .sa-layout{height:calc(100% - 66px);display:grid;grid-template-columns:220px minmax(0,1fr)}
+#site-admin-editor .sa-nav{overflow:auto;padding:12px;background:#fff;border-right:1px solid #d3dae3;display:flex;flex-direction:column;gap:5px}
+#site-admin-editor .sa-nav button{text-align:left;border:0;background:transparent}
+#site-admin-editor .sa-nav button.active{background:#e8edf3;color:#355b86}
+#site-admin-editor .sa-main{min-width:0;overflow:auto;padding:18px}
+#site-admin-editor .sa-main h3{margin:0 0 4px;font-size:20px}
+#site-admin-editor .sa-help{margin:0 0 14px;color:#657181;font-size:13px}
+#site-admin-editor .sa-group{border:1px solid #d3dae3;border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+#site-admin-editor .sa-group-title{font-weight:750;margin-bottom:9px}
+#site-admin-editor .sa-item{border:1px solid #e5e9ef;border-radius:9px;padding:11px;margin:9px 0;background:#f9fafc}
+#site-admin-editor .sa-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+#site-admin-editor .sa-item-head strong{overflow-wrap:anywhere;font-size:13px}
+#site-admin-editor .sa-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#site-admin-editor .sa-actions button,#site-admin-editor .sa-add{font-size:12px;padding:6px 9px}
+#site-admin-editor .sa-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#site-admin-editor .sa-field{min-width:0;display:flex;flex-direction:column;gap:5px}
+#site-admin-editor .sa-field.wide{grid-column:1/-1}
+#site-admin-editor .sa-field label{font-size:12px;font-weight:700;color:#526071}
+#site-admin-editor .sa-field input,#site-admin-editor .sa-field textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #cbd3dd;border-radius:7px;background:#fff;color:#182230;font:14px/1.45 'Instrument Sans',system-ui,sans-serif}
+#site-admin-editor .sa-field textarea{min-height:88px;resize:vertical}
+#site-admin-editor .sa-field input[type=checkbox]{width:18px;height:18px}
+#site-admin-editor .sa-empty{color:#657181;font-size:13px}
+@media(max-width:700px){
+ #site-admin-entry,#site-admin-tools{right:10px;bottom:10px}
+ #site-admin-editor .sa-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ #site-admin-editor .sa-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:150px;border-right:0;border-bottom:1px solid #d3dae3}
+ #site-admin-editor .sa-main{padding:12px}
+ #site-admin-editor .sa-fields{grid-template-columns:1fr}
+ #site-admin-editor .sa-field.wide{grid-column:auto}
+ #site-admin-editor .sa-head{height:auto;min-height:66px;align-items:flex-start}
+ #site-admin-editor .sa-head-actions{justify-content:flex-end}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#feed">Skip to the posts</a>
@@ -540,6 +600,229 @@ function start(){
       .catch(function(){ st.textContent = 'That did not send. Please email ' + P.email + ' instead.'; });
   });
 }
+</script>
+
+<div id="site-admin-entry"><button type="button" id="site-admin-open">Admin</button></div>
+<div id="site-admin-tools" hidden><button type="button" id="site-admin-edit">Edit website</button><button type="button" id="site-admin-signout">Sign out</button></div>
+<dialog id="site-admin-login" aria-labelledby="site-admin-login-title">
+ <h2 id="site-admin-login-title">Admin sign in</h2>
+ <p>Only an authorised admin can open the private editing tools.</p>
+ <form id="site-admin-login-form">
+  <label for="site-admin-email">Admin email</label><input id="site-admin-email" type="email" autocomplete="username" required>
+  <label for="site-admin-password">Password</label><input id="site-admin-password" type="password" autocomplete="current-password" required>
+  <div class="sa-login-actions"><button type="button" id="site-admin-login-cancel">Cancel</button><button class="primary" id="site-admin-login-submit" type="submit">Sign in</button></div>
+ </form>
+ <div id="site-admin-login-status" role="status" aria-live="polite"></div>
+</dialog>
+<dialog id="site-admin-editor" aria-labelledby="site-admin-editor-title">
+ <div class="sa-head">
+  <div><h2 id="site-admin-editor-title">Portfolio editor</h2><small>Private admin mode · changes are saved to your live site</small></div>
+  <div class="sa-head-actions"><button type="button" id="site-admin-save" class="primary">Save changes</button><button type="button" id="site-admin-close">Close</button></div>
+ </div>
+ <div class="sa-layout"><nav class="sa-nav" id="site-admin-nav" aria-label="Edit portfolio sections"></nav>
+  <main class="sa-main"><h3 id="site-admin-section-title">Loading editor</h3><p class="sa-help" id="site-admin-section-help">Choose a section to edit.</p><div id="site-admin-fields"></div><div id="site-admin-status" role="status" aria-live="polite"></div></main>
+ </div>
+</dialog>
+
+<script id="site-admin-script">
+(function(){
+ const API=window.PORTFOLIO_API||'https://dark-mud-185b.dishupersonala.workers.dev';
+ const KEY='disha_portfolio_admin_token';
+ const $=id=>document.getElementById(id);
+ const entry=$('site-admin-entry'),tools=$('site-admin-tools'),login=$('site-admin-login'),editor=$('site-admin-editor');
+ const loginForm=$('site-admin-login-form'),loginStatus=$('site-admin-login-status');
+ const fieldHost=$('site-admin-fields'),status=$('site-admin-status');
+ let content=null,active='profile',isAdmin=false;
+ const sections=[
+  ['profile','Profile & contact','Your name, profile photo, bio, social links and statistics.'],
+  ['hire','Work with me','Your introduction and services.'],
+  ['articles','Articles','Add, edit, reorder or remove articles.'],
+  ['scripts','Scripts','Edit script cards and the full script text.'],
+  ['brands','Brands & campaigns','Manage brand groups and brand names.'],
+  ['praise','Testimonials','Manage founder messages, screenshots and captions.'],
+  ['legal','Legal portfolio','Edit legal experience and work highlights.'],
+  ['agreements','Contracts & agreements','Add sample agreements and supporting links.'],
+  ['learning','Learning & certifications','Manage courses and credentials.'],
+  ['writing','Personal writing','Edit your Substack headline, link and description.'],
+  ['cv','CV','Manage the CV download link.'],
+  ['documents','Documents & writing samples','Manage public document links.'],
+  ['custom','Custom sections','Add extra portfolio cards.'],
+  ['settings','Site settings','Change section order and supporting settings.']
+ ];
+ const templates={
+  'profile.stats':{n:'',label:'New statistic'},
+  'profile.links':{text:'New link',url:'https://'},
+  'hire.services':{t:'New service',d:''},
+  'articles':{tag:'Article',color:'cream',headline:'New article headline',title:'Article title',text:'Short description',date:'',url:''},
+  'scripts':{color:'cream',kind:'reel script',title:'New script',quote:'',text:'Short description',full:['Write your script here.']},
+  'praise':{type:'image',src:'',alt:'',caption:''},
+  'legal.items':{when:'',role:'',what:''},
+  'agreements.items':{title:'Sample agreement',url:'',file:''},
+  'learning.items':{name:'Course or certification',by:'Provider',when:'',status:'In progress'},
+  'documents':{title:'Document name',file:''},
+  'custom':{id:'',label:'New section',tag:'Portfolio',color:'cream',headline:'New section headline',text:'Description',image:'',linkText:'Open',linkUrl:''}
+ };
+ const descriptions={
+  'consultancyName':'Name shown on the work section',
+  'photo':'Public image URL for your profile photo',
+  'url':'Link URL. Use a full https:// address or a site-relative file path.',
+  'file':'Public file URL or path inside this website, such as docs/sample.pdf.',
+  'src':'Image URL or path inside this website.',
+  'image':'Image URL or path inside this website.',
+  'sections':'Controls the order of sections on the public website.',
+  'sheetCsvUrl':'Optional published CSV URL for extra portfolio cards.',
+  'chatTawk':'Optional Tawk.to property/widget ID.'
+ };
+ function getToken(){return sessionStorage.getItem(KEY)||''}
+ async function request(path,options){
+  options=options||{};
+  const headers=new Headers(options.headers||{});
+  const tok=getToken();
+  if(tok)headers.set('Authorization','Bearer '+tok);
+  const response=await fetch(API+path,{...options,headers,credentials:'include',cache:'no-store'});
+  let result={};try{result=await response.json()}catch(_){}
+  if(!response.ok){const e=new Error(result.error||(response.status===401?'Please sign in again.':'Request failed ('+response.status+')'));e.status=response.status;throw e}
+  return result;
+ }
+ function note(node,message,type){node.textContent=message||'';node.className=type||''}
+ function showPrivate(yes){isAdmin=!!yes;entry.hidden=!!yes;tools.hidden=!yes}
+ async function verify(){
+  const tok=getToken();if(!tok){showPrivate(false);return false}
+  try{const me=await request('/api/me');const ok=!!me.user;showPrivate(ok);if(!ok)sessionStorage.removeItem(KEY);return ok}
+  catch(_){sessionStorage.removeItem(KEY);showPrivate(false);return false}
+ }
+ function openDialog(d){if(d.showModal)d.showModal();else d.setAttribute('open','')}
+ function closeDialog(d){if(d.close)d.close();else d.removeAttribute('open')}
+ $('site-admin-open').addEventListener('click',async function(){
+  note(loginStatus,'');
+  if(await verify()){await openEditor();return}
+  loginForm.reset();openDialog(login);
+ });
+ $('site-admin-login-cancel').addEventListener('click',()=>closeDialog(login));
+ login.addEventListener('click',e=>{if(e.target===login)closeDialog(login)});
+ loginForm.addEventListener('submit',async function(e){
+  e.preventDefault();const btn=$('site-admin-login-submit');btn.disabled=true;note(loginStatus,'Signing in…');
+  try{
+   const r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({email:$('site-admin-email').value.trim(),password:$('site-admin-password').value})});
+   let j={};try{j=await r.json()}catch(_){}
+   if(!r.ok||!j.success)throw new Error(j.error||'Sign in failed. Check the email and password.');
+   if(!j.token)throw new Error('The API did not return the secure session token. The Cloudflare Worker needs the latest version from the repository deployed.');
+   sessionStorage.setItem(KEY,j.token);
+   const me=await request('/api/me');
+   if(!me.user)throw new Error('The admin session could not be verified. Please try again.');
+   showPrivate(true);closeDialog(login);loginForm.reset();await openEditor();
+  }catch(err){sessionStorage.removeItem(KEY);showPrivate(false);note(loginStatus,err.message,'error')}
+  finally{btn.disabled=false}
+ });
+ $('site-admin-signout').addEventListener('click',async function(){
+  const tok=getToken();sessionStorage.removeItem(KEY);showPrivate(false);
+  try{if(tok)await fetch(API+'/api/logout',{method:'POST',headers:{'Authorization':'Bearer '+tok},credentials:'include'})}catch(_){}
+  closeDialog(editor);note(loginStatus,'You have signed out.');
+ });
+ $('site-admin-edit').addEventListener('click',openEditor);
+ $('site-admin-close').addEventListener('click',()=>closeDialog(editor));
+ editor.addEventListener('click',e=>{if(e.target===editor)closeDialog(editor)});
+ async function openEditor(){
+  if(!await verify()){loginForm.reset();openDialog(login);return}
+  note(status,'Loading your saved content…');
+  try{
+   const r=await request('/api/content');
+   content=r.initialized&&r.content?r.content:JSON.parse(JSON.stringify(window.SITE||{}));
+   if(!content.profile)throw new Error('The portfolio content could not be loaded.');
+   active='profile';buildNav();render();
+   note(status,'Loaded. Changes are private until you save.','success');openDialog(editor);
+  }catch(err){note(status,err.message,'error')}
+ }
+ function pathGet(path){return path.reduce((v,k)=>v[k],content)}
+ function pathSet(path,val){let o=content;for(let i=0;i<path.length-1;i++)o=o[path[i]];o[path[path.length-1]]=val}
+ function newValue(path,array){
+  const key=path.join('.');
+  let v=templates[key];
+  if(v===undefined)v=templates[path[path.length-1]];
+  if(v!==undefined){v=typeof v==='string'?v:JSON.parse(JSON.stringify(v))}
+  else if(array.length)v=JSON.parse(JSON.stringify(array[array.length-1]));
+  else v={};
+  if(path[path.length-1]==='custom'&&v&&typeof v==='object'){
+   let n=1,id;do{id='new-section-'+n++}while((content.custom||[]).some(x=>x.id===id));v.id=id;
+  }
+  return v;
+ }
+ function field(label,value,path,wide){
+  const box=document.createElement('div');box.className='sa-field'+(wide?' wide':'');
+  const lab=document.createElement('label');lab.textContent=label.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.toUpperCase());box.append(lab);
+  let input;
+  if(typeof value==='boolean'){input=document.createElement('input');input.type='checkbox';input.checked=value;input.addEventListener('change',()=>pathSet(path,input.checked))}
+  else if(typeof value==='number'){input=document.createElement('input');input.type='number';input.value=String(value);input.addEventListener('input',()=>pathSet(path,input.value===''?0:Number(input.value)))}
+  else if(typeof value==='string'&&(value.length>100||/text|about|description|quote|full|headline|intro|tagline|what|extra|bio/i.test(String(path[path.length-1])))){
+   input=document.createElement('textarea');input.value=value;input.addEventListener('input',()=>pathSet(path,input.value))
+  }else{input=document.createElement('input');input.type='text';input.value=value==null?'':String(value);input.addEventListener('input',()=>pathSet(path,input.value))}
+  const hint=descriptions[path[path.length-1]];
+  if(hint){const small=document.createElement('small');small.className='sa-empty';small.textContent=hint;box.append(small)}
+  box.append(input);return box;
+ }
+ function itemName(item,index){if(item&&typeof item==='object')return item.title||item.headline||item.name||item.label||item.t||'Item '+(index+1);return 'Item '+(index+1)}
+ function renderValue(value,path,label,container){
+  if(Array.isArray(value)){
+   const wrap=document.createElement('section');wrap.className='sa-group';
+   const head=document.createElement('div');head.className='sa-item-head';
+   const title=document.createElement('div');title.className='sa-group-title';title.textContent=label+' · '+value.length;head.append(title);
+   const add=document.createElement('button');add.type='button';add.className='sa-add primary';add.textContent='+ Add item';
+   add.addEventListener('click',()=>{value.push(newValue(path,value));render()});head.append(add);wrap.append(head);
+   if(!value.length){const empty=document.createElement('p');empty.className='sa-empty';empty.textContent='No items yet. Use Add item to create the first one.';wrap.append(empty)}
+   value.forEach((item,index)=>{
+    const card=document.createElement('div');card.className='sa-item';
+    const ih=document.createElement('div');ih.className='sa-item-head';
+    const name=document.createElement('strong');name.textContent=itemName(item,index);ih.append(name);
+    const actions=document.createElement('div');actions.className='sa-actions';
+    [['↑',()=>{if(index>0){[value[index-1],value[index]]=[value[index],value[index-1]];render()}}],['↓',()=>{if(index<value.length-1){[value[index+1],value[index]]=[value[index],value[index+1]];render()}}],['Remove',()=>{if(confirm('Remove this item from the portfolio?')){value.splice(index,1);render()}}]].forEach(([text,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=text;if(text==='Remove')b.style.color='#a32318';b.addEventListener('click',fn);actions.append(b)});
+    ih.append(actions);card.append(ih);
+    if(item&&typeof item==='object'&&!Array.isArray(item)){
+     const grid=document.createElement('div');grid.className='sa-fields';
+     Object.keys(item).forEach(k=>{const v=item[k];if(Array.isArray(v)||v&&typeof v==='object'){const nested=document.createElement('div');nested.className='wide';renderValue(v,path.concat(index,k),k,nested);grid.append(nested)}else grid.append(field(k,v,path.concat(index,k),String(v||'').length>100||/text|full|quote|description/i.test(k)))});
+     card.append(grid);
+    }else if(typeof item==='string'||typeof item==='number'){
+     const input=document.createElement('textarea');input.value=String(item);input.addEventListener('input',()=>{value[index]=input.value});card.append(input)
+    }
+    wrap.append(card);
+   });
+   container.append(wrap);return;
+  }
+  if(value&&typeof value==='object'){
+   const wrap=document.createElement('section');wrap.className='sa-group';
+   const head=document.createElement('div');head.className='sa-group-title';head.textContent=label;wrap.append(head);
+   const grid=document.createElement('div');grid.className='sa-fields';
+   Object.keys(value).forEach(k=>{const v=value[k];if(Array.isArray(v)||v&&typeof v==='object'){const nested=document.createElement('div');nested.className='wide';renderValue(v,path.concat(k),k,nested);grid.append(nested)}else grid.append(field(k,v,path.concat(k),String(v||'').length>100||/text|about|description|quote|headline|intro|tagline|extra/i.test(k)))});
+   wrap.append(grid);container.append(wrap);return;
+  }
+  container.append(field(label,value,path,true));
+ }
+ function render(){
+  const meta=sections.find(x=>x[0]===active);$('site-admin-section-title').textContent=meta?meta[1]:active;
+  $('site-admin-section-help').textContent=meta?meta[2]:'Edit this part of your portfolio.';
+  fieldHost.replaceChildren();
+  if(active==='settings'){
+   ['consultancyName','sections','scriptsCaption','praiseCaption','sheetCsvUrl','chatTawk'].forEach(k=>{if(Object.prototype.hasOwnProperty.call(content,k))renderValue(content[k],[k],k,fieldHost)});
+  }else if(active==='cv'){
+   if(content.cv)renderValue(content.cv,['cv'],'CV & download link',fieldHost);
+   else{content.cv={label:'Download my CV',url:'',file:''};renderValue(content.cv,['cv'],'CV & download link',fieldHost)}
+  }else if(Object.prototype.hasOwnProperty.call(content,active))renderValue(content[active],[active],meta?meta[1]:active,fieldHost);
+  else note(status,'This section is not present in the saved content yet.','error');
+ }
+ function buildNav(){
+  const nav=$('site-admin-nav');nav.replaceChildren();
+  sections.forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.className=id===active?'active':'';b.addEventListener('click',()=>{active=id;buildNav();render()});nav.append(b)});
+ }
+ $('site-admin-save').addEventListener('click',async function(){
+  const btn=this;btn.disabled=true;note(status,'Saving changes…');
+  try{
+   await request('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content})});
+   window.SITE=content;note(status,'Saved successfully. Refreshing the live portfolio…','success');
+   setTimeout(()=>window.location.reload(),700);
+  }catch(err){note(status,err.message,'error')}
+  finally{btn.disabled=false}
+ });
+ verify();
+})();
 </script>
 </body>
 </html>
