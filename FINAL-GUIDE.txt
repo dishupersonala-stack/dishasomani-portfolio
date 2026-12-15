@@ -1,0 +1,63 @@
+DISHA SOMANI WEBSITE, FINAL GUIDE
+=================================
+Goal: your website, live, and YOU can edit text, pictures and add new sections from a web page
+(like a form), without code and without asking anyone. Only you can log in to edit.
+
+You need three free accounts. Use the same Google email you like for all.
+  1. GitHub   github.com        (stores your website files, free)
+  2. Netlify  app.netlify.com   (shows the site to the world, free; you already have this)
+  3. Pages CMS  pagescms.org    (the editor; you sign in with GitHub, free)
+
+Do this on a laptop. The zip folder must be unzipped first.
+
+PART 1. PUT THE FILES ON GITHUB (10 minutes, once)
+ 1. github.com > Sign up (or sign in) > top right "+" > New repository.
+ 2. Name: disha-somani-site. Choose Public (needed for free Netlify + CMS on some plans; your site is public anyway).
+    Tick "Add a README file". Click Create repository.
+ 3. Click "Add file" > "Upload files". Open the unzipped folder disha-somani-site and drag EVERYTHING inside
+    it (index.html, content.json, thanks.html, images folder, docs folder, FINAL-GUIDE.txt, PAGES-CMS-SETTINGS.txt)
+    into the page. Click "Commit changes".
+ 4. Add the hidden settings file (computers hide files that start with a dot, so do this by hand):
+    "Add file" > "Create new file". In the name box type exactly:  .pages.yml
+    Open PAGES-CMS-SETTINGS.txt, copy ALL of it, paste it into the big box. Click "Commit changes".
+
+PART 2. CONNECT NETLIFY TO GITHUB (5 minutes, once)
+ 1. app.netlify.com > Add new site > Import an existing project > GitHub. Allow access. Pick disha-somani-site.
+ 2. Build command: leave EMPTY. Publish directory: leave EMPTY or type a single dot ( . ). Click Deploy.
+ 3. Site configuration > Change site name. Try  disha-somani-2002  (your old site holds that name:
+    delete the old drag-and-drop site first, or choose disha-somani). 
+ 4. Forms: Netlify > your site > Forms > Form notifications > Add notification > Email > form "contact"
+    > dishasomani25@gmail.com. (Forms are switched on by default.)
+ From now on, every time you save a change in the editor, the website updates by itself in about a minute.
+
+PART 3. THE EDITOR (this is how you change things, forever)
+ 1. Go to pagescms.org and click Sign in with GitHub. Allow it to see the repo disha-somani-site.
+ 2. Open the repo > "My whole website". You will see forms, not code:
+    - Profile, bio, buttons, numbers
+    - Articles, Scripts (with the full script text), Brands, Kind words, Legal, Courses
+    - CV button: upload a new PDF or paste a Google Drive link
+ 3. To ADD A PICTURE: in "Kind words" click Add, pick Type = image, click the Screenshot box and upload.
+ 4. To MAKE A NEW SECTION: open "NEW SECTIONS I make myself" > Add. Fill id (one word, e.g. podcast), name,
+    headline, text, optional picture. Then scroll up to "Sections in order", click Add, and type the same id.
+    Delete a name from "Sections in order" to hide a section. Drag names to change the order.
+ 5. Click Save. Wait about a minute, then refresh your website.
+ Only people who can log in to YOUR GitHub can edit. Visitors can only read the site and send you a message.
+
+OPTIONAL
+ - Live chat: free account at tawk.to, copy the two codes from "Direct Chat Link", paste into the editor
+   field "Live chat codes" like  AAAA1111/BBBB2222 . Answer from the tawk.to app.
+ - Google Sheet for quick extra posts (see sheetCsvUrl) still works if you prefer it.
+
+IF YOU WANT CLAUDE TO CHANGE THINGS INSTEAD
+ Open a chat with Claude and paste:
+   "This is my portfolio website, a plain HTML site that reads all its content from content.json.
+    I am attaching content.json. Make this change and send the full updated content.json back:
+    [WHAT YOU WANT]. Do not invent facts. I am the only author of everything on the site, so do not add
+    any other person's name. Keep the same structure and field names."
+ Then in GitHub open content.json > pencil icon > paste the new text > Commit. Netlify updates by itself.
+
+IF SOMETHING GOES WRONG
+ - Site shows "content could not be loaded": content.json has a typo (a missing comma or quote).
+   Open it on GitHub > History > restore the last version.
+ - Editor says it cannot find .pages.yml: redo Part 1 step 4. The name must start with a dot.
+ - A change does not show: wait one minute, then hard refresh. Check Netlify > Deploys is green.

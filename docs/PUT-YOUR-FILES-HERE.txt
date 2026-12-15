@@ -1,0 +1,6 @@
+Put your CV and script PDFs in this folder.
+Names must match content.js exactly:
+  Disha-Somani-CV.pdf
+  script-pvr-cinemas.pdf, script-avaan.pdf, script-zilingo-sheroes.pdf,
+  script-raghav-chadha-blinkit.pdf, script-ambrish-verma.pdf, script-tilak-varma.pdf
+Before adding a script, open it and make sure it carries only your name as the author.

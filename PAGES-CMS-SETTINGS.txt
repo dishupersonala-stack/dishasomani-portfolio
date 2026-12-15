@@ -1,0 +1,181 @@
+# Settings for Pages CMS (pagescms.org): the editor where you change your website without code.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site
+    label: My whole website
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - { name: consultancyName, label: "Name shown on the pinned post", type: string }
+      - name: sections
+        label: "Sections in order (delete one to hide it, drag to reorder)"
+        description: "Allowed names: hire, articles, scripts, brands, praise, legal, learning, writing, documents, plus the id of any new section you made below."
+        type: string
+        list: true
+      - name: profile
+        label: "Profile (top left)"
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: handle, label: "Instagram handle", type: string }
+          - { name: initials, label: "Initials in the circle", type: string }
+          - { name: role, label: "Job title", type: string }
+          - { name: tagline, label: "One-line intro", type: text }
+          - { name: about, label: "About line", type: text }
+          - { name: email, label: "Email shown on the site", type: string }
+          - name: stats
+            label: "Numbers under your name"
+            type: object
+            list: true
+            fields:
+              - { name: n, label: Number, type: string }
+              - { name: label, label: Label, type: string }
+          - name: links
+            label: "Buttons (LinkedIn, Substack...)"
+            type: object
+            list: true
+            fields:
+              - { name: text, label: "Button text", type: string }
+              - { name: url, label: "Link", type: string }
+      - name: hire
+        label: "Pinned post: Work with me"
+        type: object
+        fields:
+          - { name: kicker, label: "Small label", type: string }
+          - { name: headline, label: Headline, type: text }
+          - { name: sub, label: "Line under headline", type: string }
+          - { name: intro, label: "Bold first words", type: string }
+          - { name: introRest, label: "Rest of the sentence", type: text }
+          - name: services
+            label: Services
+            type: object
+            list: true
+            fields:
+              - { name: t, label: "Service name", type: string }
+              - { name: d, label: Description, type: text }
+      - name: articles
+        label: Articles
+        type: object
+        list: true
+        fields:
+          - { name: tag, label: "Type (Data story, Funding news...)", type: string }
+          - { name: color, label: "Card colour", type: select, options: { values: [yellow, ink, coral, indigo, cream] } }
+          - { name: headline, label: "Short headline on the card", type: string }
+          - { name: title, label: "Full article title", type: text }
+          - { name: text, label: "Summary", type: text }
+          - { name: date, label: "Month and year", type: string }
+          - { name: url, label: "Article link", type: string }
+      - name: scripts
+        label: Scripts
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: kind, label: "Type (reel script...)", type: string }
+          - { name: color, label: "Card colour", type: select, options: { values: [yellow, ink, coral, indigo, cream] } }
+          - { name: quote, label: "Opening line shown on the card", type: text }
+          - { name: text, label: "Short description", type: text }
+          - name: full
+            label: "Full script, one paragraph per line. Start a line with '# ' for a small heading."
+            type: string
+            list: true
+      - { name: scriptsCaption, label: "Line under the scripts", type: text }
+      - name: brands
+        label: "Brands I worked with"
+        type: object
+        fields:
+          - name: groups
+            label: Groups
+            type: object
+            list: true
+            fields:
+              - { name: title, label: "Group title", type: string }
+              - { name: big, label: "Show names large", type: boolean }
+              - { name: names, label: Names, type: string, list: true }
+          - { name: note, label: "Note under the brands", type: text }
+      - name: praise
+        label: "Kind words (screenshots)"
+        type: object
+        list: true
+        fields:
+          - { name: type, label: "Type", type: select, options: { values: [image, quote] } }
+          - { name: src, label: "Screenshot", type: image }
+          - { name: alt, label: "Describe the picture (for screen readers)", type: string }
+          - { name: caption, label: "Caption under the picture", type: string }
+          - { name: kicker, label: "Quote card: who said it", type: string }
+          - { name: quote, label: "Quote card: the words", type: text }
+          - { name: color, label: "Quote card colour", type: select, options: { values: [yellow, ink, coral, indigo, cream] } }
+      - { name: praiseCaption, label: "Line under kind words", type: text }
+      - name: legal
+        label: "My legal side"
+        type: object
+        fields:
+          - { name: kicker, label: "Small label", type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: intro, label: "Bold first words", type: string }
+          - { name: text, label: "Rest of the paragraph", type: text }
+          - name: items
+            label: "Legal work and internships"
+            type: object
+            list: true
+            fields:
+              - { name: when, label: "When", type: string }
+              - { name: role, label: "Role and place", type: string }
+              - { name: what, label: "What I did", type: text }
+          - { name: extra, label: "Extra line (moot court etc.)", type: text }
+      - name: learning
+        label: "Courses and certifications"
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string }
+          - { name: text, label: "Intro line", type: text }
+          - name: items
+            label: Courses
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Course name", type: string }
+              - { name: by, label: "Who runs it", type: string }
+              - { name: when, label: "Month and year", type: string }
+              - { name: status, label: "Status (Completed / In progress)", type: string }
+      - name: writing
+        label: "Substack post"
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string }
+          - { name: url, label: "Substack link", type: string }
+          - { name: text, label: "Line under it", type: text }
+      - name: cv
+        label: "CV button"
+        type: object
+        fields:
+          - { name: label, label: "Button text", type: string }
+          - { name: file, label: "CV file (upload a PDF here)", type: file }
+          - { name: url, label: "OR a Google Drive link (leave empty to use the file)", type: string }
+      - name: documents
+        label: "Other downloads (scripts as PDF etc.)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Button text", type: string }
+          - { name: file, label: File, type: file }
+      - name: custom
+        label: "NEW SECTIONS I make myself (then add the id to the Sections list above)"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "id (one word, no spaces, e.g. podcast)", type: string }
+          - { name: label, label: "Name under the circle at the top", type: string }
+          - { name: tag, label: "Small label", type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: text, label: "Text", type: text }
+          - { name: image, label: "Picture (optional)", type: image }
+          - { name: color, label: "Card colour if no picture", type: select, options: { values: [yellow, ink, coral, indigo, cream] } }
+          - { name: linkText, label: "Link button text", type: string }
+          - { name: linkUrl, label: "Link", type: string }
+      - { name: sheetCsvUrl, label: "Google Sheet link (optional)", type: string }
+      - { name: chatTawk, label: "Live chat codes (optional)", type: string }
