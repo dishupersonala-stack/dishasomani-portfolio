@@ -170,7 +170,10 @@ textarea{min-height:130px;resize:vertical}
   <div class="dlg-b" id="dlg-b"></div>
 </dialog>
 <script>
-fetch("content.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(function(data){ window.SITE = data; start(); }).catch(function(){ document.getElementById("posts").textContent = "The site content could not be loaded. Please refresh."; });
+var PORTFOLIO_API = "https://dark-mud-185b.dishupersonala.workers.dev";
+function loadBackupContent(){ return fetch("content.json?v=" + Date.now()).then(function(r){ if(!r.ok) throw new Error("Backup content unavailable"); return r.json(); }); }
+fetch(PORTFOLIO_API + "/api/content", {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("Live content unavailable"); return r.json(); }).then(function(result){ return result && result.content ? result.content : loadBackupContent(); }).catch(loadBackupContent).then(function(data){ window.SITE = data; start(); }).catch(function(){ document.getElementById("posts").textContent = "The site content could not be loaded. Please refresh."; });
+fetch(PORTFOLIO_API + "/api/track", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({section:"page"}), keepalive:true}).catch(function(){});
 function start(){
   var S = window.SITE, P = S.profile;
   var HEART = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.2 0 3.7 1.2 4.6 2.6.9-1.4 2.4-2.6 4.6-2.6 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z" stroke-linejoin="round"></path></svg>';
