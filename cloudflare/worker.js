@@ -15,7 +15,7 @@ function corsHeaders(origin) {
   const h = {
     "Access-Control-Allow-Credentials": "true",
     "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Setup-Key",
+    "Access-Control-Allow-Headers": "Content-Type, X-Setup-Key, Authorization",
     "Vary": "Origin"
   };
   if (origin) h["Access-Control-Allow-Origin"] = ALLOWED_ORIGIN;
@@ -91,7 +91,9 @@ function ensureSchema(db) {
   return schemaReady;
 }
 async function currentAdmin(request, db) {
-  const token = getCookie(request, "portfolio_session");
+  const auth = request.headers.get("Authorization") || "";
+  const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  const token = bearer || getCookie(request, "portfolio_session");
   if (!token) return null;
   return db.prepare(`SELECT admins.id, admins.name, admins.email, admins.role
     FROM sessions JOIN admins ON admins.id = sessions.admin_id
@@ -159,7 +161,7 @@ export default {
         const tokenHash = await hash(token), expires = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString();
         await db.prepare("DELETE FROM sessions WHERE expires_at <= ?").bind(new Date().toISOString()).run();
         await db.prepare("INSERT INTO sessions (id,admin_id,expires_at) VALUES (?,?,?)").bind(tokenHash, admin.id, expires).run();
-        return json({ success: true, user: { id: admin.id, name: admin.name, email: admin.email, role: admin.role } },
+        return json({ success: true, token, user: { id: admin.id, name: admin.name, email: admin.email, role: admin.role } },
           200, origin, { "Set-Cookie": sessionCookie(token, SESSION_SECONDS) });
       }
 
