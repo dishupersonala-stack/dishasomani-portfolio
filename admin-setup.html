@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Admin Setup</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f5f5f5;color:#222;margin:0;padding:32px 16px}
+main{max-width:480px;margin:40px auto;background:white;padding:28px;border-radius:14px;box-shadow:0 4px 24px #0001}
+h1{font-size:24px;margin-top:0}p{line-height:1.5;color:#555}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #bbb;border-radius:8px;font:inherit}
+button{margin-top:22px;width:100%;padding:13px;border:0;border-radius:8px;background:#222;color:white;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+#status{margin-top:18px;white-space:pre-wrap;line-height:1.5}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Create your Main Admin account</h1>
+<p>This one-time form sends your details directly to your portfolio's Cloudflare backend. Your setup secret and password are not saved on this page.</p>
+<form id="setup">
+<label for="name">Your name</label><input id="name" autocomplete="name" required>
+<label for="email">Admin email</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Create a password (minimum 12 characters)</label><input id="password" type="password" minlength="12" autocomplete="new-password" required>
+<label for="secret">Your Cloudflare setup secret</label><input id="secret" type="password" autocomplete="off" required>
+<button id="submit" type="submit">Create Main Admin</button>
+</form>
+<div id="status" role="status"></div>
+<p class="small">Use this page only for the initial setup. Do not share your password or setup secret with anyone.</p>
+</main>
+<script>
+const form=document.getElementById('setup');
+const statusBox=document.getElementById('status');
+const submit=document.getElementById('submit');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ submit.disabled=true; statusBox.textContent='Creating your account…';
+ const payload={
+  name:document.getElementById('name').value.trim(),
+  email:document.getElementById('email').value.trim(),
+  password:document.getElementById('password').value
+ };
+ const secret=document.getElementById('secret').value;
+ try{
+  const response=await fetch('https://dark-mud-185b.dishupersonala.workers.dev/api/setup',{
+   method:'POST',headers:{'Content-Type':'application/json','X-Setup-Key':secret},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(response.ok){
+   statusBox.textContent='Success! Your Main Admin account has been created. You can now sign in once the admin login page is ready.';
+   form.reset();
+  }else{
+   statusBox.textContent='Setup could not be completed: '+(result.error||'Unknown error')+' (HTTP '+response.status+').';
+  }
+ }catch(error){
+  statusBox.textContent='Could not reach the setup service. Please tell me the exact message shown here.';
+ }finally{
+  submit.disabled=false;
+ }
+});
+</script>
+</body>
+</html>
