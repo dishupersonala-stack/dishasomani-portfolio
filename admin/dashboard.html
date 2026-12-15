@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182230"><title>Portfolio dashboard | Disha Somani</title>
+<style>
+:root{--ink:#182230;--paper:#F3F5F8;--white:#fff;--blue:#355B86;--soft:#E8EDF3;--muted:#657181;--line:#D3DAE3;--green:#17643A;--red:#A32318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--ink);color:white;padding:18px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header strong{font-size:18px}header span{color:#A9BBD0;font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);padding:10px 14px;background:var(--white);color:var(--ink);border-radius:8px;font-weight:650}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.danger{color:var(--red);border-color:#e3b8b8}
+button:disabled{opacity:.5;cursor:wait}
+main{max-width:1180px;margin:28px auto;padding:0 20px}
+.welcome{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 18px #1822300a}
+.panel h2{font-size:18px;margin:0 0 6px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+#editor{display:flex;flex-direction:column;gap:12px}.group{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}.group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.group-head b{overflow-wrap:anywhere}
+.field{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;border-top:1px solid #edf0f4}.field label{font-size:13px;font-weight:650;padding-top:9px;overflow-wrap:anywhere}
+.field input,.field textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #cbd3dd;border-radius:7px;color:var(--ink);background:#fff;min-width:0}
+.field textarea{min-height:78px;resize:vertical}.array-item{border:1px solid #e5e9ef;border-radius:9px;padding:12px;margin:10px 0;background:#f9fafc}.array-actions{display:flex;justify-content:flex-end;gap:8px}
+.stat{font-size:30px;font-weight:750}.metric{padding:14px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}
+#status{min-height:24px;font-weight:650;margin:12px 0 0}#status.ok{color:var(--green)}#status.err{color:var(--red)}
+.note{font-size:13px;color:var(--muted);line-height:1.55}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.field{grid-template-columns:1fr;gap:4px}.field label{padding:0}}
+</style></head>
+<body>
+<header><div><strong>Disha Somani / Workspace</strong><br><span>Private portfolio management</span></div><div style="display:flex;gap:8px"><a href="../" style="color:white;align-self:center;margin-right:8px">View site ↗</a><button id="logout">Sign out</button></div></header>
+<main>
+<div class="welcome"><div><h1>Portfolio dashboard</h1><div class="muted" id="who">Checking your session…</div></div><button class="primary" id="save">Save changes</button></div>
+<div class="grid">
+<section class="panel"><h2>Website content</h2><p class="note">Edit your profile, stats, links, articles, scripts, legal work, documents and every other content field below. Changes are saved to the secure database and appear on the public website. For photo and document fields, paste a publicly accessible file URL.</p>
+<div class="toolbar"><button id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="reload">Reload saved version</button></div>
+<div id="editor"><p class="muted">Loading your portfolio…</p></div><p id="status" role="status" aria-live="polite"></p></section>
+<aside class="panel"><h2>Visitor overview</h2><p class="note">Anonymous page and section view counts only. This dashboard does not identify individual visitors or reveal who viewed your profile.</p>
+<div class="metric"><div class="stat" id="totalViews">—</div><div class="muted">Views in the last 30 days</div></div>
+<div id="analyticsList" class="note">Loading analytics…</div>
+<div class="metric"><h2>How publishing works</h2><p class="note">Save changes here. The public site reads the latest saved content from the Worker. Keep the original GitHub content.json as a backup.</p></div>
+</aside></div></main>
+<script>
+(function(){
+const API='https://dark-mud-185b.dishupersonala.workers.dev';
+const editor=document.getElementById('editor'),status=document.getElementById('status');
+let data=null,collapsed=false;
+function say(t,kind){status.textContent=t;status.className=kind||''}
+async function api(path,options){const r=await fetch(API+path,{credentials:'include',...options});let j={};try{j=await r.json()}catch(_){}if(!r.ok)throw new Error(j.error||'Request failed ('+r.status+')');return j}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setAt(path,value){let ref=data;for(let i=0;i<path.length-1;i++)ref=ref[path[i]];ref[path[path.length-1]]=value}
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function node(value,path,label){
+ const wrap=document.createElement('div');
+ if(Array.isArray(value)){
+  const box=document.createElement('div');box.className='group';
+  const head=document.createElement('div');head.className='group-head';
+  const title=document.createElement('b');title.textContent=label+' ('+value.length+')';
+  const add=document.createElement('button');add.textContent='Add item';add.onclick=()=>{value.push(value.length?clone(value[value.length-1]):{});render()};
+  head.append(title,add);box.append(head);
+  value.forEach((item,i)=>{
+   const card=document.createElement('div');card.className='array-item';
+   const child=node(item,path.concat(i),'Item '+(i+1));card.append(child);
+   const actions=document.createElement('div');actions.className='array-actions';
+   const del=document.createElement('button');del.className='danger';del.textContent='Remove item';del.onclick=()=>{value.splice(i,1);render()};
+   actions.append(del);card.append(actions);box.append(card);
+  });
+  wrap.append(box);return wrap;
+ }
+ if(value&&typeof value==='object'){
+  const box=document.createElement('details');box.className='group';box.open=!collapsed;
+  const summary=document.createElement('summary');summary.style.cssText='font-weight:700;cursor:pointer;padding:3px 0';summary.textContent=label;
+  box.append(summary);
+  Object.keys(value).forEach(key=>{
+   const child=node(value[key],path.concat(key),key);
+   if(child.firstChild&&child.firstChild.classList&&child.firstChild.classList.contains('field'))box.append(child.firstChild);
+   else box.append(child);
+  });
+  wrap.append(box);return wrap;
+ }
+ const row=document.createElement('div');row.className='field';
+ const lab=document.createElement('label');lab.textContent=label;row.append(lab);
+ let input;
+ if(typeof value==='boolean'){input=document.createElement('input');input.type='checkbox';input.checked=value;input.onchange=()=>setAt(path,input.checked)}
+ else if(typeof value==='string'&&value.length>110){input=document.createElement('textarea');input.value=value;input.oninput=()=>setAt(path,input.value)}
+ else {input=document.createElement('input');input.type='text';input.value=value==null?'':String(value);input.oninput=()=>setAt(path,input.value)}
+ row.append(input);wrap.append(row);return wrap;
+}
+function render(){editor.replaceChildren();Object.keys(data||{}).forEach(k=>editor.append(node(data[k],[k],k)))}
+async function load(){
+ say('Loading saved content…');
+ const result=await api('/api/content');
+ if(result.initialized&&result.content){data=result.content;say('Saved portfolio content loaded.','ok')}
+ else{const r=await fetch('../content.json');if(!r.ok)throw new Error('Could not load the starting content.json');data=await r.json();say('Starting content loaded. Save once to initialise the secure content store.','ok')}
+ render();
+}
+async function analytics(){
+ try{const a=await api('/api/analytics');document.getElementById('totalViews').textContent=a.totalViews30Days??0;
+ const list=document.getElementById('analyticsList');list.replaceChildren();
+ (a.daily||[]).slice(0,12).forEach(x=>{const p=document.createElement('p');p.textContent=x.day+' · '+x.section+' · '+x.views;list.append(p)});
+ if(!(a.daily||[]).length)list.textContent='No views recorded yet.'}
+ catch(e){document.getElementById('analyticsList').textContent=e.message}
+}
+document.getElementById('save').onclick=async function(){if(!data)return;this.disabled=true;say('Saving…');try{await api('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:data})});say('Saved. Your public portfolio will show the updated content.','ok')}catch(e){say(e.message,'err')}finally{this.disabled=false}};
+document.getElementById('reload').onclick=()=>load().catch(e=>say(e.message,'err'));
+document.getElementById('expand').onclick=()=>{collapsed=false;render()};
+document.getElementById('collapse').onclick=()=>{collapsed=true;render()};
+document.getElementById('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}finally{location.href='login.html'}};
+(async()=>{try{const me=await api('/api/me');if(!me.user){location.href='login.html';return}document.getElementById('who').textContent='Signed in as '+me.user.name+' · '+me.user.email;await load();await analytics()}catch(e){say(e.message,'err');if(/sign in|session/i.test(e.message))location.href='login.html'}})();
+})();
+</script></body></html>
