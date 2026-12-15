@@ -366,6 +366,23 @@ function start(){
     return art;
   };
 
+  B.agreements = function(){
+    var A = S.agreements || {};
+    var items = A.items || [];
+    var list = el('div', {style:'display:flex;flex-direction:column;gap:10px'});
+    var empty = el('p', {class:'cap-label mono'}, 'Sample agreements will be added here soon.');
+    var art = post('agreements', head('Contracts and agreements'), [el('div', {class:'body', style:'padding-top:16px'}, bold(A.headline || 'Contracts I have drafted.', A.text || 'Sample agreements with names and details removed.'), empty, list)]);
+    Promise.all(items.map(function(d){ return d.url ? Promise.resolve(true) : exists(d.file); })).then(function(ok){
+      var n = 0;
+      items.forEach(function(d, i){
+        if (!ok[i]) return; n++;
+        list.appendChild(el('a', {class:'btn', href:d.url || d.file, target:'_blank', rel:'noopener'}, d.title));
+      });
+      if (n) empty.hidden = true;
+    });
+    return art;
+  };
+
   function exists(f){ return fetch(f, {method:'HEAD'}).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
 
   function customFind(id){ var l = Array.isArray(S.custom) ? S.custom : []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
@@ -385,7 +402,7 @@ function start(){
   /* ---------- build the feed in the order given by content.js ---------- */
   var feed = document.getElementById('posts');
   var order = S.sections || ['hire','articles','scripts','brands','praise','legal','writing','documents'];
-  var labels = {hire:['Hire me','H'], articles:['Articles','A'], scripts:['Scripts','S'], brands:['Brands','B'], praise:['Praise','P'], legal:['Legal','L'], learning:['Learning','C'], writing:['Writing','W'], documents:['CV','D']};
+  var labels = {hire:['Hire me','H'], articles:['Articles','A'], scripts:['Scripts','S'], brands:['Brands','B'], praise:['Praise','P'], legal:['Legal','L'], agreements:['Contracts','K'], learning:['Learning','C'], writing:['Writing','W'], documents:['CV','D']};
   var hl = el('nav', {class:'hl', 'aria-label':'Jump to a section'});
   order.forEach(function(id){
     var build = B[id] || customBuilder(id);

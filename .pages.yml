@@ -1,7 +1,13 @@
 # Settings for Pages CMS (pagescms.org): the editor where you change your website without code.
 media:
-  input: images
-  output: /images
+  - name: images
+    label: Pictures
+    input: images
+    output: /images
+  - name: docs
+    label: Documents (PDF, Word)
+    input: docs
+    output: /docs
 
 content:
   - name: site
@@ -13,7 +19,7 @@ content:
       - { name: consultancyName, label: "Name shown on the pinned post", type: string }
       - name: sections
         label: "Sections in order (delete one to hide it, drag to reorder)"
-        description: "Allowed names: hire, articles, scripts, brands, praise, legal, learning, writing, documents, plus the id of any new section you made below."
+        description: "Allowed names: hire, articles, scripts, brands, praise, legal, agreements, learning, writing, documents, plus the id of any new section you made below."
         type: string
         list: true
       - name: profile
@@ -57,6 +63,20 @@ content:
             fields:
               - { name: t, label: "Service name", type: string }
               - { name: d, label: Description, type: text }
+      - name: agreements
+        label: "Contracts and agreements (add your sample agreements here)"
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string }
+          - { name: text, label: "Line under headline", type: text }
+          - name: items
+            label: "Agreements. Tap Add, give a title, upload the file"
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: file, label: "Upload the file", type: image, options: { media: docs } }
+              - { name: url, label: "Or paste a link instead (optional)", type: string }
       - name: articles
         label: Articles
         type: object

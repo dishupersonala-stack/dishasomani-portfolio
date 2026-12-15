@@ -7,6 +7,7 @@
   "brands",
   "praise",
   "legal",
+  "agreements",
   "learning",
   "writing",
   "documents"
@@ -613,5 +614,10 @@
   "headline": "My thoughts and my writing, in one place.",
   "url": "https://open.substack.com/pub/wunny07",
   "text": "Poems and essays, away from briefs and deadlines."
+ },
+ "agreements": {
+  "headline": "Contracts I have drafted.",
+  "text": "Sample agreements with names and details removed.",
+  "items": []
  }
 }
