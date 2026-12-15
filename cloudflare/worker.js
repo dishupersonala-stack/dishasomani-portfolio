@@ -171,7 +171,9 @@ export default {
       }
 
       if (path === "/api/logout" && method === "POST") {
-        const token = getCookie(request, "portfolio_session");
+        const auth = request.headers.get("Authorization") || "";
+        const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+        const token = bearer || getCookie(request, "portfolio_session");
         if (token) await db.prepare("DELETE FROM sessions WHERE id = ?").bind(await hash(token)).run();
         return json({ success: true }, 200, origin, { "Set-Cookie": sessionCookie("", 0) });
       }
