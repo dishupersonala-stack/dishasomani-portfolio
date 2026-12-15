@@ -29,6 +29,13 @@ a{color:var(--indigo)} a:hover{color:var(--ink)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--yellow);padding:10px 14px;z-index:10}
 .skip:focus{left:8px}
 .wrap{max-width:1040px;margin:0 auto;padding:32px 0 64px;display:flex;flex-wrap:wrap;gap:40px 36px;align-items:flex-start}
+.mode-switch{max-width:1040px;margin:22px auto 0;padding:8px;background:#E7EFFB;border:1px solid #CAD9F0;border-radius:999px;display:flex;gap:6px;width:fit-content}
+.mode-switch button{border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:transparent;color:var(--ink);font:600 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.mode-switch button[aria-pressed="true"]{background:var(--indigo);color:#fff;box-shadow:0 2px 8px rgba(23,35,61,.16)}
+.mode-switch button:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.mode-note{max-width:1040px;margin:10px auto 0;padding:0 8px;color:var(--muted);font-size:13px;text-align:center}
+.post[hidden],.hl a[hidden]{display:none!important}
+@media(max-width:520px){.mode-switch{width:100%;border-radius:18px}.mode-switch button{flex:1;padding:10px 12px;font-size:13px}}
 .profile{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .feed{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:44px}
 .f-disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
@@ -128,6 +135,11 @@ textarea{min-height:130px;resize:vertical}
 </head>
 <body>
 <a class="skip" href="#feed">Skip to the posts</a>
+<nav class="mode-switch" aria-label="Choose portfolio area">
+  <button type="button" id="creative-mode" aria-pressed="true">✦ Creative &amp; Business</button>
+  <button type="button" id="legal-mode" aria-pressed="false">§ Law &amp; Legal</button>
+</nav>
+<p class="mode-note" id="mode-note">Stories, content, brands and the work behind them.</p>
 <div class="wrap">
 
   <header class="profile" id="profile"></header>
@@ -412,6 +424,34 @@ function start(){
     if (lab) hl.appendChild(el('a', {href:'#' + id}, el('span', {class:'ring'}, el('span', {}, lab[1])), lab[0]));
   });
   prof.appendChild(hl);
+
+  /* ---------- Creative / Legal portfolio switch ---------- */
+  var creativeBtn = document.getElementById('creative-mode');
+  var legalBtn = document.getElementById('legal-mode');
+  var modeNote = document.getElementById('mode-note');
+  var legalSections = {legal:1, agreements:1, learning:1};
+  function setPortfolioMode(mode){
+    var legal = mode === 'legal';
+    creativeBtn.setAttribute('aria-pressed', legal ? 'false' : 'true');
+    legalBtn.setAttribute('aria-pressed', legal ? 'true' : 'false');
+    modeNote.textContent = legal
+      ? 'Education, legal experience, contracts, drafting and professional development.'
+      : 'Stories, content, brands, campaigns and creative work.';
+    [].forEach.call(feed.children, function(node){
+      var id = node.id || '';
+      node.hidden = legal ? !legalSections[id] : !!legalSections[id];
+    });
+    [].forEach.call(hl.children, function(link){
+      var id = (link.getAttribute('href') || '').slice(1);
+      link.hidden = legal ? !legalSections[id] : !!legalSections[id];
+    });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', legal ? '#law-legal' : '#creative-business');
+    }
+  }
+  creativeBtn.addEventListener('click', function(){ setPortfolioMode('creative'); });
+  legalBtn.addEventListener('click', function(){ setPortfolioMode('legal'); });
+  setPortfolioMode(window.location.hash === '#law-legal' ? 'legal' : 'creative');
 
   /* ---------- extra posts from your Google Sheet (pictures, new sections) ---------- */
   function parseCSV(t){
