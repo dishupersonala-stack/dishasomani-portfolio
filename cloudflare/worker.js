@@ -202,7 +202,7 @@ export default {
         return json({ success:true, id, name, mime, url: new URL("/api/media/"+id, request.url).toString() }, 201, origin);
       }
 
-      const mediaMatch = path.match(/^\\/api\\/media\\/([a-f0-9-]{36})$/i);
+      const mediaMatch = path.match(/^\/api\/media\/([a-f0-9-]{36})$/i);
       if (mediaMatch && method === "GET") {
         const row = await db.prepare("SELECT mime,data_url FROM portfolio_media WHERE id = ?").bind(mediaMatch[1]).first();
         if (!row) return new Response("Not found", { status:404, headers:corsHeaders(origin) });
