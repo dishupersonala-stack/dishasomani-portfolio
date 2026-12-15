@@ -1,107 +1,139 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182230"><title>Portfolio dashboard | Disha Somani</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182230"><title>Portfolio workspace | Disha Somani</title>
 <style>
-:root{--ink:#182230;--paper:#F3F5F8;--white:#fff;--blue:#355B86;--soft:#E8EDF3;--muted:#657181;--line:#D3DAE3;--green:#17643A;--red:#A32318}
+:root{--ink:#182230;--paper:#f3f5f8;--white:#fff;--blue:#355b86;--soft:#e8edf3;--muted:#657181;--line:#d3dae3;--green:#17643a;--red:#a32318}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-header{background:var(--ink);color:white;padding:18px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-header strong{font-size:18px}header span{color:#A9BBD0;font-size:13px}
-button{font:inherit;cursor:pointer;border:1px solid var(--ink);padding:10px 14px;background:var(--white);color:var(--ink);border-radius:8px;font-weight:650}
-button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.danger{color:var(--red);border-color:#e3b8b8}
-button:disabled{opacity:.5;cursor:wait}
-main{max-width:1180px;margin:28px auto;padding:0 20px}
-.welcome{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 18px #1822300a}
-.panel h2{font-size:18px;margin:0 0 6px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-#editor{display:flex;flex-direction:column;gap:12px}.group{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}.group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.group-head b{overflow-wrap:anywhere}
-.field{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;border-top:1px solid #edf0f4}.field label{font-size:13px;font-weight:650;padding-top:9px;overflow-wrap:anywhere}
-.field input,.field textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid #cbd3dd;border-radius:7px;color:var(--ink);background:#fff;min-width:0}
-.field textarea{min-height:78px;resize:vertical}.array-item{border:1px solid #e5e9ef;border-radius:9px;padding:12px;margin:10px 0;background:#f9fafc}.array-actions{display:flex;justify-content:flex-end;gap:8px}
-.stat{font-size:30px;font-weight:750}.metric{padding:14px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}
-#status{min-height:24px;font-weight:650;margin:12px 0 0}#status.ok{color:var(--green)}#status.err{color:var(--red)}
-.note{font-size:13px;color:var(--muted);line-height:1.55}.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.field{grid-template-columns:1fr;gap:4px}.field label{padding:0}}
-</style></head>
-<body>
-<header><div><strong>Disha Somani / Workspace</strong><br><span>Private portfolio management</span></div><div style="display:flex;gap:8px"><a href="../" style="color:white;align-self:center;margin-right:8px">View site ↗</a><button id="logout">Sign out</button></div></header>
-<main>
-<div class="welcome"><div><h1>Portfolio dashboard</h1><div class="muted" id="who">Checking your session…</div></div><button class="primary" id="save">Save changes</button></div>
-<div class="grid">
-<section class="panel"><h2>Website content</h2><p class="note">Edit your profile, stats, links, articles, scripts, legal work, documents and every other content field below. Changes are saved to the secure database and appear on the public website. For photo and document fields, paste a publicly accessible file URL.</p>
-<div class="toolbar"><button id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="reload">Reload saved version</button></div>
-<div id="editor"><p class="muted">Loading your portfolio…</p></div><p id="status" role="status" aria-live="polite"></p></section>
-<aside class="panel"><h2>Visitor overview</h2><p class="note">Anonymous page and section view counts only. This dashboard does not identify individual visitors or reveal who viewed your profile.</p>
-<div class="metric"><div class="stat" id="totalViews">—</div><div class="muted">Views in the last 30 days</div></div>
-<div id="analyticsList" class="note">Loading analytics…</div>
-<div class="metric"><h2>How publishing works</h2><p class="note">Save changes here. The public site reads the latest saved content from the Worker. Keep the original GitHub content.json as a backup.</p></div>
-</aside></div></main>
+header{background:var(--ink);color:#fff;padding:16px max(18px,calc((100vw - 1280px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+header strong{font-size:17px}header small{color:#b9c8d8}button,.button{font:inherit;cursor:pointer;border:1px solid var(--ink);padding:9px 13px;background:#fff;color:var(--ink);border-radius:8px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.danger{color:var(--red);border-color:#e3b8b8}button:disabled{opacity:.55;cursor:wait}
+main{max-width:1280px;margin:26px auto;padding:0 18px}.topline{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 5px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.nav,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 4px 18px #18223008}
+.nav{position:sticky;top:88px;display:flex;flex-direction:column;gap:5px}.nav button{border:0;text-align:left;justify-content:flex-start;background:transparent}.nav button.active{background:var(--soft);color:var(--blue)}
+.content{min-width:0;display:flex;flex-direction:column;gap:14px}.panel h2{font-size:19px;margin:0 0 4px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.group{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0;background:#fff}.group-title{font-weight:750;margin-bottom:9px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0;display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#526071}.field input,.field textarea,.field select{width:100%;font:inherit;padding:9px 10px;border:1px solid #cbd3dd;border-radius:7px;color:var(--ink);background:#fff;min-width:0}.field textarea{min-height:88px;resize:vertical}.field input[type=checkbox]{width:18px;height:18px}
+.item{border:1px solid #e5e9ef;border-radius:10px;padding:12px;margin:10px 0;background:#f9fafc}.item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.item-head b{overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.small{font-size:12px;padding:6px 9px}.addrow{display:flex;justify-content:flex-start;margin-top:10px}.section-note{font-size:13px;color:var(--muted);margin:0 0 12px}
+#status{min-height:24px;font-weight:650;margin-top:10px}#status.ok{color:var(--green)}#status.err{color:var(--red)}.metric{font-size:28px;font-weight:800}.hidden{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}}
+</style></head><body>
+<header><div><strong>Disha Somani / Workspace</strong><br><small>Private portfolio management</small></div><div style="display:flex;gap:8px;align-items:center"><a class="button" href="../" style="color:#182230">View live site ↗</a><button id="saveTop" class="primary">Save changes</button><button id="logout">Sign out</button></div></header>
+<main><div class="topline"><div><h1>Portfolio dashboard</h1><div class="muted" id="who">Checking your session…</div></div><div class="hint">Changes appear on your live website after saving.</div></div>
+<div class="layout"><nav class="nav" id="nav" aria-label="Content sections"></nav><div class="content">
+<section class="panel"><div class="panel-head"><div><h2 id="sectionTitle">Loading workspace</h2><p class="section-note" id="sectionHelp">Your content editor is loading.</p></div><div class="actions"><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div></div><div id="editor">Loading your portfolio…</div><div id="status" role="status" aria-live="polite"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Visitor overview</h2><p class="section-note">Anonymous page and section view counts for the last 30 days.</p></div><div class="metric" id="totalViews">—</div></div><div id="analyticsList" class="hint">Loading analytics…</div></section>
+</div></div></main>
 <script>
 (function(){
-const API='https://dark-mud-185b.dishupersonala.workers.dev';
-const editor=document.getElementById('editor'),status=document.getElementById('status');
-let data=null,collapsed=false;
-function say(t,kind){status.textContent=t;status.className=kind||''}
-async function api(path,options){const r=await fetch(API+path,{credentials:'include',...options});let j={};try{j=await r.json()}catch(_){}if(!r.ok)throw new Error(j.error||'Request failed ('+r.status+')');return j}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setAt(path,value){let ref=data;for(let i=0;i<path.length-1;i++)ref=ref[path[i]];ref[path[path.length-1]]=value}
-function clone(v){return JSON.parse(JSON.stringify(v))}
-function node(value,path,label){
- const wrap=document.createElement('div');
- if(Array.isArray(value)){
-  const box=document.createElement('div');box.className='group';
-  const head=document.createElement('div');head.className='group-head';
-  const title=document.createElement('b');title.textContent=label+' ('+value.length+')';
-  const add=document.createElement('button');add.textContent='Add item';add.onclick=()=>{value.push(value.length?clone(value[value.length-1]):{});render()};
-  head.append(title,add);box.append(head);
-  value.forEach((item,i)=>{
-   const card=document.createElement('div');card.className='array-item';
-   const child=node(item,path.concat(i),'Item '+(i+1));card.append(child);
-   const actions=document.createElement('div');actions.className='array-actions';
-   const del=document.createElement('button');del.className='danger';del.textContent='Remove item';del.onclick=()=>{value.splice(i,1);render()};
-   actions.append(del);card.append(actions);box.append(card);
-  });
-  wrap.append(box);return wrap;
- }
- if(value&&typeof value==='object'){
-  const box=document.createElement('details');box.className='group';box.open=!collapsed;
-  const summary=document.createElement('summary');summary.style.cssText='font-weight:700;cursor:pointer;padding:3px 0';summary.textContent=label;
-  box.append(summary);
-  Object.keys(value).forEach(key=>{
-   const child=node(value[key],path.concat(key),key);
-   if(child.firstChild&&child.firstChild.classList&&child.firstChild.classList.contains('field'))box.append(child.firstChild);
-   else box.append(child);
-  });
-  wrap.append(box);return wrap;
- }
- const row=document.createElement('div');row.className='field';
- const lab=document.createElement('label');lab.textContent=label;row.append(lab);
+const API='https://dark-mud-185b.dishupersonala.workers.dev', TOKEN_KEY='disha_portfolio_admin_token';
+const $=id=>document.getElementById(id), editor=$('editor'),status=$('status');
+let data=null,active='profile',collapsed=false;
+const sections=[
+ ['profile','Profile & contact','Your name, photo, bio, social links and profile statistics.'],
+ ['hire','Work with me','Your services, positioning and introduction.'],
+ ['articles','Articles','Add, edit, reorder or remove published articles.'],
+ ['scripts','Scripts','Manage script cards and the full script text, line by line.'],
+ ['brands','Brands & campaigns','Manage brand groups and names.'],
+ ['praise','Testimonials','Manage founder messages, screenshots and captions.'],
+ ['legal','Legal portfolio','Your legal experience and work highlights.'],
+ ['agreements','Contracts & agreements','Add sample agreements and supporting links.'],
+ ['learning','Learning & certifications','Courses, credentials and current learning.'],
+ ['writing','Personal writing','Your Substack headline, link and description.'],
+ ['documents','CV & documents','Add public links to your CV and writing samples.'],
+ ['custom','Custom sections','Create additional portfolio cards.'],
+ ['settings','Site settings','Section order, contact integrations and supporting settings.']
+];
+const templates={
+ 'profile.stats':{n:'',label:'New statistic'},'profile.links':{text:'New link',url:'https://'},
+ 'hire.services':{t:'New service',d:''},
+ 'articles':{tag:'Article',color:'cream',headline:'New article headline',title:'Article title',text:'Short description',date:'',url:''},
+ 'scripts':{color:'cream',kind:'reel script',title:'New script',quote:'',text:'Short description',full:['Write your script here.']},
+ 'scripts.full':'New script line',
+ 'brands.groups':{title:'New brand group',big:false,names:[]},'brands.groups.names':'New brand',
+ 'praise':{type:'quote',color:'cream',kicker:'A kind word',quote:'Add the testimonial here',src:'',alt:'',caption:''},
+ 'legal.items':{when:'',role:'',what:''},
+ 'agreements.items':{title:'Sample agreement',url:'',file:''},
+ 'learning.items':{name:'Course or certification',by:'Provider',when:'',status:'In progress'},
+ 'documents':{title:'Document name',file:''},
+ 'custom':{id:'new-section',label:'New section',tag:'Portfolio',color:'cream',headline:'New section headline',text:'Description',image:'',linkText:'Open',linkUrl:''}
+};
+function token(){return sessionStorage.getItem(TOKEN_KEY)||''}
+async function api(path,options={}){const headers=new Headers(options.headers||{});if(token())headers.set('Authorization','Bearer '+token());const r=await fetch(API+path,{...options,headers});let j={};try{j=await r.json()}catch(_){}if(!r.ok)throw new Error(j.error||'Request failed ('+r.status+')');return j}
+function say(t,k=''){status.textContent=t;status.className=k}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function getAt(path){return path.reduce((v,k)=>v[k],data)}
+function setAt(path,value){let p=data;for(let i=0;i<path.length-1;i++)p=p[path[i]];p[path[path.length-1]]=value}
+function template(path,arr){const key=path.join('.');let t=templates[key]??templates[path[path.length-1]];if(t!==undefined)return typeof t==='string'?t:clone(t);if(arr.length)return clone(arr[arr.length-1]);return {}}
+function field(label,value,path,wide=false){
+ const box=document.createElement('div');box.className='field'+(wide?' wide':'');
+ const lab=document.createElement('label');lab.textContent=label;box.append(lab);
  let input;
  if(typeof value==='boolean'){input=document.createElement('input');input.type='checkbox';input.checked=value;input.onchange=()=>setAt(path,input.checked)}
- else if(typeof value==='string'&&value.length>110){input=document.createElement('textarea');input.value=value;input.oninput=()=>setAt(path,input.value)}
- else {input=document.createElement('input');input.type='text';input.value=value==null?'':String(value);input.oninput=()=>setAt(path,input.value)}
- row.append(input);wrap.append(row);return wrap;
+ else if(typeof value==='number'){input=document.createElement('input');input.type='number';input.value=value;input.oninput=()=>setAt(path,input.value===''?0:Number(input.value))}
+ else if(typeof value==='string' && (value.length>100 || /text|about|description|quote|full|headline|intro|tagline|what|extra/i.test(String(path[path.length-1])))){input=document.createElement('textarea');input.value=value;input.oninput=()=>setAt(path,input.value)}
+ else{input=document.createElement('input');input.type='text';input.value=value??'';input.oninput=()=>setAt(path,input.value)}
+ if(/url|photo|image|src|file/i.test(String(path[path.length-1]))){input.placeholder='Paste a publicly accessible https:// link';}
+ box.append(input);return box;
 }
-function render(){editor.replaceChildren();Object.keys(data||{}).forEach(k=>editor.append(node(data[k],[k],k)))}
+function renderValue(value,path,label,container){
+ if(Array.isArray(value)){
+  const wrap=document.createElement('div');wrap.className='group';
+  const head=document.createElement('div');head.className='item-head';const title=document.createElement('div');title.className='group-title';title.textContent=label+' · '+value.length;head.append(title);
+  const add=document.createElement('button');add.className='small primary';add.textContent='+ Add item';add.onclick=()=>{value.push(template(path,value));render()};head.append(add);wrap.append(head);
+  value.forEach((item,i)=>{
+   const card=document.createElement('div');card.className='item';const ih=document.createElement('div');ih.className='item-head';const name=document.createElement('b');name.textContent=(typeof item==='object'&&item)?(item.title||item.headline||item.name||item.label||item.t||'Item '+(i+1)):'Item '+(i+1);ih.append(name);
+   const actions=document.createElement('div');actions.className='actions';
+   [['↑',()=>{if(i>0){[value[i-1],value[i]]=[value[i],value[i-1]];render()}}],['↓',()=>{if(i<value.length-1){[value[i+1],value[i]]=[value[i],value[i+1]];render()}}],['Remove',()=>{if(confirm('Remove this item?')){value.splice(i,1);render()}}]].forEach(([txt,fn])=>{const b=document.createElement('button');b.className='small'+(txt==='Remove'?' danger':'');b.textContent=txt;b.onclick=fn;actions.append(b)});
+   ih.append(actions);card.append(ih);
+   if(item&&typeof item==='object'&&!Array.isArray(item)){
+    const grid=document.createElement('div');grid.className='fields';
+    Object.keys(item).forEach(k=>{const v=item[k];if(Array.isArray(v)){const nested=document.createElement('div');nested.className='wide';renderValue(v,path.concat(i,k),k,nested);grid.append(nested)}else if(v&&typeof v==='object'){const nested=document.createElement('div');nested.className='wide';renderValue(v,path.concat(i,k),k,nested);grid.append(nested)}else grid.append(field(k,v,path.concat(i,k),String(v||'').length>100||/text|full|quote|description/i.test(k)))});
+    card.append(grid);
+   }else if(typeof item==='string'||typeof item==='number'){
+    const input=document.createElement('textarea');input.value=String(item);input.oninput=()=>{value[i]=input.value};card.append(input);
+   }
+   wrap.append(card);
+  });
+  container.append(wrap);return;
+ }
+ if(value&&typeof value==='object'){
+  const wrap=document.createElement('div');wrap.className='group';const head=document.createElement('div');head.className='group-title';head.textContent=label;wrap.append(head);
+  const grid=document.createElement('div');grid.className='fields';
+  Object.keys(value).forEach(k=>{const v=value[k];if(Array.isArray(v)||v&&typeof v==='object'){const nested=document.createElement('div');nested.className='wide';renderValue(v,path.concat(k),k,nested);grid.append(nested)}else grid.append(field(k,v,path.concat(k),String(v||'').length>100||/text|about|description|quote|headline|intro|tagline|extra/i.test(k)))});
+  wrap.append(grid);container.append(wrap);return;
+ }
+ container.append(field(label,value,path,true));
+}
+function render(){
+ $('sectionTitle').textContent=sections.find(x=>x[0]===active)?.[1]||active;
+ $('sectionHelp').textContent=sections.find(x=>x[0]===active)?.[2]||'Edit this section of your portfolio.';
+ editor.replaceChildren();
+ const root=active==='settings'?null:data[active];
+ if(active==='settings'){
+  ['consultancyName','sections','scriptsCaption','praiseCaption','sheetCsvUrl','chatTawk'].forEach(k=>{if(k in data)renderValue(data[k],[k],k,editor)});
+  return;
+ }
+ if(root===undefined){say('This section is not present in your content yet.','err');return}
+ renderValue(root,[active],sections.find(x=>x[0]===active)?.[1]||active,editor);
+}
+function buildNav(){
+ const nav=$('nav');nav.replaceChildren();
+ sections.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.className=id===active?'active':'';b.onclick=()=>{active=id;buildNav();render();};nav.append(b)});
+}
+async function save(){const buttons=[$('saveTop')];buttons.forEach(b=>b.disabled=true);say('Saving changes…');try{await api('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:data})});say('Saved successfully. Your live portfolio is updated.','ok')}catch(e){say(e.message,'err')}finally{buttons.forEach(b=>b.disabled=false)}}
 async function load(){
- say('Loading saved content…');
+ const me=await api('/api/me');if(!me.user){sessionStorage.removeItem(TOKEN_KEY);location.href='login.html';return}
+ $('who').textContent='Signed in as '+me.user.name+' · '+me.user.email;
  const result=await api('/api/content');
- if(result.initialized&&result.content){data=result.content;say('Saved portfolio content loaded.','ok')}
- else{const r=await fetch('../content.json');if(!r.ok)throw new Error('Could not load the starting content.json');data=await r.json();say('Starting content loaded. Save once to initialise the secure content store.','ok')}
- render();
+ if(result.initialized&&result.content){data=result.content;say('Saved content loaded.','ok')}
+ else{
+  const r=await fetch('../content.json',{cache:'no-store'});if(!r.ok)throw new Error('Could not load the starter portfolio content.');data=await r.json();
+  await api('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:data})});
+  say('Your existing portfolio has been imported into the database.','ok');
+ }
+ buildNav();render();await analytics();
 }
-async function analytics(){
- try{const a=await api('/api/analytics');document.getElementById('totalViews').textContent=a.totalViews30Days??0;
- const list=document.getElementById('analyticsList');list.replaceChildren();
- (a.daily||[]).slice(0,12).forEach(x=>{const p=document.createElement('p');p.textContent=x.day+' · '+x.section+' · '+x.views;list.append(p)});
- if(!(a.daily||[]).length)list.textContent='No views recorded yet.'}
- catch(e){document.getElementById('analyticsList').textContent=e.message}
-}
-document.getElementById('save').onclick=async function(){if(!data)return;this.disabled=true;say('Saving…');try{await api('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:data})});say('Saved. Your public portfolio will show the updated content.','ok')}catch(e){say(e.message,'err')}finally{this.disabled=false}};
-document.getElementById('reload').onclick=()=>load().catch(e=>say(e.message,'err'));
-document.getElementById('expand').onclick=()=>{collapsed=false;render()};
-document.getElementById('collapse').onclick=()=>{collapsed=true;render()};
-document.getElementById('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}finally{location.href='login.html'}};
-(async()=>{try{const me=await api('/api/me');if(!me.user){location.href='login.html';return}document.getElementById('who').textContent='Signed in as '+me.user.name+' · '+me.user.email;await load();await analytics()}catch(e){say(e.message,'err');if(/sign in|session/i.test(e.message))location.href='login.html'}})();
+async function analytics(){try{const a=await api('/api/analytics');$('totalViews').textContent=a.totalViews30Days??0;$('analyticsList').textContent=(a.daily||[]).slice(0,20).map(x=>x.day+' · '+x.section+' · '+x.views+' views').join('  |  ')||'No views recorded yet.'}catch(e){$('analyticsList').textContent=e.message}}
+$('saveTop').onclick=save;$('expand').onclick=()=>{collapsed=false;editor.querySelectorAll('details').forEach(x=>x.open=true)};$('collapse').onclick=()=>{collapsed=true;editor.querySelectorAll('details').forEach(x=>x.open=false)};
+$('logout').onclick=async()=>{sessionStorage.removeItem(TOKEN_KEY);try{await fetch(API+'/api/logout',{method:'POST'})}catch(_){}location.href='login.html'};
+load().catch(e=>{say(e.message,'err');if(/session|sign in|unauthorized/i.test(e.message)){sessionStorage.removeItem(TOKEN_KEY);location.href='login.html'}});
 })();
 </script></body></html>
