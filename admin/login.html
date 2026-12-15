@@ -80,8 +80,8 @@ a{color:var(--ink)}
       const check=await fetch(API+'/api/me',{method:'GET',credentials:'include'});
       const session=await readJson(check);
       if(check.ok&&session.success!==false){
-        message('You are signed in successfully. The admin dashboard is the next part we are building.','success');
-        form.reset();
+        message('Signed in. Opening your dashboard…','success');
+        window.location.href='dashboard.html';
       }else{
         message('Your password was accepted, but this browser did not confirm the session. Cookie restrictions may be blocking the sign-in session. We need to fix that before using the dashboard.','error');
       }
