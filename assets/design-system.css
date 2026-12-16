@@ -163,3 +163,6 @@ body[data-ds-section="home"] .tile:nth-child(6n){background:var(--ds-sky)}
 :root[data-ds-theme="dark"] footer{border-color:#465159!important;color:#C5CDD0!important}
 :root[data-ds-theme="dark"] .ds-theme-toggle{background:#222A2F!important;color:#F7F7F2!important;border-color:#59656C!important}
 :root[data-ds-theme="dark"] .ds-menu-button{background:#222A2F!important;color:#F7F7F2!important;border-color:#59656C!important}
+
+/* Respect hidden state even where component styles set display explicitly. */
+[hidden]{display:none!important}
