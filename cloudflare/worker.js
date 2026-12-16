@@ -209,8 +209,6 @@ export default {
         return json({success:true,token,user:admin},200,origin,{"Set-Cookie":sessionCookie(token,SESSION_SECONDS)});
       }
 
-      if (path === "/api/login" && method === "POST") return json({error:"Password sign-in is disabled. Use Google sign-in."},410,origin);
-
       if (path === "/api/login" && method === "POST") {
         const body = await readJson(request);
         if (!body) return json({ error: "Invalid request body" }, 400, origin);
