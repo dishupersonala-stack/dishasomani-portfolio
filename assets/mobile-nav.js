@@ -1,7 +1,7 @@
 (function(){
  const API='https://dark-mud-185b.dishupersonala.workers.dev';
  const TOKEN='disha_portfolio_admin_token';
- const links=[['Home','home.html'],['Portfolio','./'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['About','about.html'],['Terms & policies','policies.html']];
+ const links=[['Home','home.html'],['Portfolio','./'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['Instagram','https://www.instagram.com/_dishaa__25_/'],['About','about.html'],['Terms & policies','policies.html']];
  function init(){
   let nav=document.querySelector('nav.page-links')||document.querySelector('body>header nav')||document.querySelector('header nav');
   if(!nav)return;
@@ -9,7 +9,7 @@
   const header=nav.closest('header')||document.createElement('header');
   if(!nav.closest('header')){header.className='ds-site-header';nav.parentNode.insertBefore(header,nav);header.appendChild(nav);}
   header.classList.add('ds-site-header');
-  links.forEach(([label,url])=>{if(![...nav.querySelectorAll('a')].some(a=>a.getAttribute('href')===url)){const a=document.createElement('a');a.href=url;a.textContent=label;if(url.endsWith('.pdf'))a.setAttribute('download','');nav.append(a)}});
+  links.forEach(([label,url])=>{if(![...nav.querySelectorAll('a')].some(a=>a.getAttribute('href')===url)){const a=document.createElement('a');a.href=url;a.textContent=label;if(url.endsWith('.pdf'))a.setAttribute('download','');if(url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer';}if(label==='The Feed')a.classList.add('ds-feed-link');nav.append(a)}});
   const path=location.pathname.split('/').pop()||'index.html';
   nav.querySelectorAll('a').forEach(a=>{const href=a.getAttribute('href');if(href===path||(path==='index.html'&&href==='./'))a.setAttribute('aria-current','page')});
   if(!header.querySelector('.ds-brand')){const brand=document.createElement('a');brand.href='home.html';brand.className='ds-brand';brand.textContent='Disha Somani';header.insertBefore(brand,nav);}
