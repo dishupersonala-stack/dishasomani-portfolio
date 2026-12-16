@@ -147,7 +147,7 @@ async function verifyGoogleCredential(env, credential) {
     if (!response.ok) return null;
     const data = await response.json();
     if (data.aud !== env.GOOGLE_CLIENT_ID || data.email_verified !== "true" ||
-        !data.sub || !data.email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email)) return null;
+        !data.sub || !data.email || data.email.includes(" ") || !data.email.includes("@") || !data.email.split("@")[1].includes(".")) return null;
     if (data.iss && !["accounts.google.com","https://accounts.google.com"].includes(data.iss)) return null;
     return { sub: data.sub, email: data.email.toLowerCase(), name: data.name || data.given_name || data.email.split("@")[0], picture: data.picture || "" };
   } catch { return null; }
