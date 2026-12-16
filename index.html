@@ -138,7 +138,7 @@ textarea{min-height:130px;resize:vertical}
 
 </head>
 <body>
-<div id="owner-tools"><span class="mono" style="font-size:11px">OWNER MODE</span><button id="owner-toggle" class="primary" type="button">Edit pictures</button><button id="owner-discovery" type="button">Edit Discovery</button><button id="owner-save" type="button" hidden>Save</button><button id="owner-exit" type="button" hidden>Exit</button><button id="owner-logout" type="button">Sign out</button></div>
+<div id="owner-tools"><span class="mono" style="font-size:11px">OWNER MODE</span><button id="owner-toggle" class="primary" type="button">Edit pictures</button><button id="owner-discovery" type="button" hidden>Manage Discovery</button><button id="owner-discovery" type="button">Edit Discovery</button><button id="owner-save" type="button" hidden>Save</button><button id="owner-exit" type="button" hidden>Exit</button><button id="owner-logout" type="button">Sign out</button></div>
 <a class="skip" href="#feed">Skip to the posts</a>
 <nav class="page-links" aria-label="Portfolio pages"><a href="home.html">Home</a><a href="./" aria-current="page">Portfolio</a><a href="about.html">About</a><a href="writings.html">Writings</a><a href="feed.html">The Feed</a><a href="policies.html">Terms & policies</a></nav>
 <nav class="mode-switch" aria-label="Choose portfolio area">
@@ -176,6 +176,7 @@ textarea{min-height:130px;resize:vertical}
   <div class="dlg-h"><h2 id="dlg-t"></h2><button class="btn" type="button" id="dlg-x" aria-label="Close">Close</button></div>
   <div class="dlg-b" id="dlg-b"></div>
 </dialog>
+<dialog class="dlg" id="discovery-dialog"><div class="dlg-h"><h2>Discovery editor</h2><button class="btn" id="discovery-close" type="button">Close</button></div><div class="dlg-b"><p class="cap-label mono">OWNER ONLY / DISCOVERY</p><p>Edit the cards shown on your public portfolio. Changes are saved to your portfolio itself.</p><div id="discovery-rows"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="discovery-add" type="button">Add a Discovery card</button><button class="btn primary" id="discovery-save" type="button">Save Discovery</button></div><p id="discovery-status" role="status"></p></div></dialog>
 <script>
 var PORTFOLIO_API = "https://dark-mud-185b.dishupersonala.workers.dev";
 function loadBackupContent(){ return fetch("content.json?v=" + Date.now()).then(function(r){ if(!r.ok) throw new Error("Backup content unavailable"); return r.json(); }); }
@@ -368,6 +369,13 @@ function start(){
       bodyBlock([bold('The writing that is just mine.', W.text)], true, ext('Read on Substack', W.url))]);
   };
 
+  B.discovery = function(){
+    var items=Array.isArray(S.discovery)?S.discovery:[];
+    var slides=items.map(function(it){var cap=el('div',{class:'body'});if(it.title)cap.appendChild(bold(it.title,it.text||''));else if(it.text)cap.appendChild(el('p',{},it.text));if(it.link)cap.appendChild(ext(it.linkText||'Open',it.link));if(it.image)return el('div',{class:'art',style:'background:var(--white)'},el('div',{class:'shot'},el('div',{},el('img',{src:imgUrl(it.image)||it.image,alt:it.title||'Discovery image',loading:'lazy'}))),cap);return el('div',{class:'art'},el('div',{class:'tile c-'+(it.color||'cream')},el('span',{class:'k mono'},it.section||'Discovery'),el('p',{class:'hd'},it.title||it.text||'Discovery card')),cap);});
+    if(!slides.length)slides.push(el('div',{class:'body'},bold('A little more of what I find.','Selected stories, projects and visual discoveries will appear here.')));
+    return post('discovery',head('Discovery / selected work'),slides.length>1?carousel('Discovery cards',slides):slides);
+  };
+
   B.documents = function(){
     var items = [];
     var cvUrl = S.cv && (S.cv.url || S.cv.file);
@@ -424,7 +432,7 @@ function start(){
   /* ---------- build the feed in the order given by content.js ---------- */
   var feed = document.getElementById('posts');
   var order = S.sections || ['hire','articles','scripts','brands','praise','legal','writing','documents'];
-  var labels = {hire:['Hire me','✦'], articles:['Articles','✎'], scripts:['Scripts','▶'], brands:['Brands','◈'], praise:['Praise','♡'], legal:['Legal','§'], agreements:['Contracts','⌑'], learning:['Learning','✧'], writing:['Writing','☷'], documents:['CV','↓']};
+  var labels = {hire:['Hire me','✦'], articles:['Articles','✎'], scripts:['Scripts','▶'], brands:['Brands','◈'], praise:['Praise','♡'], legal:['Legal','§'], agreements:['Contracts','⌑'], learning:['Learning','✧'], writing:['Writing','☷'], documents:['CV','↓'], discovery:['Discovery','⌕']};
   var hl = el('nav', {class:'hl', 'aria-label':'Jump to a section'});
   order.forEach(function(id){
     var build = B[id] || customBuilder(id);
@@ -557,33 +565,21 @@ function start(){
       .catch(function(err){st.textContent=err.message+' You can also email '+P.email+'.';});
   });
   (function(){
-    var tools=document.getElementById('owner-tools'),logout=document.getElementById('owner-logout'),toggle=document.getElementById('owner-toggle'),discoveryBtn=document.getElementById('owner-discovery'),save=document.getElementById('owner-save'),exit=document.getElementById('owner-exit'),editing=false,dirty=false;
-    function authHeaders(json){var h=json?{'Content-Type':'application/json'}:{},t=localStorage.getItem('disha_portfolio_admin_token')||'';if(t)h.Authorization='Bearer '+t;return h;}
-    function markDirty(){dirty=true;save.hidden=false;}
-    function editItem(idx){
-      var it=S.discovery&&S.discovery[idx];if(!it)return;
-      var section=prompt('Discovery section',it.section||'More');if(section===null)return;
-      var title=prompt('Card title',it.title||'');if(title===null)return;
-      var text=prompt('Card text',it.text||'');if(text===null)return;
-      var image=prompt('Image URL (HTTPS, or leave blank)',it.image||'');if(image===null)return;
-      var link=prompt('Link URL (optional)',it.link||'');if(link===null)return;
-      var linkText=prompt('Link label',it.linkText||'Open');if(linkText===null)return;
-      if(image.trim()&&!/^https:\/\//i.test(image.trim())){alert('Use a public HTTPS image URL.');return;}
-      if(link.trim()&&!/^https:\/\//i.test(link.trim())){alert('Use a public HTTPS link.');return;}
-      Object.assign(it,{section:section.trim()||'More',title:title.trim(),text:text.trim(),image:image.trim(),link:link.trim(),linkText:linkText.trim()||'Open'});
-      markDirty();document.querySelectorAll('article[id^="x-"]').forEach(function(n){n.remove();});var nav=prof.querySelector('.hl');if(nav)nav.querySelectorAll('a[href^="#x-"]').forEach(function(n){n.remove();});renderDiscovery(S.discovery);if(editing)document.querySelectorAll('.art img').forEach(function(img){img.dataset.ownerImage='1';img.title='Tap to replace this picture';});
-    }
-    fetch(PORTFOLIO_API+'/api/me',{headers:authHeaders(false),credentials:'include',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!d.user)return;tools.style.display='flex';
-      toggle.addEventListener('click',function(){editing=!editing;document.body.classList.toggle('owner-edit',editing);toggle.textContent=editing?'Picture editing on':'Edit pictures';save.hidden=!editing&&!dirty;exit.hidden=!editing;document.querySelectorAll('#profile img,.post img,.art img').forEach(function(img){img.dataset.ownerImage='1';img.title='Tap to replace this picture';});});
-      discoveryBtn.addEventListener('click',function(){if(!Array.isArray(S.discovery)||!S.discovery.length){alert('Discovery items are still loading from the connected sheet. Try again in a moment.');return;}var raw=prompt('Enter the Discovery card number to edit (1-'+S.discovery.length+').\n\n'+S.discovery.map(function(x,i){return (i+1)+'. '+(x.title||x.section||'Untitled');}).join('\n'));if(raw===null)return;var n=Number(raw);if(!Number.isInteger(n)||n<1||n>S.discovery.length){alert('That card number is not valid.');return;}editItem(n-1);});
-      logout.addEventListener('click',function(){var t=localStorage.getItem('disha_portfolio_admin_token')||'';localStorage.removeItem('disha_portfolio_admin_token');fetch(PORTFOLIO_API+'/api/logout',{method:'POST',headers:t?{'Authorization':'Bearer '+t}:{},credentials:'include'}).finally(function(){location.reload();});});
-      exit.addEventListener('click',function(){editing=false;document.body.classList.remove('owner-edit');toggle.textContent='Edit pictures';exit.hidden=true;});
-      document.addEventListener('click',function(ev){var img=ev.target.closest('img[data-discovery-image]');if(!editing||!img)return;ev.preventDefault();ev.stopPropagation();var idx=Number(img.dataset.discoveryImage),it=S.discovery&&S.discovery[idx];if(!it)return;var next=prompt('Replace this Discovery image with a public HTTPS URL.',it.image||img.src);if(next===null)return;next=next.trim();if(next&&!/^https:\/\//i.test(next)){alert('Please use a public HTTPS image URL.');return;}it.image=next;img.src=next;markDirty();},true);
-      document.addEventListener('click',function(ev){var card=ev.target.closest('[data-discovery-index]');if(!editing||!card||ev.target.closest('a,button'))return;var idx=Number(card.dataset.discoveryIndex);if(Number.isInteger(idx))editItem(idx);},true);
-      save.addEventListener('click',function(){save.disabled=true;save.textContent='Saving…';fetch(PORTFOLIO_API+'/api/content',{method:'PUT',credentials:'include',headers:authHeaders(true),body:JSON.stringify({content:S})}).then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||'Could not save changes');return x;});}).then(function(){dirty=false;save.hidden=true;save.textContent='Saved';setTimeout(function(){save.textContent='Save';},1400);}).catch(function(e){alert(e.message);save.textContent='Save';}).finally(function(){save.disabled=false;});});
-      window.addEventListener('discovery-imported',function(){if(editing)document.querySelectorAll('#profile img,.post img,.art img').forEach(function(img){img.dataset.ownerImage='1';});});
-    }).catch(function(){});
-  })();}
+    var tools=document.getElementById('owner-tools'),toggle=document.getElementById('owner-toggle'),save=document.getElementById('owner-save'),exit=document.getElementById('owner-exit'),manage=document.getElementById('owner-discovery'),dialog=document.getElementById('discovery-dialog'),rows=document.getElementById('discovery-rows'),editing=false,dirty=false;
+    function headers(){var h={'Content-Type':'application/json'},t=localStorage.getItem('disha_portfolio_admin_token')||'';if(t)h.Authorization='Bearer '+t;return h;}
+    function saveData(done){fetch(PORTFOLIO_API+'/api/content',{method:'PUT',credentials:'include',headers:headers(),body:JSON.stringify({content:S})}).then(function(r){return r.json().then(function(x){if(!r.ok)throw Error(x.error||'Could not save');return x;});}).then(function(){dirty=false;save.hidden=true;save.textContent='Saved';if(done)done();setTimeout(function(){save.textContent='Save';},1400);}).catch(function(e){alert(e.message);save.textContent='Save';}).finally(function(){save.disabled=false;});}
+    function field(label,key,item){var wrap=document.createElement('label');wrap.style.cssText='display:block;margin:10px 0;font-weight:600;font-size:13px';wrap.textContent=label;var input=document.createElement(key==='text'?'textarea':'input');input.value=item[key]||'';input.style.cssText='display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #cbd3dd;border-radius:8px;font:inherit';input.addEventListener('input',function(){item[key]=input.value;dirty=true;save.hidden=false;});wrap.appendChild(input);return wrap;}
+    function renderRows(){rows.replaceChildren();if(!Array.isArray(S.discovery))S.discovery=[];S.discovery.forEach(function(item,i){var card=document.createElement('section');card.style.cssText='border:1px solid #d3dae3;border-radius:12px;padding:12px;margin:12px 0';var title=document.createElement('strong');title.textContent='Card '+(i+1);card.appendChild(title);[['section','Category'],['title','Headline'],['text','Description'],['image','Image URL (public HTTPS)'],['link','Link URL'],['linkText','Link label']].forEach(function(x){card.appendChild(field(x[1],x[0],item));});var remove=document.createElement('button');remove.type='button';remove.textContent='Remove card';remove.className='btn';remove.addEventListener('click',function(){S.discovery.splice(i,1);dirty=true;save.hidden=false;renderRows();});card.appendChild(remove);rows.appendChild(card);});}
+    fetch(PORTFOLIO_API+'/api/me',{headers:headers(),credentials:'include',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!d.user)return;tools.style.display='flex';manage.hidden=false;
+      toggle.addEventListener('click',function(){editing=!editing;document.body.classList.toggle('owner-edit',editing);toggle.textContent=editing?'Picture editing on':'Edit pictures';save.hidden=!editing||!dirty;exit.hidden=!editing;document.querySelectorAll('#profile img,.post img,.art img').forEach(function(img){img.dataset.ownerImage='1';img.title='Tap to replace this picture';});});
+      manage.addEventListener('click',function(){renderRows();dialog.showModal();});
+      document.getElementById('discovery-close').addEventListener('click',function(){dialog.close();});
+      document.getElementById('discovery-add').addEventListener('click',function(){S.discovery.push({section:'Discovery',title:'',text:'',image:'',link:'',linkText:'Open',color:'cream'});dirty=true;save.hidden=false;renderRows();});
+      document.getElementById('discovery-save').addEventListener('click',function(){var b=this;b.disabled=true;saveData(function(){document.getElementById('discovery-status').textContent='Discovery updated on your live portfolio.';});});
+      exit.addEventListener('click',function(){editing=false;document.body.classList.remove('owner-edit');toggle.textContent='Edit pictures';save.hidden=true;exit.hidden=true;});
+      document.addEventListener('click',function(ev){var img=ev.target.closest('img[data-owner-image]');if(!editing||!img)return;ev.preventDefault();ev.stopPropagation();var old=img.getAttribute('src')||'',next=prompt('Paste the new public HTTPS image URL.',old);if(next===null)return;next=next.trim();if(!/^https:\/\//i.test(next)){alert('Please use a public HTTPS image link.');return;}var changed=0;function walk(o){if(!o||typeof o!=='object')return;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'&&v===old&&/photo|image|src/i.test(k)){o[k]=next;changed++;}else if(v&&typeof v==='object')walk(v);});}walk(S);if(!changed){alert('Use Manage Discovery to edit Discovery cards and their images.');return;}img.src=next;dirty=true;save.hidden=false;},true);
+      save.addEventListener('click',function(){save.disabled=true;save.textContent='Saving…';saveData();});
+    }).catch(function(){});  })();}
 </script>
 
 
