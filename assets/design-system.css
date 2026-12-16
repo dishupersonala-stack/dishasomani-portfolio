@@ -166,3 +166,35 @@ body[data-ds-section="home"] .tile:nth-child(6n){background:var(--ds-sky)}
 
 /* Respect hidden state even where component styles set display explicitly. */
 [hidden]{display:none!important}
+
+/* Final contrast pass: dark mode is charcoal with clear, warm-white typography. */
+:root[data-ds-theme="dark"]{
+ color-scheme:dark;--ds-paper:#171D21;--ds-surface:#242D32;--ds-ink:#F5F3ED;
+ --ds-muted:#C6CECA;--ds-line:#46545A;--ds-accent:#A9D8CC;
+ --ds-aqua:#293F3A;--ds-blue:#303B49;--ds-sand:#453C33;
+ --ds-lavender:#3C3548;--ds-rose:#463638;--ds-sky:#2D4147;
+ --paper:#171D21;--ink:#F5F3ED;--white:#242D32;--muted:#C6CECA;
+}
+:root[data-ds-theme="dark"] body{background:#171D21!important;color:#F5F3ED!important}
+:root[data-ds-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend,summary,dt,dd,li,p,blockquote,figcaption,small,span,time,code){color:inherit}
+:root[data-ds-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend){color:#F8F6F0!important}
+:root[data-ds-theme="dark"] body :is(p,li,blockquote,figcaption,small,time,.lead,.muted,.hint,.meta,.mode-note,.eyebrow){color:#C6CECA!important}
+:root[data-ds-theme="dark"] body :is(.tile,.panel,.card,.post,.item,.project-card,.testimonial-card,.latest,.latest-card,.owner-added-card,.contact,.brands,.shot,.dlg){background:#242D32!important;color:#F5F3ED!important;border-color:#46545A!important}
+:root[data-ds-theme="dark"] body a{color:#A9D8CC}
+:root[data-ds-theme="dark"] body a:hover{color:#E4F4EF}
+:root[data-ds-theme="dark"] body :is(button,.button,.btn){color:#F5F3ED}
+:root[data-ds-theme="dark"] body :is(input,textarea,select){background:#1D262B!important;color:#F5F3ED!important;border:1px solid #637078!important}
+:root[data-ds-theme="dark"] body :is(input,textarea,select)::placeholder{color:#AEBBB6!important}
+:root[data-ds-theme="dark"] .ds-menu-button,:root[data-ds-theme="dark"] .ds-theme-toggle{background:#263238!important;color:#F5F3ED!important;border-color:#68777C!important}
+:root[data-ds-theme="dark"] .ds-site-header nav{background:#20292E!important;color:#F5F3ED!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a{color:#F5F3ED!important;border-color:#46545A!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a[aria-current=page]{color:#fff!important;border-left-color:#A9D8CC!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a[href*="instagram.com"]{background:#3B2934!important;color:#F2C4DA!important;border-color:#87556D!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a.ds-feed-link{background:#293F3A!important;color:#E7F4EF!important;border-color:#83B5A9!important}
+:root[data-ds-theme="dark"] .mode-switch{background:#242D32!important;border-color:#46545A!important}
+:root[data-ds-theme="dark"] .mode-switch button{color:#F5F3ED!important}
+:root[data-ds-theme="dark"] .mode-switch button[aria-pressed="true"]{background:#6F9A90!important;color:#101B19!important}
+:root[data-ds-theme="dark"] .ring{background:linear-gradient(135deg,#A9D8CC,#C7B3A6)!important}
+:root[data-ds-theme="dark"] footer{background:transparent!important;color:#C6CECA!important;border-color:#46545A!important}
+:root[data-ds-theme="dark"] .owner-added-card{background:#242D32!important;color:#F5F3ED!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
