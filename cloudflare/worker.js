@@ -301,6 +301,20 @@ export default {
         if(token) await db.prepare("DELETE FROM reader_sessions WHERE token_hash=?").bind(await hash(token)).run();
         return json({success:true},200,origin,{"Set-Cookie":"portfolio_reader=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"});
       }
+      if(path==="/api/reader/account"&&method==="DELETE"){
+        const reader=await currentReader(request); if(!reader) return json({error:"Please sign in again."},401,origin);
+        await db.batch([
+          db.prepare("DELETE FROM feed_likes WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM feed_comments WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM feed_posts WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM feed_reports WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM article_requests WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM reader_consents WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM reader_sessions WHERE reader_id=?").bind(reader.id),
+          db.prepare("DELETE FROM readers WHERE id=?").bind(reader.id)
+        ]);
+        return json({success:true},200,origin);
+      }
       if (path === "/api/feed" && method === "GET") {
         const rows=await db.prepare(`SELECT p.id,p.body,p.created_at,r.display_name,
           (SELECT COUNT(*) FROM feed_likes l WHERE l.post_id=p.id) AS likes,
