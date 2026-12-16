@@ -136,6 +136,19 @@ async function currentAdmin(request, db) {
     WHERE sessions.id = ? AND sessions.expires_at > ? AND admins.is_active = 1`)
     .bind(await hash(token), new Date().toISOString()).first();
 }
+async function verifyGoogleCredential(env, credential) {
+  if (!env.GOOGLE_CLIENT_ID || typeof credential !== "string" || credential.length > 10000) return null;
+  try {
+    const response = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(credential));
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (data.aud !== env.GOOGLE_CLIENT_ID || data.email_verified !== "true" ||
+        !data.sub || !data.email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(data.email)) return null;
+    if (data.iss && !["accounts.google.com","https://accounts.google.com"].includes(data.iss)) return null;
+    return { sub: data.sub, email: data.email.toLowerCase(), name: data.name || data.given_name || data.email.split("@")[0], picture: data.picture || "" };
+  } catch { return null; }
+}
+
 function validContent(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) || !value.profile || typeof value.profile !== "object") return false;
   try { return new TextEncoder().encode(JSON.stringify(value)).length <= MAX_CONTENT_BYTES; }
@@ -173,6 +186,23 @@ export default {
           .bind(id, name, email, `${iterations}:${salt}:${digest}`).run();
         if (!result.meta || result.meta.changes === 0) return json({ error: "Initial admin already exists" }, 409, origin);
         return json({ success: true, message: "Main admin created" }, 201, origin);
+      }
+
+      if (path === "/api/auth/config" && method === "GET") {
+        return json({ googleClientId: env.GOOGLE_CLIENT_ID || "" }, 200, origin);
+      }
+
+      if (path === "/api/auth/google" && method === "POST") {
+        const body = await readJson(request);
+        const identity = await verifyGoogleCredential(env, body?.credential);
+        if (!identity) return json({ error: "Google sign-in could not be verified. Please try again." }, 401, origin);
+        const admin = await db.prepare("SELECT id,name,email,role FROM admins WHERE email=? AND is_active=1").bind(identity.email).first();
+        if (!admin) return json({ error: "This Google account is not authorised as the portfolio owner." }, 403, origin);
+        const token = toHex(crypto.getRandomValues(new Uint8Array(32)));
+        const expires = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString();
+        await db.prepare("DELETE FROM sessions WHERE expires_at<=?").bind(new Date().toISOString()).run();
+        await db.prepare("INSERT INTO sessions(id,admin_id,expires_at) VALUES(?,?,?)").bind(await hash(token),admin.id,expires).run();
+        return json({success:true,token,user:admin},200,origin,{"Set-Cookie":sessionCookie(token,SESSION_SECONDS)});
       }
 
       if (path === "/api/login" && method === "POST") {
@@ -273,6 +303,23 @@ export default {
         await db.prepare("INSERT INTO community_rate_limits(rate_key,action) VALUES(?,?)").bind(rateKey,action).run();
         return true;
       }
+      if (path === "/api/reader/google" && method === "POST") {
+        const body = await readJson(request);
+        const identity = await verifyGoogleCredential(env, body?.credential);
+        if (!identity) return json({error:"Google sign-in could not be verified. Please try again."},401,origin);
+        if (body.acceptedTerms !== true) return json({error:"Please agree to the Terms & Conditions and Privacy Policy to continue."},400,origin);
+        if (!(await rateLimit("reader-google-global","reader-google-global",15,60))) return json({error:"Too many sign-in attempts. Please try again later."},429,origin);
+        await db.prepare("INSERT INTO readers(id,email,display_name) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET display_name=excluded.display_name")
+          .bind(crypto.randomUUID(),identity.email,identity.name.slice(0,60)).run();
+        const reader=await db.prepare("SELECT id,email,display_name FROM readers WHERE email=?").bind(identity.email).first();
+        await db.prepare("INSERT OR IGNORE INTO reader_consents(reader_id,policy_version) VALUES(?,?)").bind(reader.id,"2026-12-17").run();
+        await db.prepare("DELETE FROM reader_sessions WHERE expires_at<=?").bind(new Date().toISOString()).run();
+        const token=toHex(crypto.getRandomValues(new Uint8Array(32)));
+        const expires=new Date(Date.now()+READER_SESSION_SECONDS*1000).toISOString();
+        await db.prepare("INSERT INTO reader_sessions(token_hash,reader_id,expires_at) VALUES(?,?,?)").bind(await hash(token),reader.id,expires).run();
+        return json({success:true,token,reader,verified:true},200,origin,{"Set-Cookie":"portfolio_reader="+token+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age="+READER_SESSION_SECONDS});
+      }
+
       if (path === "/api/reader/session" && method === "POST") {
         const body=await readJson(request);
         const email=typeof body?.email==="string"?body.email.trim().toLowerCase():"";
