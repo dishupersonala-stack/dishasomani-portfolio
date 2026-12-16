@@ -275,6 +275,7 @@ export default {
         const name=typeof body?.name==="string"?body.name.trim().slice(0,60):"";
         if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !name) return json({error:"Enter a name and valid email address."},400,origin);
         if (body.acceptedTerms !== true) return json({error:"Please agree to the Terms & Conditions and Privacy Policy to continue."},400,origin);
+        if (!(await rateLimit("reader-session-global","reader-session-global",10,60))) return json({error:"Too many sign-in attempts from this connection. Please try again later."},429,origin);
         const key=await hash(email);
         if (!(await rateLimit(key,"reader-session",5,60))) return json({error:"Too many sign-in attempts. Please try again later."},429,origin);
         await db.prepare("INSERT INTO readers(id,email,display_name) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET display_name=excluded.display_name")
@@ -308,7 +309,7 @@ export default {
         const reader=await currentReader(request); if(!reader) return json({error:"Enter your email to join the conversation."},401,origin);
         const body=await readJson(request), content=typeof body?.body==="string"?body.body.trim():"";
         if(!content||content.length>1200) return json({error:"Posts must contain 1 to 1,200 characters."},400,origin);
-        if(!(await rateLimit(reader.id,"post",5,60))) return json({error:"Posting limit reached. Please try again later."},429,origin);
+        if(!(await rateLimit(reader.id,"post",5,60)) || !(await rateLimit("global-post","post-global",10,60))) return json({error:"Posting limit reached. Please try again later."},429,origin);
         const id=crypto.randomUUID();
         await db.prepare("INSERT INTO feed_posts(id,reader_id,body) VALUES(?,?,?)").bind(id,reader.id,content).run();
         return json({success:true,id},201,origin);
@@ -322,7 +323,7 @@ export default {
         const reader=await currentReader(request); if(!reader) return json({error:"Sign in to comment."},401,origin);
         const body=await readJson(request), content=typeof body?.body==="string"?body.body.trim():"";
         if(!content||content.length>600) return json({error:"Comments must contain 1 to 600 characters."},400,origin);
-        if(!(await rateLimit(reader.id,"comment",20,60))) return json({error:"Commenting limit reached. Try later."},429,origin);
+        if(!(await rateLimit(reader.id,"comment",20,60)) || !(await rateLimit("global-comment","comment-global",40,60))) return json({error:"Commenting limit reached. Try later."},429,origin);
         const exists=await db.prepare("SELECT id FROM feed_posts WHERE id=? AND status='published'").bind(commentsMatch[1]).first();
         if(!exists) return json({error:"Post not found."},404,origin);
         await db.prepare("INSERT INTO feed_comments(id,post_id,reader_id,body) VALUES(?,?,?,?)").bind(crypto.randomUUID(),commentsMatch[1],reader.id,content).run();
