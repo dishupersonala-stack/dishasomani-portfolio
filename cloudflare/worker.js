@@ -362,6 +362,13 @@ export default {
           ORDER BY CASE f.status WHEN 'open' THEN 0 ELSE 1 END,f.created_at DESC LIMIT 150`).all();
           return json({items:rows.results||[]},200,origin);
         }
+        if(kind==="readers"){
+          const rows=await db.prepare(`SELECT r.id,r.display_name,r.email,r.created_at,
+            (SELECT COUNT(*) FROM feed_posts p WHERE p.reader_id=r.id) AS posts,
+            (SELECT COUNT(*) FROM feed_comments c WHERE c.reader_id=r.id) AS comments
+            FROM readers r ORDER BY r.created_at DESC LIMIT 200`).all();
+          return json({items:rows.results||[]},200,origin);
+        }
         const rows=await db.prepare("SELECT a.*,r.display_name,r.email FROM article_requests a JOIN readers r ON r.id=a.reader_id ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,created_at DESC LIMIT 150").all();
         return json({items:rows.results||[]},200,origin);
       }
