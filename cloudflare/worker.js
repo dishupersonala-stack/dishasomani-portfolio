@@ -320,6 +320,34 @@ export default {
         return json({success:true,token,reader,verified:true},200,origin,{"Set-Cookie":"portfolio_reader="+token+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age="+READER_SESSION_SECONDS});
       }
 
+      if (path === "/api/auth/config" && method === "GET") {
+        return json({ googleClientId: env.GOOGLE_CLIENT_ID || "" }, 200, origin);
+      }
+      if (path === "/api/reader/google" && method === "POST") {
+        if (!env.GOOGLE_CLIENT_ID) return json({error:"Google sign-in is not configured yet."},503,origin);
+        const body=await readJson(request);
+        const credential=typeof body?.credential==="string"?body.credential:"";
+        if (!credential || credential.length>10000) return json({error:"Google credential is missing or invalid."},400,origin);
+        const verify=await fetch("https://oauth2.googleapis.com/tokeninfo?id_token="+encodeURIComponent(credential));
+        if(!verify.ok) return json({error:"Google could not verify this sign-in. Please try again."},401,origin);
+        const claims=await verify.json();
+        const issuerOk=claims.iss==="https://accounts.google.com"||claims.iss==="accounts.google.com";
+        if(!issuerOk||claims.aud!==env.GOOGLE_CLIENT_ID||claims.email_verified!=="true"||Number(claims.exp)<=Math.floor(Date.now()/1000)||!claims.email)
+          return json({error:"Your Google sign-in could not be verified for this website."},401,origin);
+        const email=String(claims.email).trim().toLowerCase();
+        const name=String(claims.name||claims.given_name||email.split("@")[0]).trim().slice(0,60);
+        if(!(await rateLimit("google-reader-session","google-reader-session",20,60))) return json({error:"Too many sign-in attempts. Please try again later."},429,origin);
+        await db.prepare("INSERT INTO readers(id,email,display_name) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET display_name=excluded.display_name")
+          .bind(crypto.randomUUID(),email,name).run();
+        const reader=await db.prepare("SELECT id,email,display_name FROM readers WHERE email=?").bind(email).first();
+        await db.prepare("INSERT OR IGNORE INTO reader_consents(reader_id,policy_version) VALUES(?,?)").bind(reader.id,"2026-12-17").run();
+        await db.prepare("DELETE FROM reader_sessions WHERE expires_at<=?").bind(new Date().toISOString()).run();
+        const token=toHex(crypto.getRandomValues(new Uint8Array(32)));
+        const expires=new Date(Date.now()+READER_SESSION_SECONDS*1000).toISOString();
+        await db.prepare("INSERT INTO reader_sessions(token_hash,reader_id,expires_at) VALUES(?,?,?)").bind(await hash(token),reader.id,expires).run();
+        return json({success:true,token,reader,verified:true},200,origin,{"Set-Cookie":"portfolio_reader="+token+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age="+READER_SESSION_SECONDS});
+      }
+
       if (path === "/api/reader/session" && method === "POST") {
         const body=await readJson(request);
         const email=typeof body?.email==="string"?body.email.trim().toLowerCase():"";
