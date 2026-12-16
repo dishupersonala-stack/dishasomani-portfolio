@@ -12,7 +12,7 @@
   links.forEach(([label,url])=>{if(![...nav.querySelectorAll('a')].some(a=>a.getAttribute('href')===url)){const a=document.createElement('a');a.href=url;a.textContent=label;if(url.endsWith('.pdf'))a.setAttribute('download','');if(url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer';}if(label==='The Feed')a.classList.add('ds-feed-link');nav.append(a)}});
   const path=location.pathname.split('/').pop()||'index.html';
   nav.querySelectorAll('a').forEach(a=>{const href=a.getAttribute('href');if(href===path||(path==='index.html'&&href==='./'))a.setAttribute('aria-current','page')});
-  if(!header.querySelector('.ds-brand')){const brand=document.createElement('a');brand.href='home.html';brand.className='ds-brand';brand.textContent='Disha Somani';header.insertBefore(brand,nav);}
+  let brand=header.querySelector('.ds-brand')||[...header.children].find(x=>x.tagName==='A'&&x!==nav);if(brand){brand.classList.add('ds-brand');}else{brand=document.createElement('a');brand.href='home.html';brand.className='ds-brand';brand.textContent='Disha Somani';header.insertBefore(brand,nav);}
   let account=nav.querySelector('.ds-account-block');
   if(!account){account=document.createElement('section');account.className='ds-account-block';account.innerHTML='<div class="ds-account-heading">ACCOUNT</div><a class="ds-account-action" href="account.html">Sign in</a>';nav.append(account);}
   const action=account.querySelector('.ds-account-action');
