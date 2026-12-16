@@ -138,7 +138,7 @@ textarea{min-height:130px;resize:vertical}
 
 </head>
 <body>
-<div id="owner-tools"><span class="mono" style="font-size:11px">OWNER MODE</span><button id="owner-toggle" class="primary" type="button">Edit pictures</button><button id="owner-discovery" type="button" hidden>Manage Discovery</button><button id="owner-discovery" type="button">Edit Discovery</button><button id="owner-save" type="button" hidden>Save</button><button id="owner-exit" type="button" hidden>Exit</button><button id="owner-logout" type="button">Sign out</button></div>
+<div id="owner-tools"><span class="mono" style="font-size:11px">OWNER MODE</span><button id="owner-toggle" class="primary" type="button">Edit pictures</button><button id="owner-discovery" type="button">Manage Discovery</button><button id="owner-save" type="button" hidden>Save</button><button id="owner-exit" type="button" hidden>Exit</button><button id="owner-logout" type="button">Sign out</button></div>
 <a class="skip" href="#feed">Skip to the posts</a>
 <nav class="page-links" aria-label="Portfolio pages"><a href="home.html">Home</a><a href="./" aria-current="page">Portfolio</a><a href="about.html">About</a><a href="writings.html">Writings</a><a href="feed.html">The Feed</a><a href="policies.html">Terms & policies</a></nav>
 <nav class="mode-switch" aria-label="Choose portfolio area">
@@ -576,10 +576,12 @@ function start(){
       manage.addEventListener('click',function(){renderRows();dialog.showModal();});
       document.getElementById('discovery-close').addEventListener('click',function(){dialog.close();});
       document.getElementById('discovery-add').addEventListener('click',function(){S.discovery.push({section:'Discovery',title:'',text:'',image:'',link:'',linkText:'Open',color:'cream'});dirty=true;save.hidden=false;renderRows();});
-      document.getElementById('discovery-save').addEventListener('click',function(){var b=this;b.disabled=true;saveData(function(){document.getElementById('discovery-status').textContent='Discovery updated on your live portfolio.';});});
+      document.getElementById('discovery-save').addEventListener('click',function(){var b=this;b.disabled=true;saveData(function(){document.getElementById('discovery-status').textContent='Discovery updated on your live portfolio.';document.querySelectorAll('article[id^="x-"]').forEach(function(n){n.remove();});var nav=prof.querySelector('.hl');if(nav)nav.querySelectorAll('a[href^="#x-"]').forEach(function(n){n.remove();});renderDiscovery(S.discovery);});});
       exit.addEventListener('click',function(){editing=false;document.body.classList.remove('owner-edit');toggle.textContent='Edit pictures';save.hidden=true;exit.hidden=true;});
       document.addEventListener('click',function(ev){var img=ev.target.closest('img[data-owner-image]');if(!editing||!img)return;ev.preventDefault();ev.stopPropagation();var old=img.getAttribute('src')||'',next=prompt('Paste the new public HTTPS image URL.',old);if(next===null)return;next=next.trim();if(!/^https:\/\//i.test(next)){alert('Please use a public HTTPS image link.');return;}var changed=0;function walk(o){if(!o||typeof o!=='object')return;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'&&v===old&&/photo|image|src/i.test(k)){o[k]=next;changed++;}else if(v&&typeof v==='object')walk(v);});}walk(S);if(!changed){alert('Use Manage Discovery to edit Discovery cards and their images.');return;}img.src=next;dirty=true;save.hidden=false;},true);
       save.addEventListener('click',function(){save.disabled=true;save.textContent='Saving…';saveData();});
+      var ownerLogout=document.getElementById('owner-logout');if(ownerLogout)ownerLogout.addEventListener('click',function(){var t=localStorage.getItem('disha_portfolio_admin_token')||'';localStorage.removeItem('disha_portfolio_admin_token');fetch(PORTFOLIO_API+'/api/logout',{method:'POST',headers:t?{Authorization:'Bearer '+t}:{},credentials:'include'}).finally(function(){location.href='admin/login.html';});});
+      if(new URLSearchParams(location.search).get('owner')==='1')toggle.click();
     }).catch(function(){});  })();}
 </script>
 
