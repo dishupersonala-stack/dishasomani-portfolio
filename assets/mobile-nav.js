@@ -13,7 +13,7 @@
   }
   if(!h)return;
   h.classList.add('ds-site-header');
-  if(!nav){nav=document.createElement('nav');nav.setAttribute('aria-label','Main navigation');links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.textContent=label;nav.append(a)});h.append(nav)}
+  if(!nav){nav=document.createElement('nav');nav.setAttribute('aria-label','Main navigation');links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.textContent=label;if(url.endsWith('.pdf'))a.setAttribute('download','');nav.append(a)});h.append(nav)}
   const path=location.pathname.split('/').pop()||'index.html';
   nav.querySelectorAll('a').forEach(a=>{const href=a.getAttribute('href');if(href===path||(path==='index.html'&&href==='./'))a.setAttribute('aria-current','page')});
   if(h.querySelector('.ds-menu-button'))return;
