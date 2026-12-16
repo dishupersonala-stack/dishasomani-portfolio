@@ -432,6 +432,7 @@ function start(){
   /* ---------- build the feed in the order given by content.js ---------- */
   var feed = document.getElementById('posts');
   var order = S.sections || ['hire','articles','scripts','brands','praise','legal','writing','documents'];
+  if (order.indexOf('discovery') < 0) order.push('discovery');
   var labels = {hire:['Hire me','✦'], articles:['Articles','✎'], scripts:['Scripts','▶'], brands:['Brands','◈'], praise:['Praise','♡'], legal:['Legal','§'], agreements:['Contracts','⌑'], learning:['Learning','✧'], writing:['Writing','☷'], documents:['CV','↓'], discovery:['Discovery','⌕']};
   var hl = el('nav', {class:'hl', 'aria-label':'Jump to a section'});
   order.forEach(function(id){
