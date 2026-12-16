@@ -305,7 +305,7 @@ export default {
         await db.prepare("INSERT INTO feed_posts(id,reader_id,body) VALUES(?,?,?)").bind(id,reader.id,content).run();
         return json({success:true,id},201,origin);
       }
-      const commentsMatch=path.match(/^\\/api\\/feed\\/posts\\/([a-f0-9-]{36})\\/comments$/i);
+      const commentsMatch=path.match(/^\/api\/feed\/posts\/([a-f0-9-]{36})\/comments$/i);
       if(commentsMatch&&method==="GET"){
         const rows=await db.prepare(`SELECT c.id,c.body,c.created_at,r.display_name FROM feed_comments c JOIN readers r ON r.id=c.reader_id WHERE c.post_id=? AND c.status='published' ORDER BY c.created_at ASC LIMIT 100`).bind(commentsMatch[1]).all();
         return json({comments:rows.results||[]},200,origin);
@@ -320,7 +320,7 @@ export default {
         await db.prepare("INSERT INTO feed_comments(id,post_id,reader_id,body) VALUES(?,?,?,?)").bind(crypto.randomUUID(),commentsMatch[1],reader.id,content).run();
         return json({success:true},201,origin);
       }
-      const likeMatch=path.match(/^\\/api\\/feed\\/posts\\/([a-f0-9-]{36})\\/like$/i);
+      const likeMatch=path.match(/^\/api\/feed\/posts\/([a-f0-9-]{36})\/like$/i);
       if(likeMatch&&method==="POST"){
         const reader=await currentReader(request); if(!reader) return json({error:"Sign in to like posts."},401,origin);
         const exists=await db.prepare("SELECT 1 FROM feed_likes WHERE post_id=? AND reader_id=?").bind(likeMatch[1],reader.id).first();
