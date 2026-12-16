@@ -581,6 +581,7 @@ function start(){
       document.addEventListener('click',function(ev){var img=ev.target.closest('img[data-owner-image]');if(!editing||!img)return;ev.preventDefault();ev.stopPropagation();var old=img.getAttribute('src')||'',next=prompt('Paste the new public HTTPS image URL.',old);if(next===null)return;next=next.trim();if(!/^https:\/\//i.test(next)){alert('Please use a public HTTPS image link.');return;}var changed=0;function walk(o){if(!o||typeof o!=='object')return;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'&&v===old&&/photo|image|src/i.test(k)){o[k]=next;changed++;}else if(v&&typeof v==='object')walk(v);});}walk(S);if(!changed){alert('Use Manage Discovery to edit Discovery cards and their images.');return;}img.src=next;dirty=true;save.hidden=false;},true);
       save.addEventListener('click',function(){saveData();});
       logout.addEventListener('click',function(){var t=localStorage.getItem('disha_portfolio_admin_token')||'';localStorage.removeItem('disha_portfolio_admin_token');fetch(PORTFOLIO_API+'/api/logout',{method:'POST',headers:t?{Authorization:'Bearer '+t}:{},credentials:'include'}).finally(function(){tools.style.display='none';document.body.classList.remove('owner-edit');location.href='./';});});
+      if(new URLSearchParams(location.search).get('owner')==='1')toggle.click();
     }).catch(function(){});
   })();}
 </script>
