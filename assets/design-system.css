@@ -35,3 +35,14 @@ body[data-ds-section="home"] .tile:nth-child(6n){background:var(--ds-sky)}
 :root[data-ds-theme="dark"] input,:root[data-ds-theme="dark"] textarea,:root[data-ds-theme="dark"] select{background:#20272B!important;color:#F0F0EC!important;border-color:#566166!important}
 :root[data-ds-theme="dark"] .ds-theme-toggle{background:#293136;color:#F0F0EC}
 :root[data-ds-theme="dark"] footer{border-color:var(--ds-line)!important;color:var(--ds-muted)!important}
+
+/* Keep the section colour families visible in dark mode without sacrificing contrast. */
+:root[data-ds-theme="dark"] body[data-ds-section="home"] .tile:nth-child(6n+1){background:#293C38!important}
+:root[data-ds-theme="dark"] body[data-ds-section="home"] .tile:nth-child(6n+2){background:#303641!important}
+:root[data-ds-theme="dark"] body[data-ds-section="home"] .tile:nth-child(6n+3){background:#39342F!important}
+:root[data-ds-theme="dark"] body[data-ds-section="home"] .tile:nth-child(6n+4){background:#393440!important}
+:root[data-ds-theme="dark"] body[data-ds-section="home"] .tile:nth-child(6n+5){background:#3D3334!important}
+:root[data-ds-theme="dark"] body[data-ds-section="home"] .tile:nth-child(6n){background:#2E3B40!important}
+:root[data-ds-theme="dark"] body[data-ds-section="kind-words"] .card{background:#3D3334!important}
+:root[data-ds-theme="dark"] body[data-ds-section="newsletter"] .panel{background:#39342F!important}
+:root[data-ds-theme="dark"] body[data-ds-section="journey"] .entry:before{background:#8094AA}
