@@ -377,6 +377,12 @@ export default {
           await db.prepare("UPDATE article_requests SET status=?,admin_note=? WHERE id=?").bind(action==="approve"?"approved":action==="reject"?"rejected":"changes_requested",String(body.note||"").slice(0,1000),id).run();
         } else if(type==="report"&&action==="resolve"){
           await db.prepare("UPDATE feed_reports SET status='resolved' WHERE id=?").bind(id).run();
+        } else if(type==="report"&&action==="hide"){
+          const report=await db.prepare("SELECT target_type,target_id FROM feed_reports WHERE id=?").bind(id).first();
+          if(!report) return json({error:"Report not found."},404,origin);
+          if(report.target_type==="post") await db.prepare("UPDATE feed_posts SET status='hidden' WHERE id=?").bind(report.target_id).run();
+          else await db.prepare("UPDATE feed_comments SET status='hidden' WHERE id=?").bind(report.target_id).run();
+          await db.prepare("UPDATE feed_reports SET status='resolved' WHERE id=?").bind(id).run();
         } else return json({error:"Unsupported moderation action."},400,origin);
         return json({success:true},200,origin);
       }
