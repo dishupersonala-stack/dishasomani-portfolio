@@ -632,5 +632,37 @@
     "headline": "Contracts I have drafted.",
     "text": "Sample agreements with names and details removed.",
     "items": []
-  }
+  },
+  "draftNotes": [
+    {
+      "id": "note-loop-01",
+      "tag": "Personal reflection",
+      "title": "The loop we keep returning to",
+      "body": "Sometimes the hardest part of a pattern is recognising that we are inside it. We replay the same reactions, revisit the same conversations and call it a new beginning. Becoming an observer changes the question: instead of asking why this keeps happening to me, we begin asking what this pattern is trying to show me. Forgiveness can release the weight without rewriting what happened. And breaking a loop does not always look dramatic. Sometimes it is one quieter choice made differently."
+    },
+    {
+      "id": "note-law-01",
+      "tag": "Law, technology & people",
+      "title": "A rule matters when people can understand its consequence",
+      "body": "Technology moves quickly, but the questions around responsibility are familiar. Who made the decision? Who carries the risk when it goes wrong? What can a person challenge, and what evidence remains? The interesting part of law and technology is not only the new vocabulary. It is how old ideas such as consent, accountability and fairness have to work in systems that move at a very different speed."
+    },
+    {
+      "id": "note-business-01",
+      "tag": "Business & storytelling",
+      "title": "A founder story is bigger than the pitch deck",
+      "body": "A pitch deck explains what a company wants the world to believe. A founder story shows what it took to build that belief: the customer who changed the product, the decision that cost more than expected, the small process that made the business work. Numbers tell us how far a company has travelled. The details tell us why the journey is worth following."
+    },
+    {
+      "id": "note-contracts-01",
+      "tag": "Contracts & business",
+      "title": "The most useful contract is written before anyone needs it",
+      "body": "A contract is not only a document for the day something goes wrong. It is a record of what two sides understood when things were going well. Scope, payment, ownership, timelines, confidentiality and exit terms may look like routine clauses. They become important when memory differs, priorities change or the work grows beyond the first conversation. Clarity is a form of prevention."
+    },
+    {
+      "id": "note-karo-01",
+      "tag": "Content & craft",
+      "title": "A number earns attention. A human detail earns the next minute.",
+      "body": "A strong business story often begins with a number: revenue, orders, users, funding or a surprising shift in the market. But the number is only the doorway. The reader stays for the person behind the decision, the customer affected by it or the detail that makes the business feel real. Good storytelling does not hide the data. It gives the data somewhere human to land."
+    }
+  ]
 }
