@@ -1,1 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Disha Somani | Writings</title><link>https://dishupersonala-stack.github.io/dishasomani-portfolio/writings.html</link><description>Essays, articles and ideas by Disha Somani.</description><language>en-in</language></channel></rss>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>Disha Somani | Writings and Selected Work</title>
+  <link>https://dishupersonala-stack.github.io/dishasomani-portfolio/writings.html</link>
+  <description>Essays, articles and selected work by Disha Somani.</description>
+  <language>en-in</language>
+  <item><title>My thoughts and my writing, in one place</title><link>https://open.substack.com/pub/wunny07</link><description>Poems and essays, away from briefs and deadlines.</description></item>
+  <item><title>19.4 lakh orders. 670+ districts.</title><link>https://www.karostartup.com/article/gokwiks-kwikatlas-maps-online-shopping-across-670-districts-ahead-of-black-friday-2026</link><description>A launch story built on 19.4 lakh orders worth over ₹250 crore, showing where Indian shoppers buy and how they pay.</description></item>
+  <item><title>3x revenue. 10,000 shrimp farmers.</title><link>https://www.karostartup.com/article/aquapulse-targets-3x-revenue-growth-to-expand-shrimp-farmer-network-to-10000</link><description>A growth story on an aquaculture startup and the small farmers at the centre of the model.</description></item>
+  <item><title>A father-daughter brand for everyday style.</title><link>https://www.karostartup.com/article/how-discov-accessories-is-building-a-new-age-indian-accessories-brand-around-everyday-style</link><description>A profile of an Indian accessories brand built around everyday styling.</description></item>
+  <item><title>₹10 crore for India's secondhand market.</title><link>https://www.karostartup.com/article/vingo-raises-12-million-in-seed-funding-led-by-indiaquotient-to-build-indias-next-gen-c2c-marketplace</link><description>A funding story about a secondhand marketplace and the resale market.</description></item>
+  <item><title>Nearly 70% still struggle with invoices.</title><link>https://www.karostartup.com/article/nearly-70-of-indian-businesses-still-struggle-with-manual-invoice-processing-despite-digital-adoption-ai-accountant-study-finds</link><description>A study of more than 2,400 product demos on manual invoice processing.</description></item>
+ </channel>
+</rss>
