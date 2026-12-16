@@ -198,3 +198,15 @@ body[data-ds-section="home"] .tile:nth-child(6n){background:var(--ds-sky)}
 :root[data-ds-theme="dark"] footer{background:transparent!important;color:#C6CECA!important;border-color:#46545A!important}
 :root[data-ds-theme="dark"] .owner-added-card{background:#242D32!important;color:#F5F3ED!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Theme selector stays visible beside the hamburger, not buried inside the drawer. */
+.ds-site-header>.ds-theme-toggle,header>.ds-theme-toggle{order:3;flex:0 0 auto;min-height:42px;white-space:nowrap}
+.ds-site-header>.ds-menu-button{order:2}
+.ds-site-header>.ds-brand{order:1}
+.social-link{display:inline-flex;align-items:center;gap:9px}
+.social-mark{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;font-weight:900}
+.social-link.social-linkedin .social-mark{background:#0A66C2;color:#fff}
+.social-link.social-substack .social-mark{background:#F36B35;color:#fff}
+.social-link.social-instagram .social-mark{background:linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7);color:#fff}
+:root[data-ds-theme="dark"] .social-link.social-linkedin .social-mark{background:#0A66C2;color:#fff}
+:root[data-ds-theme="dark"] .social-link.social-substack .social-mark{background:#F36B35;color:#fff}
