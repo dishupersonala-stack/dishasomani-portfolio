@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
 <style>
 :root{
-  --ink:#182230; --paper:#F3F5F8; --white:#FFFFFF; --yellow:#6F91BC; --coral:#A9BBD0;
-  --indigo:#355B86; --cream:#E8EDF3; --muted:#657181; --soft:#D3DAE3;
+  --ink:#182230; --paper:#F3F5F8; --white:#FFFFFF; --yellow:#B8DCD5; --coral:#E7CFC3;
+  --indigo:#527F7D; --cream:#E8EDF3; --muted:#657181; --soft:#D3DAE3;
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -131,14 +131,16 @@ textarea{min-height:130px;resize:vertical}
 .art .body{flex:1}
 @media print{.dlg{box-shadow:none;max-height:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.like svg,.dots i{transition:none}}
- .page-links{max-width:900px;margin:0 auto 12px;padding:0 22px;display:flex;gap:14px;flex-wrap:wrap;font:12px 'Space Mono',monospace;letter-spacing:.04em}.page-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}.page-links a:hover{color:var(--ink);border-color:var(--ink)}.policy-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font:11px 'Space Mono',monospace}.policy-links a{color:var(--muted);text-decoration:none}.policy-links a:hover{color:var(--ink)}.admin-access{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;margin-top:8px;color:var(--muted);font:11px 'Space Mono',monospace;letter-spacing:.08em;text-decoration:none;opacity:.62;border:1px solid transparent;transition:opacity .2s,border-color .2s}.admin-access:hover,.admin-access:focus-visible{opacity:1;border-color:var(--ink);color:var(--ink)}
+ .page-links{max-width:900px;margin:0 auto 12px;padding:0 22px;display:flex;gap:14px;flex-wrap:wrap;font:12px 'Space Mono',monospace;letter-spacing:.04em}.page-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}.page-links a:hover,.page-links a[aria-current=page]{color:var(--ink);border-color:var(--indigo);opacity:1}.page-links a[aria-current=page]{font-weight:700}.policy-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font:11px 'Space Mono',monospace}.policy-links a{color:var(--muted);text-decoration:none}.policy-links a:hover{color:var(--ink)}.admin-access{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;margin-top:8px;color:var(--muted);font:11px 'Space Mono',monospace;letter-spacing:.08em;text-decoration:none;opacity:.62;border:1px solid transparent;transition:opacity .2s,border-color .2s}.admin-access:hover,.admin-access:focus-visible{opacity:1;border-color:var(--ink);color:var(--ink)}
+ #owner-tools{position:fixed;z-index:50;right:14px;bottom:14px;display:none;gap:8px;align-items:center;padding:9px;background:rgba(243,245,248,.96);border:1px solid var(--indigo);box-shadow:0 8px 28px #18223022;border-radius:14px;backdrop-filter:blur(12px)}#owner-tools button{border:1px solid var(--ink);padding:9px 13px;background:var(--white);color:var(--ink);font:600 13px Instrument Sans,sans-serif;cursor:pointer}#owner-tools button.primary{background:var(--indigo);color:white}body.owner-edit img[data-owner-image]{outline:3px dashed var(--indigo);outline-offset:4px;cursor:copy}
 </style>
 
 
 </head>
 <body>
+<div id="owner-tools"><span class="mono" style="font-size:11px">OWNER MODE</span><button id="owner-toggle" class="primary" type="button">Edit pictures</button><button id="owner-save" type="button" hidden>Save</button><button id="owner-exit" type="button" hidden>Exit</button></div>
 <a class="skip" href="#feed">Skip to the posts</a>
-<nav class="page-links" aria-label="Portfolio pages"><a href="home.html">Home</a><a href="./">Portfolio</a><a href="about.html">About</a><a href="writings.html">Writings</a><a href="feed.html">The Feed</a><a href="policies.html">Terms & policies</a></nav>
+<nav class="page-links" aria-label="Portfolio pages"><a href="home.html">Home</a><a href="./" aria-current="page">Portfolio</a><a href="about.html">About</a><a href="writings.html">Writings</a><a href="feed.html">The Feed</a><a href="policies.html">Terms & policies</a></nav>
 <nav class="mode-switch" aria-label="Choose portfolio area">
   <button type="button" id="creative-mode" aria-pressed="true">✦ Creative &amp; Business</button>
   <button type="button" id="legal-mode" aria-pressed="false">§ Law &amp; Legal</button>
@@ -545,6 +547,18 @@ function start(){
       .then(function(){form.reset();st.textContent='Thank you. Your message has reached Disha’s inbox.';})
       .catch(function(err){st.textContent=err.message+' You can also email '+P.email+'.';});
   });
+  (function(){
+    var tools=document.getElementById('owner-tools'),toggle=document.getElementById('owner-toggle'),save=document.getElementById('owner-save'),exit=document.getElementById('owner-exit'),editing=false,dirty=false;
+    fetch(PORTFOLIO_API+'/api/me',{credentials:'include',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d.user)return;tools.style.display='flex';
+      toggle.addEventListener('click',function(){editing=!editing;document.body.classList.toggle('owner-edit',editing);toggle.textContent=editing?'Picture editing on':'Edit pictures';save.hidden=!editing||!dirty;exit.hidden=!editing;document.querySelectorAll('#profile img,.post img,.art img').forEach(function(img){img.dataset.ownerImage='1';img.title='Tap to replace this picture';});});
+      exit.addEventListener('click',function(){editing=false;dirty=false;document.body.classList.remove('owner-edit');toggle.textContent='Edit pictures';save.hidden=true;exit.hidden=true;});
+      document.addEventListener('click',function(ev){var img=ev.target.closest('img[data-owner-image]');if(!editing||!img)return;ev.preventDefault();ev.stopPropagation();var old=img.getAttribute('src')||'',next=prompt('Paste the new public HTTPS image URL.',old);if(next===null)return;next=next.trim();if(!/^https:\/\//i.test(next)){alert('Please use a public HTTPS image link.');return;}var changed=0;
+        function walk(o){if(!o||typeof o!=='object')return;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'&&v===old&&/photo|image|src/i.test(k)){o[k]=next;changed++;}else if(v&&typeof v==='object')walk(v);});}walk(S);
+        if(!changed){alert('This picture comes from the Discovery spreadsheet or another external source. It must be edited at its source first.');return;}img.src=next;dirty=true;save.hidden=false;
+      },true);
+      save.addEventListener('click',function(){save.disabled=true;save.textContent='Saving…';fetch(PORTFOLIO_API+'/api/content',{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:S})}).then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||'Could not save changes');return x;})}).then(function(){dirty=false;save.hidden=true;save.textContent='Saved';setTimeout(function(){save.textContent='Save';},1400);}).catch(function(e){alert(e.message);save.textContent='Save';}).finally(function(){save.disabled=false;});});
+    }).catch(function(){});
+  })();
 }
 </script>
 
