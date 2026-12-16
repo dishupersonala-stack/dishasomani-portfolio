@@ -1,7 +1,7 @@
 (function(){
  const links=[['Home','home.html'],['Portfolio','./'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['About','about.html'],['Contact','mailto:dishasomani25@gmail.com']];
  function init(){
-  const h=document.querySelector('body>header');
+  const h=document.querySelector('header');
   if(!h)return;
   h.classList.add('ds-site-header');
   let nav=h.querySelector('nav');
