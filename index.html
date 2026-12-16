@@ -131,6 +131,7 @@ textarea{min-height:130px;resize:vertical}
 .art .body{flex:1}
 @media print{.dlg{box-shadow:none;max-height:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.like svg,.dots i{transition:none}}
+ .admin-access{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;margin-top:8px;color:var(--muted);font:11px 'Space Mono',monospace;letter-spacing:.08em;text-decoration:none;opacity:.62;border:1px solid transparent;transition:opacity .2s,border-color .2s}.admin-access:hover,.admin-access:focus-visible{opacity:1;border-color:var(--ink);color:var(--ink)}
 </style>
 
 
@@ -163,6 +164,7 @@ textarea{min-height:130px;resize:vertical}
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
       <span class="foot mono">Disha Somani / Kolkata / 2026</span>
+      <a class="admin-access" href="admin/login.html" aria-label="Private admin sign in">Admin access ↗</a>
     </section>
   </main>
 </div>
