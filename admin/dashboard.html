@@ -14,7 +14,9 @@ main{max-width:1280px;margin:26px auto;padding:0 18px}.topline{display:flex;just
 .item{border:1px solid #e5e9ef;border-radius:10px;padding:12px;margin:10px 0;background:#f9fafc}.item-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.item-head b{overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.small{font-size:12px;padding:6px 9px}.addrow{display:flex;justify-content:flex-start;margin-top:10px}.section-note{font-size:13px;color:var(--muted);margin:0 0 12px}
 #status{min-height:24px;font-weight:650;margin-top:10px}#status.ok{color:var(--green)}#status.err{color:var(--red)}.metric{font-size:28px;font-weight:800}.hidden{display:none!important}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}}
-</style></head><body>
+</style><link rel="stylesheet" href="../assets/design-system.css">
+<link rel="stylesheet" href="../assets/mobile-nav.css">
+</head><body>
 <header><div><strong>Disha Somani / Workspace</strong><br><small>Private portfolio management</small></div><div style="display:flex;gap:8px;align-items:center"><a class="button" href="community.html" style="color:#182230">Community desk ↗</a><a class="button" href="../" style="color:#182230">View live site ↗</a><button id="saveTop" class="primary">Save changes</button><button id="logout">Sign out</button></div></header>
 <main><div class="topline"><div><h1>Portfolio dashboard</h1><div class="muted" id="who">Checking your session…</div></div><div class="hint">Changes appear on your live website after saving.</div></div>
 <div class="layout"><nav class="nav" id="nav" aria-label="Content sections"></nav><div class="content">
@@ -136,4 +138,6 @@ $('saveTop').onclick=save;$('expand').onclick=()=>{collapsed=false;editor.queryS
 $('logout').onclick=async()=>{const t=token();localStorage.removeItem(TOKEN_KEY);try{await fetch(API+'/api/logout',{method:'POST',headers:t?{'Authorization':'Bearer '+t}:{},credentials:'include'})}catch(_){}location.href='login.html'};
 load().catch(e=>{say(e.message,'err');if(/session|sign in|unauthorized/i.test(e.message)){localStorage.removeItem(TOKEN_KEY);location.href='login.html'}});
 })();
-</script></body></html>
+</script><script src="../assets/theme.js"></script>
+<script src="../assets/mobile-nav.js"></script>
+</body></html>
