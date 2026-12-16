@@ -24,3 +24,7 @@
 :root[data-ds-theme="dark"] .ds-account-action{background:#5B827B!important;color:#fff!important;border-color:#83B5A9!important}
 :root[data-ds-theme="dark"] .ds-account-signout{background:#222A2F!important;color:#F7F7F2!important}
 :root[data-ds-theme="dark"] .ds-site-header nav a.ds-feed-link{background:#2A413C!important;color:#E8F5F0!important;border-color:#7FB5A8!important}
+
+.ds-site-header nav a[href*="instagram.com"]{margin-top:10px;padding:12px 14px!important;border:1px solid #E8C7D9!important;border-radius:12px;background:#F8EDF3;color:#8C4169!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a[href*="instagram.com"]{background:#3A2934!important;color:#F3C8DE!important;border-color:#80516A!important}
+.ds-site-header nav a.ds-feed-link{box-shadow:0 5px 18px #648e8620}
