@@ -1,7 +1,7 @@
 const ALLOWED_ORIGIN = "https://dishupersonala-stack.github.io";
 const MAX_ITERATIONS = 100000;
 const DEFAULT_ITERATIONS = 10000;
-const SESSION_SECONDS = 8 * 60 * 60;
+const SESSION_SECONDS = 30 * 24 * 60 * 60;
 const READER_SESSION_SECONDS = 180 * 24 * 60 * 60;
 const MAX_CONTENT_BYTES = 500000;
 
