@@ -3,6 +3,8 @@
 .ds-menu-button svg{width:24px;height:24px}
 .ds-menu-overlay{display:none}
 @media(max-width:760px){
+ .ds-index-header{position:sticky;top:0;z-index:1000;background:var(--ds-paper);border-bottom:1px solid var(--ds-line);padding:10px 16px!important;min-height:68px;display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+ .ds-brand{font-weight:700;font-size:17px;text-decoration:none;color:var(--ds-ink)}
  body{padding-top:0!important}
   .ds-site-header{position:sticky;top:0;z-index:1000;background:var(--ds-paper);border-bottom:1px solid var(--ds-line);padding:10px 16px!important;min-height:68px;display:flex!important;align-items:center;justify-content:space-between;gap:12px}
   .ds-site-header>a:first-child{font-size:17px;text-decoration:none}
