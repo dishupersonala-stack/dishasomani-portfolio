@@ -142,7 +142,7 @@ export default {
     if (method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (path === "/" && method === "GET") {
       return json({ success: true, service: "Disha Portfolio Admin API", status: "online",
-        endpoints: ["/api/setup", "/api/login", "/api/me", "/api/logout", "/api/content", "/api/media", "/api/track", "/api/analytics"] }, 200, origin);
+        endpoints: ["/api/setup", "/api/login", "/api/me", "/api/logout", "/api/content", "/api/media", "/api/track", "/api/analytics", "/api/reader/session", "/api/reader/me", "/api/reader/logout", "/api/feed", "/api/feed/posts", "/api/feed/posts/:id/comments", "/api/feed/posts/:id/like", "/api/feed/report", "/api/articles/request", "/api/admin/community"] }, 200, origin);
     }
     if (!env.PORTFOLIO_DB) return json({ error: "Database binding missing" }, 500, origin);
     const db = env.PORTFOLIO_DB;
