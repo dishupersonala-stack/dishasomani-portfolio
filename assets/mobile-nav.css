@@ -17,3 +17,15 @@
  .ds-menu-close{display:none!important}
 }
 @media(min-width:761px){ .ds-site-header nav{display:flex!important}}
+
+/* Account access: always discoverable, visually distinct from page links. */
+.ds-account-block{display:flex;align-items:center;gap:8px;margin-left:8px;padding-left:14px;border-left:1px solid var(--ds-line)}
+.ds-account-heading{display:none}
+.ds-account-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px!important;border:1px solid #648E86!important;border-radius:999px;background:#648E86;color:#fff!important;font-weight:700;text-decoration:none!important;opacity:1!important}
+.ds-account-action:hover{background:#527B73;color:#fff!important}
+.ds-account-signout{font:600 14px inherit;cursor:pointer;background:transparent;color:var(--ds-ink)!important;border-color:var(--ds-line)!important}
+@media(max-width:760px){
+ .ds-account-block{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:22px 0 0;padding:20px 0 0;border-left:0;border-top:1px solid var(--ds-line)}
+ .ds-account-heading{display:block;font:700 11px 'Space Mono',monospace;letter-spacing:.14em;color:var(--ds-muted);padding:0 4px 6px}
+ .ds-account-action{width:100%;min-height:48px;justify-content:center;border-radius:10px!important}
+}
