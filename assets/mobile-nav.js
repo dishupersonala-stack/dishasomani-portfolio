@@ -1,5 +1,5 @@
 (function(){
- const links=[['Home','home.html'],['Portfolio','./'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['About','about.html'],['Contact','mailto:dishasomani25@gmail.com']];
+ const links=[['Home','home.html'],['Portfolio','./'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['About','about.html'],['Contact','mailto:dishasomani25@gmail.com']];
  function init(){
   let h=document.querySelector('header');
   let nav=h&&h.querySelector('nav');
