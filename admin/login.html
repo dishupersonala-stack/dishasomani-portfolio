@@ -35,66 +35,34 @@ a{color:var(--ink)}
   <div class="eyebrow">Private workspace</div>
   <h1>Admin sign in.</h1>
   <p class="intro">Sign in to manage the content and settings of Disha Somani’s portfolio. This area is restricted to authorised team members.</p>
-  <form id="login" novalidate>
-    <label for="email">Admin email</label>
-    <input id="email" name="email" type="email" autocomplete="username" required>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required>
-    <button id="submit" type="submit">Sign in</button>
-  </form>
+  <div id="google-button"></div><p class="intro" id="setup-note" style="margin-top:16px;font-size:13px">Use the Google account authorised for this portfolio.</p>
   <p id="status" role="status" aria-live="polite"></p>
   <div class="foot"><span>DISHA SOMANI / ADMIN</span><a href="../">Back to portfolio</a></div>
 </main>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function(){
-  const API='https://dark-mud-185b.dishupersonala.workers.dev';
-  const TOKEN_KEY='disha_portfolio_admin_token';
-  const form=document.getElementById('login');
-  const button=document.getElementById('submit');
-  const status=document.getElementById('status');
-  
-  function message(text,type){
-    status.textContent=text;
-    status.className=type||'';
-  }
-  async function readJson(response){
-    try{return await response.json()}catch(_){return {}}
-  }
-  form.addEventListener('submit',async function(event){
-    event.preventDefault();
-    const email=document.getElementById('email').value.trim();
-    const password=document.getElementById('password').value;
-    if(!email||!password){message('Enter your admin email and password.','error');return}
-    button.disabled=true;
-    message('Signing you in…');
+ const API='https://dark-mud-185b.dishupersonala.workers.dev',KEY='disha_portfolio_admin_token';
+ const status=document.getElementById('status'),slot=document.getElementById('google-button'),note=document.getElementById('setup-note');
+ function message(t,type){status.textContent=t;status.className=type||''}
+ async function init(){
+  try{
+   const cfg=await fetch(API+'/api/auth/config',{cache:'no-store'}).then(r=>r.json());
+   if(!cfg.googleClientId){note.textContent='Google sign-in is ready in the website code, but the Google OAuth Client ID still needs to be added to the Cloudflare Worker.';return}
+   const wait=()=>new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(window.google&&google.accounts&&google.accounts.id){clearInterval(t);resolve()}else if(++n>80){clearInterval(t);reject(Error('Google sign-in could not load.'))}},100)});
+   await wait();
+   google.accounts.id.initialize({client_id:cfg.googleClientId,callback:async function(response){
+    message('Verifying your Google account…');
     try{
-      const response=await fetch(API+'/api/login',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        credentials:'include',
-        body:JSON.stringify({email:email,password:password})
-      });
-      const result=await readJson(response);
-      if(!response.ok||result.success===false){
-        message(result.error||'Sign-in failed. Check your email and password and try again.','error');
-        return;
-      }
-      localStorage.setItem(TOKEN_KEY,result.token);
-      const check=await fetch(API+'/api/me',{method:'GET',headers:{'Authorization':'Bearer '+result.token},credentials:'include'});
-      const session=await readJson(check);
-      if(check.ok&&session.user){
-        message('Signed in. Opening your dashboard…','success');
-        window.location.href='dashboard.html';
-      }else{
-        localStorage.removeItem(TOKEN_KEY);
-        message(session.error||'Could not verify your admin session. Please sign in again.','error');
-      }
-    }catch(error){
-      message('Could not connect to the sign-in service. Please try again in a moment.','error');
-    }finally{
-      button.disabled=false;
-    }
-  });
+     const res=await fetch(API+'/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({credential:response.credential})});
+     const data=await res.json();if(!res.ok)throw Error(data.error||'Google sign-in failed.');
+     localStorage.setItem(KEY,data.token);message('Signed in. Opening your portfolio…','success');location.href='dashboard.html';
+    }catch(e){message(e.message,'error')}
+   }});
+   google.accounts.id.renderButton(slot,{type:'standard',theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:320});
+  }catch(e){message(e.message,'error')}
+ }
+ init();
 })();
 </script>
 </body>
