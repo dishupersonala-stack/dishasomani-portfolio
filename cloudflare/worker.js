@@ -371,6 +371,7 @@ export default {
         const email=typeof body?.email==="string"?body.email.trim().toLowerCase().slice(0,254):"";
         const message=typeof body?.message==="string"?body.message.trim().slice(0,5000):"";
         if(!name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||message.length<2) return json({error:"Please enter your name, a valid email and a message."},400,origin);
+        if(!(await rateLimit("contact-global","contact-global",10,60))) return json({error:"Too many messages from this connection. Please try again later."},429,origin);
         const id=crypto.randomUUID();
         await db.prepare("INSERT INTO contact_messages(id,name,email,message) VALUES(?,?,?,?)").bind(id,name,email,message).run();
         return json({success:true,message:"Your message has reached Disha inbox."},201,origin);
