@@ -134,6 +134,6 @@ async function load(){
 async function analytics(){try{const a=await api('/api/analytics');$('totalViews').textContent=a.totalViews30Days??0;$('analyticsList').textContent=(a.daily||[]).slice(0,20).map(x=>x.day+' · '+x.section+' · '+x.views+' views').join('  |  ')||'No views recorded yet.'}catch(e){$('analyticsList').textContent=e.message}}
 $('saveTop').onclick=save;$('expand').onclick=()=>{collapsed=false;editor.querySelectorAll('details').forEach(x=>x.open=true)};$('collapse').onclick=()=>{collapsed=true;editor.querySelectorAll('details').forEach(x=>x.open=false)};
 $('logout').onclick=async()=>{const t=token();localStorage.removeItem(TOKEN_KEY);try{await fetch(API+'/api/logout',{method:'POST',headers:t?{'Authorization':'Bearer '+t}:{},credentials:'include'})}catch(_){}location.href='login.html'};
-load().catch(e=>{say(e.message,'err');if(/session|sign in|unauthorized/i.test(e.message)){sessionStorage.removeItem(TOKEN_KEY);location.href='login.html'}});
+load().catch(e=>{say(e.message,'err');if(/session|sign in|unauthorized/i.test(e.message)){localStorage.removeItem(TOKEN_KEY);location.href='login.html'}});
 })();
 </script></body></html>
