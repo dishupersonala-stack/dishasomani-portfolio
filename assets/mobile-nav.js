@@ -12,7 +12,7 @@
   if(!nav.querySelector('.ds-account-block')){
    const account=document.createElement('section');account.className='ds-account-block';account.setAttribute('aria-label','Account');
    const heading=document.createElement('div');heading.className='ds-account-heading';heading.textContent='ACCOUNT';account.append(heading);
-   const action=document.createElement('a');action.className='ds-account-action';action.href='admin/login.html';action.textContent='Sign in';account.append(action);nav.append(account);
+   const action=document.createElement('a');action.className='ds-account-action';action.href='account.html';action.textContent='Sign in';account.append(action);nav.append(account);
    const token=localStorage.getItem(TOKEN)||'';
    if(token){fetch(API+'/api/me',{headers:{Authorization:'Bearer '+token},credentials:'include',cache:'no-store'}).then(r=>r.json().then(d=>({ok:r.ok,data:d}))).then(result=>{
      if(!result.ok||!result.data.user){localStorage.removeItem(TOKEN);return}
