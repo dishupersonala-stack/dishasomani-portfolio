@@ -2,6 +2,7 @@ const ALLOWED_ORIGIN = "https://dishupersonala-stack.github.io";
 const MAX_ITERATIONS = 100000;
 const DEFAULT_ITERATIONS = 10000;
 const SESSION_SECONDS = 8 * 60 * 60;
+const READER_SESSION_SECONDS = 180 * 24 * 60 * 60;
 const MAX_CONTENT_BYTES = 500000;
 
 function targetIterations(env) {
@@ -89,6 +90,9 @@ function ensureSchema(db) {
       db.prepare(`CREATE TABLE IF NOT EXISTS portfolio_media (
         id TEXT PRIMARY KEY, name TEXT NOT NULL, mime TEXT NOT NULL, data_url TEXT NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS contact_messages (
+        id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'new', created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
       db.prepare(`CREATE TABLE IF NOT EXISTS readers (
         id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
@@ -284,9 +288,9 @@ export default {
         await db.prepare("INSERT OR IGNORE INTO reader_consents(reader_id,policy_version) VALUES(?,?)").bind(reader.id,"2026-12-17").run();
         await db.prepare("DELETE FROM reader_sessions WHERE expires_at<=?").bind(new Date().toISOString()).run();
         const token=toHex(crypto.getRandomValues(new Uint8Array(32)));
-        const expires=new Date(Date.now()+30*24*60*60*1000).toISOString();
+        const expires=new Date(Date.now()+READER_SESSION_SECONDS*1000).toISOString();
         await db.prepare("INSERT INTO reader_sessions(token_hash,reader_id,expires_at) VALUES(?,?,?)").bind(await hash(token),reader.id,expires).run();
-        return json({success:true,token,reader,verified:false,notice:"Email-only access does not verify ownership of the email address."},200,origin);
+        return json({success:true,token,reader,verified:false,notice:"You are signed in on this device. We will remember you here until you sign out, clear browser data, or delete your profile."},200,origin,{"Set-Cookie":"portfolio_reader="+token+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age="+READER_SESSION_SECONDS});
       }
       if (path === "/api/reader/me" && method === "GET") {
         const reader=await currentReader(request);
@@ -295,7 +299,7 @@ export default {
       if (path === "/api/reader/logout" && method === "POST") {
         const auth=request.headers.get("Authorization")||"", token=auth.startsWith("Bearer ")?auth.slice(7).trim():getCookie(request,"portfolio_reader");
         if(token) await db.prepare("DELETE FROM reader_sessions WHERE token_hash=?").bind(await hash(token)).run();
-        return json({success:true},200,origin);
+        return json({success:true},200,origin,{"Set-Cookie":"portfolio_reader=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"});
       }
       if (path === "/api/feed" && method === "GET") {
         const rows=await db.prepare(`SELECT p.id,p.body,p.created_at,r.display_name,
@@ -345,6 +349,30 @@ export default {
         if(!(await rateLimit(reader.id,"report",10,1440))) return json({error:"Report limit reached."},429,origin);
         await db.prepare("INSERT INTO feed_reports(id,target_type,target_id,reader_id,reason) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),type,id,reader.id,reason).run();
         return json({success:true},201,origin);
+      }
+      if(path==="/api/contact"&&method==="POST"){
+        const body=await readJson(request);
+        if(typeof body?.website==="string"&&body.website.trim()) return json({success:true},200,origin);
+        const name=typeof body?.name==="string"?body.name.trim().slice(0,100):"";
+        const email=typeof body?.email==="string"?body.email.trim().toLowerCase().slice(0,254):"";
+        const message=typeof body?.message==="string"?body.message.trim().slice(0,5000):"";
+        if(!name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||message.length<2) return json({error:"Please enter your name, a valid email and a message."},400,origin);
+        const id=crypto.randomUUID();
+        await db.prepare("INSERT INTO contact_messages(id,name,email,message) VALUES(?,?,?,?)").bind(id,name,email,message).run();
+        return json({success:true,message:"Your message has reached Disha inbox."},201,origin);
+      }
+      if(path==="/api/admin/inbox"&&method==="GET"){
+        const admin=await currentAdmin(request,db); if(!admin) return json({error:"Please sign in again."},401,origin);
+        const rows=await db.prepare("SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 200").all();
+        return json({items:rows.results||[]},200,origin);
+      }
+      const inboxMatch=path.match(new RegExp("^/api/admin/inbox/([a-f0-9-]{36})$","i"));
+      if(inboxMatch&&method==="POST"){
+        const admin=await currentAdmin(request,db); if(!admin) return json({error:"Please sign in again."},401,origin);
+        const body=await readJson(request), status=body?.status;
+        if(!["new","read","archived"].includes(status)) return json({error:"Invalid inbox status."},400,origin);
+        await db.prepare("UPDATE contact_messages SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,inboxMatch[1]).run();
+        return json({success:true},200,origin);
       }
       if(path==="/api/articles/request"&&method==="POST"){
         const reader=await currentReader(request); if(!reader) return json({error:"Sign in to request an article."},401,origin);
