@@ -114,7 +114,10 @@ function ensureSchema(db) {
         pitch TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
         admin_note TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
       db.prepare(`CREATE TABLE IF NOT EXISTS community_rate_limits (
-        rate_key TEXT NOT NULL, action TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`)
+        rate_key TEXT NOT NULL, action TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS reader_consents (
+        reader_id TEXT NOT NULL, policy_version TEXT NOT NULL, accepted_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY(reader_id,policy_version))`)
     ]).catch(err => { schemaReady = null; throw err; });
   }
   return schemaReady;
@@ -269,11 +272,14 @@ export default {
         const email=typeof body?.email==="string"?body.email.trim().toLowerCase():"";
         const name=typeof body?.name==="string"?body.name.trim().slice(0,60):"";
         if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !name) return json({error:"Enter a name and valid email address."},400,origin);
+        if (body.acceptedTerms !== true) return json({error:"Please agree to the Terms & Conditions and Privacy Policy to continue."},400,origin);
         const key=await hash(email);
         if (!(await rateLimit(key,"reader-session",5,60))) return json({error:"Too many sign-in attempts. Please try again later."},429,origin);
         await db.prepare("INSERT INTO readers(id,email,display_name) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET display_name=excluded.display_name")
           .bind(crypto.randomUUID(),email,name).run();
         const reader=await db.prepare("SELECT id,email,display_name FROM readers WHERE email=?").bind(email).first();
+        await db.prepare("INSERT OR IGNORE INTO reader_consents(reader_id,policy_version) VALUES(?,?)").bind(reader.id,"2026-12-17").run();
+        await db.prepare("DELETE FROM reader_sessions WHERE expires_at<=?").bind(new Date().toISOString()).run();
         const token=toHex(crypto.getRandomValues(new Uint8Array(32)));
         const expires=new Date(Date.now()+30*24*60*60*1000).toISOString();
         await db.prepare("INSERT INTO reader_sessions(token_hash,reader_id,expires_at) VALUES(?,?,?)").bind(await hash(token),reader.id,expires).run();
