@@ -261,10 +261,12 @@ export default {
       }
       async function rateLimit(key, action, max, windowMinutes) {
         await db.prepare("DELETE FROM community_rate_limits WHERE created_at < datetime('now','-1 day')").run();
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const rateKey = await hash(String(key) + ":" + ip);
         const row=await db.prepare("SELECT COUNT(*) AS n FROM community_rate_limits WHERE rate_key=? AND action=? AND created_at>datetime('now',?)")
-          .bind(key,action,"-"+windowMinutes+" minutes").first();
+          .bind(rateKey,action,"-"+windowMinutes+" minutes").first();
         if ((row?.n||0)>=max) return false;
-        await db.prepare("INSERT INTO community_rate_limits(rate_key,action) VALUES(?,?)").bind(key,action).run();
+        await db.prepare("INSERT INTO community_rate_limits(rate_key,action) VALUES(?,?)").bind(rateKey,action).run();
         return true;
       }
       if (path === "/api/reader/session" && method === "POST") {
