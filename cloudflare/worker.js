@@ -131,10 +131,14 @@ async function currentAdmin(request, db) {
   const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   const token = bearer || getCookie(request, "portfolio_session");
   if (!token) return null;
-  return db.prepare(`SELECT admins.id, admins.name, admins.email, admins.role
+  const tokenHash = await hash(token);
+  const admin = await db.prepare(`SELECT admins.id, admins.name, admins.email, admins.role
     FROM sessions JOIN admins ON admins.id = sessions.admin_id
     WHERE sessions.id = ? AND sessions.expires_at > ? AND admins.is_active = 1`)
-    .bind(await hash(token), new Date().toISOString()).first();
+    .bind(tokenHash, new Date().toISOString()).first();
+  if (admin) await db.prepare("UPDATE sessions SET expires_at=? WHERE id=?")
+    .bind(new Date(Date.now() + SESSION_SECONDS * 1000).toISOString(), tokenHash).run();
+  return admin;
 }
 async function verifyGoogleCredential(env, credential) {
   if (!env.GOOGLE_CLIENT_ID || typeof credential !== "string" || credential.length > 10000) return null;
@@ -204,6 +208,8 @@ export default {
         await db.prepare("INSERT INTO sessions(id,admin_id,expires_at) VALUES(?,?,?)").bind(await hash(token),admin.id,expires).run();
         return json({success:true,token,user:admin},200,origin,{"Set-Cookie":sessionCookie(token,SESSION_SECONDS)});
       }
+
+      if (path === "/api/login" && method === "POST") return json({error:"Password sign-in is disabled. Use Google sign-in."},410,origin);
 
       if (path === "/api/login" && method === "POST") {
         const body = await readJson(request);
