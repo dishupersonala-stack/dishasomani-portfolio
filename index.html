@@ -151,13 +151,12 @@ textarea{min-height:130px;resize:vertical}
   <main class="feed" id="feed">
     <div id="posts" style="display:contents"></div>
 
-    <!-- CONTACT. This form is plain HTML on purpose, so Netlify can find it and email the messages to you. -->
+    <!-- Contact messages are stored in the private Admin inbox. -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h">Got a story that needs telling?</h2>
       <div class="links" id="contact-links"></div>
-      <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <form id="contact-form">
+        <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
         <label class="f">Your name <input type="text" name="name" autocomplete="name" required></label>
         <label class="f">Your email <input type="email" name="email" autocomplete="email" required></label>
         <label class="f">Your message <textarea name="message" required></textarea></label>
@@ -535,15 +534,16 @@ function start(){
   var li = P.links[0];
   cl.appendChild(el('div', {}, el('span', {class:'k mono'}, li.text), ext(li.url.replace('https://', ''), li.url)));
 
-  /* ---------- message form: sends without leaving the page, falls back to a normal submit ---------- */
+  /* Contact form sends messages to the private Admin inbox. */
   var form = document.getElementById('contact-form'), st = document.getElementById('status');
   form.addEventListener('submit', function(e){
-    if (!window.fetch || !window.URLSearchParams) return;
     e.preventDefault();
     st.textContent = 'Sending…';
-    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(function(r){ if (!r.ok) throw 0; form.reset(); st.textContent = 'Thank you. Your message is on its way to Disha.'; })
-      .catch(function(){ st.textContent = 'That did not send. Please email ' + P.email + ' instead.'; });
+    var payload = Object.fromEntries(new FormData(form).entries());
+    fetch(PORTFOLIO_API + '/api/contact', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Message could not be sent.');return d;});})
+      .then(function(){form.reset();st.textContent='Thank you. Your message has reached Disha’s inbox.';})
+      .catch(function(err){st.textContent=err.message+' You can also email '+P.email+'.';});
   });
 }
 </script>
