@@ -9,7 +9,8 @@ main{max-width:900px;margin:40px auto;padding:0 20px}h1{font-size:clamp(40px,8vw
 .meta{font-size:12px;color:var(--muted)}.message{white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0}
 button,select{font:inherit;padding:9px 13px;border:1px solid var(--ink);background:white;color:var(--ink);cursor:pointer;margin:4px 6px 4px 0}
 a{color:var(--blue);overflow-wrap:anywhere}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../assets/design-system.css">
+</head><body><main>
 <div class="top"><div><p class="meta">PRIVATE WORKSPACE / CONTACT</p><h1>Inbox.</h1><p>Messages sent through your portfolio contact form.</p></div><div><a href="community.html">Community desk</a> · <a href="dashboard.html">Dashboard</a></div></div>
 <div class="top"><label>Filter <select id="filter"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="archived">Archived</option></select></label><button id="refresh">Refresh inbox</button></div>
 <p id="status" role="status"></p><section id="items">Loading inbox…</section></main>
@@ -23,4 +24,5 @@ $('items').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)r
 $('filter').onchange=load;$('refresh').onclick=load;
 call('/api/me').then(d=>{if(!d.user)throw Error('Please sign in');load()}).catch(()=>location.href='login.html');
 })();
-</script></body></html>
+</script><script src="../assets/theme.js"></script>
+</body></html>
