@@ -88,7 +88,33 @@ function ensureSchema(db) {
         PRIMARY KEY(day, section))`),
       db.prepare(`CREATE TABLE IF NOT EXISTS portfolio_media (
         id TEXT PRIMARY KEY, name TEXT NOT NULL, mime TEXT NOT NULL, data_url TEXT NOT NULL,
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`)
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS readers (
+        id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS reader_sessions (
+        token_hash TEXT PRIMARY KEY, reader_id TEXT NOT NULL, expires_at TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS feed_posts (
+        id TEXT PRIMARY KEY, reader_id TEXT NOT NULL, body TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'published', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS feed_comments (
+        id TEXT PRIMARY KEY, post_id TEXT NOT NULL, reader_id TEXT NOT NULL,
+        body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'published',
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS feed_likes (
+        post_id TEXT NOT NULL, reader_id TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY(post_id,reader_id))`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS feed_reports (
+        id TEXT PRIMARY KEY, target_type TEXT NOT NULL, target_id TEXT NOT NULL,
+        reader_id TEXT, reason TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open',
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS article_requests (
+        id TEXT PRIMARY KEY, reader_id TEXT NOT NULL, title TEXT NOT NULL,
+        pitch TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+        admin_note TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+      db.prepare(`CREATE TABLE IF NOT EXISTS community_rate_limits (
+        rate_key TEXT NOT NULL, action TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`)
     ]).catch(err => { schemaReady = null; throw err; });
   }
   return schemaReady;
@@ -216,6 +242,135 @@ export default {
         if (!user) return json({ error:"Please sign in to delete images" },401,origin);
         await db.prepare("DELETE FROM portfolio_media WHERE id = ?").bind(mediaMatch[1]).run();
         return json({ success:true },200,origin);
+      }
+
+
+      // Reader identity is intentionally password-free and OTP-free. Email is not verified.
+      async function currentReader(req) {
+        const auth = req.headers.get("Authorization") || "";
+        const bearer = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+        const token = bearer || getCookie(req, "portfolio_reader");
+        if (!token) return null;
+        return db.prepare(`SELECT readers.id, readers.email, readers.display_name
+          FROM reader_sessions JOIN readers ON readers.id=reader_sessions.reader_id
+          WHERE reader_sessions.token_hash=? AND reader_sessions.expires_at>?`)
+          .bind(await hash(token),new Date().toISOString()).first();
+      }
+      async function rateLimit(key, action, max, windowMinutes) {
+        await db.prepare("DELETE FROM community_rate_limits WHERE created_at < datetime('now','-1 day')").run();
+        const row=await db.prepare("SELECT COUNT(*) AS n FROM community_rate_limits WHERE rate_key=? AND action=? AND created_at>datetime('now',?)")
+          .bind(key,action,"-"+windowMinutes+" minutes").first();
+        if ((row?.n||0)>=max) return false;
+        await db.prepare("INSERT INTO community_rate_limits(rate_key,action) VALUES(?,?)").bind(key,action).run();
+        return true;
+      }
+      if (path === "/api/reader/session" && method === "POST") {
+        const body=await readJson(request);
+        const email=typeof body?.email==="string"?body.email.trim().toLowerCase():"";
+        const name=typeof body?.name==="string"?body.name.trim().slice(0,60):"";
+        if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !name) return json({error:"Enter a name and valid email address."},400,origin);
+        const key=await hash(email);
+        if (!(await rateLimit(key,"reader-session",5,60))) return json({error:"Too many sign-in attempts. Please try again later."},429,origin);
+        await db.prepare("INSERT INTO readers(id,email,display_name) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET display_name=excluded.display_name")
+          .bind(crypto.randomUUID(),email,name).run();
+        const reader=await db.prepare("SELECT id,email,display_name FROM readers WHERE email=?").bind(email).first();
+        const token=toHex(crypto.getRandomValues(new Uint8Array(32)));
+        const expires=new Date(Date.now()+30*24*60*60*1000).toISOString();
+        await db.prepare("INSERT INTO reader_sessions(token_hash,reader_id,expires_at) VALUES(?,?,?)").bind(await hash(token),reader.id,expires).run();
+        return json({success:true,token,reader,verified:false,notice:"Email-only access does not verify ownership of the email address."},200,origin);
+      }
+      if (path === "/api/reader/me" && method === "GET") {
+        const reader=await currentReader(request);
+        return reader?json({reader,verified:false},200,origin):json({reader:null},401,origin);
+      }
+      if (path === "/api/reader/logout" && method === "POST") {
+        const auth=request.headers.get("Authorization")||"", token=auth.startsWith("Bearer ")?auth.slice(7).trim():getCookie(request,"portfolio_reader");
+        if(token) await db.prepare("DELETE FROM reader_sessions WHERE token_hash=?").bind(await hash(token)).run();
+        return json({success:true},200,origin);
+      }
+      if (path === "/api/feed" && method === "GET") {
+        const rows=await db.prepare(`SELECT p.id,p.body,p.created_at,r.display_name,
+          (SELECT COUNT(*) FROM feed_likes l WHERE l.post_id=p.id) AS likes,
+          (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id=p.id AND c.status='published') AS comments
+          FROM feed_posts p JOIN readers r ON r.id=p.reader_id
+          WHERE p.status='published' ORDER BY p.created_at DESC LIMIT 100`).all();
+        return json({posts:rows.results||[]},200,origin);
+      }
+      if (path === "/api/feed/posts" && method === "POST") {
+        const reader=await currentReader(request); if(!reader) return json({error:"Enter your email to join the conversation."},401,origin);
+        const body=await readJson(request), content=typeof body?.body==="string"?body.body.trim():"";
+        if(!content||content.length>1200) return json({error:"Posts must contain 1 to 1,200 characters."},400,origin);
+        if(!(await rateLimit(reader.id,"post",5,60))) return json({error:"Posting limit reached. Please try again later."},429,origin);
+        const id=crypto.randomUUID();
+        await db.prepare("INSERT INTO feed_posts(id,reader_id,body) VALUES(?,?,?)").bind(id,reader.id,content).run();
+        return json({success:true,id},201,origin);
+      }
+      const commentsMatch=path.match(/^\\/api\\/feed\\/posts\\/([a-f0-9-]{36})\\/comments$/i);
+      if(commentsMatch&&method==="GET"){
+        const rows=await db.prepare(`SELECT c.id,c.body,c.created_at,r.display_name FROM feed_comments c JOIN readers r ON r.id=c.reader_id WHERE c.post_id=? AND c.status='published' ORDER BY c.created_at ASC LIMIT 100`).bind(commentsMatch[1]).all();
+        return json({comments:rows.results||[]},200,origin);
+      }
+      if(commentsMatch&&method==="POST"){
+        const reader=await currentReader(request); if(!reader) return json({error:"Sign in to comment."},401,origin);
+        const body=await readJson(request), content=typeof body?.body==="string"?body.body.trim():"";
+        if(!content||content.length>600) return json({error:"Comments must contain 1 to 600 characters."},400,origin);
+        if(!(await rateLimit(reader.id,"comment",20,60))) return json({error:"Commenting limit reached. Try later."},429,origin);
+        const exists=await db.prepare("SELECT id FROM feed_posts WHERE id=? AND status='published'").bind(commentsMatch[1]).first();
+        if(!exists) return json({error:"Post not found."},404,origin);
+        await db.prepare("INSERT INTO feed_comments(id,post_id,reader_id,body) VALUES(?,?,?,?)").bind(crypto.randomUUID(),commentsMatch[1],reader.id,content).run();
+        return json({success:true},201,origin);
+      }
+      const likeMatch=path.match(/^\\/api\\/feed\\/posts\\/([a-f0-9-]{36})\\/like$/i);
+      if(likeMatch&&method==="POST"){
+        const reader=await currentReader(request); if(!reader) return json({error:"Sign in to like posts."},401,origin);
+        const exists=await db.prepare("SELECT 1 FROM feed_likes WHERE post_id=? AND reader_id=?").bind(likeMatch[1],reader.id).first();
+        if(exists) await db.prepare("DELETE FROM feed_likes WHERE post_id=? AND reader_id=?").bind(likeMatch[1],reader.id).run();
+        else await db.prepare("INSERT OR IGNORE INTO feed_likes(post_id,reader_id) VALUES(?,?)").bind(likeMatch[1],reader.id).run();
+        return json({success:true,liked:!exists},200,origin);
+      }
+      if(path==="/api/feed/report"&&method==="POST"){
+        const reader=await currentReader(request); if(!reader) return json({error:"Sign in to report content."},401,origin);
+        const body=await readJson(request), type=body?.type==="comment"?"comment":"post", id=typeof body?.id==="string"?body.id:"";
+        const reason=typeof body?.reason==="string"?body.reason.trim().slice(0,240):"";
+        if(!id||!reason) return json({error:"Choose a reason for the report."},400,origin);
+        if(!(await rateLimit(reader.id,"report",10,1440))) return json({error:"Report limit reached."},429,origin);
+        await db.prepare("INSERT INTO feed_reports(id,target_type,target_id,reader_id,reason) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),type,id,reader.id,reason).run();
+        return json({success:true},201,origin);
+      }
+      if(path==="/api/articles/request"&&method==="POST"){
+        const reader=await currentReader(request); if(!reader) return json({error:"Sign in to request an article."},401,origin);
+        const body=await readJson(request), title=typeof body?.title==="string"?body.title.trim().slice(0,140):"", pitch=typeof body?.pitch==="string"?body.pitch.trim().slice(0,3000):"";
+        if(!title||pitch.length<30) return json({error:"Add a title and a short pitch of at least 30 characters."},400,origin);
+        if(!(await rateLimit(reader.id,"article-request",3,1440))) return json({error:"You have reached today's article-request limit."},429,origin);
+        await db.prepare("INSERT INTO article_requests(id,reader_id,title,pitch) VALUES(?,?,?,?)").bind(crypto.randomUUID(),reader.id,title,pitch).run();
+        return json({success:true,message:"Your article request has been sent for review."},201,origin);
+      }
+      if(path==="/api/admin/community"&&method==="GET"){
+        const admin=await currentAdmin(request); if(!admin) return json({error:"Please sign in again."},401,origin);
+        const kind=url.searchParams.get("kind")||"requests";
+        if(kind==="posts"){
+          const rows=await db.prepare("SELECT p.id,p.body,p.status,p.created_at,r.display_name,r.email FROM feed_posts p JOIN readers r ON r.id=p.reader_id ORDER BY p.created_at DESC LIMIT 150").all();
+          return json({items:rows.results||[]},200,origin);
+        }
+        if(kind==="reports"){
+          const rows=await db.prepare("SELECT * FROM feed_reports ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END,created_at DESC LIMIT 150").all();
+          return json({items:rows.results||[]},200,origin);
+        }
+        const rows=await db.prepare("SELECT a.*,r.display_name,r.email FROM article_requests a JOIN readers r ON r.id=a.reader_id ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,created_at DESC LIMIT 150").all();
+        return json({items:rows.results||[]},200,origin);
+      }
+      if(path==="/api/admin/community/moderate"&&method==="POST"){
+        const admin=await currentAdmin(request); if(!admin) return json({error:"Please sign in again."},401,origin);
+        const body=await readJson(request), type=body?.type, id=typeof body?.id==="string"?body.id:"", action=body?.action;
+        if(!id||!["hide","restore","resolve","approve","reject","changes"].includes(action)) return json({error:"Invalid moderation action."},400,origin);
+        if(type==="post"&&["hide","restore"].includes(action)){
+          await db.prepare("UPDATE feed_posts SET status=? WHERE id=?").bind(action==="hide"?"hidden":"published",id).run();
+        } else if(type==="request"&&["approve","reject","changes"].includes(action)){
+          await db.prepare("UPDATE article_requests SET status=?,admin_note=? WHERE id=?").bind(action==="approve"?"approved":action==="reject"?"rejected":"changes_requested",String(body.note||"").slice(0,1000),id).run();
+        } else if(type==="report"&&action==="resolve"){
+          await db.prepare("UPDATE feed_reports SET status='resolved' WHERE id=?").bind(id).run();
+        } else return json({error:"Unsupported moderation action."},400,origin);
+        return json({success:true},200,origin);
       }
 
       if (path === "/api/content" && method === "GET") {
