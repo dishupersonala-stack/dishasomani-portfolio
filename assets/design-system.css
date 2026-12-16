@@ -134,3 +134,32 @@ body[data-ds-section="home"] .tile:nth-child(6n){background:var(--ds-sky)}
 @media(prefers-reduced-motion:no-preference){
  .ds-theme-toggle,.ds-menu-button,.btn,.tile,.card{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
 }
+
+/* High-contrast charcoal theme: keep section colours as subtle accents, not muddy overlays. */
+:root[data-ds-theme="dark"]{
+ --ds-ink:#F7F7F2;--ds-paper:#151A1E;--ds-surface:#222A2F;--ds-muted:#C5CDD0;--ds-line:#465159;
+ --ds-accent:#A8D8CC;--ds-aqua:#263C38;--ds-blue:#293544;--ds-sand:#40372F;
+ --ds-lavender:#383344;--ds-rose:#3D3032;--ds-sky:#293A40;
+ --ink:#F7F7F2;--paper:#151A1E;--white:#222A2F;--muted:#C5CDD0;--soft:#465159;
+}
+:root[data-ds-theme="dark"] body{background:#151A1E!important;color:#F7F7F2!important}
+:root[data-ds-theme="dark"] h1,:root[data-ds-theme="dark"] h2,:root[data-ds-theme="dark"] h3,
+:root[data-ds-theme="dark"] h4,:root[data-ds-theme="dark"] h5,:root[data-ds-theme="dark"] h6,
+:root[data-ds-theme="dark"] strong,:root[data-ds-theme="dark"] b,:root[data-ds-theme="dark"] label{color:#F7F7F2!important}
+:root[data-ds-theme="dark"] p,:root[data-ds-theme="dark"] li,:root[data-ds-theme="dark"] .lead,
+:root[data-ds-theme="dark"] .muted,:root[data-ds-theme="dark"] .hint,:root[data-ds-theme="dark"] .meta,
+:root[data-ds-theme="dark"] .cap-label,:root[data-ds-theme="dark"] .mode-note{color:#C5CDD0!important}
+:root[data-ds-theme="dark"] .tile,:root[data-ds-theme="dark"] .panel,:root[data-ds-theme="dark"] .card,
+:root[data-ds-theme="dark"] .post,:root[data-ds-theme="dark"] .item,:root[data-ds-theme="dark"] .project-card,
+:root[data-ds-theme="dark"] .testimonial-card{background:#222A2F!important;color:#F7F7F2!important;border-color:#465159!important}
+:root[data-ds-theme="dark"] a{color:#A8D8CC}
+:root[data-ds-theme="dark"] a:hover{color:#E6F5F0}
+:root[data-ds-theme="dark"] input,:root[data-ds-theme="dark"] textarea,:root[data-ds-theme="dark"] select{
+ background:#1B2227!important;color:#F7F7F2!important;border-color:#59656C!important}
+:root[data-ds-theme="dark"] input::placeholder,:root[data-ds-theme="dark"] textarea::placeholder{color:#AAB5B9!important}
+:root[data-ds-theme="dark"] .mode-switch{background:#222A2F!important;border-color:#465159!important}
+:root[data-ds-theme="dark"] .mode-switch button{color:#F7F7F2!important}
+:root[data-ds-theme="dark"] .mode-switch button[aria-pressed="true"]{background:#5B827B!important;color:#fff!important}
+:root[data-ds-theme="dark"] footer{border-color:#465159!important;color:#C5CDD0!important}
+:root[data-ds-theme="dark"] .ds-theme-toggle{background:#222A2F!important;color:#F7F7F2!important;border-color:#59656C!important}
+:root[data-ds-theme="dark"] .ds-menu-button{background:#222A2F!important;color:#F7F7F2!important;border-color:#59656C!important}
