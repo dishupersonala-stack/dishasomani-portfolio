@@ -15,7 +15,7 @@ async function refresh(){try{const d=await call('/api/feed');const root=$('posts
 window.handleGoogleCredential=async function(response){
  if(!$('consent').checked){$('authStatus').textContent='Please accept the Terms & Conditions and Privacy Policy first.';return;}
  $('authStatus').textContent='Verifying your Google account…';
- try{const d=await call('/api/reader/google',{method:'POST',body:JSON.stringify({credential:response.credential})});localStorage.setItem(KEY,d.token);setReader(d.reader);$('authStatus').textContent='Signed in with Google. Welcome, '+d.reader.display_name+'.';refresh();}
+ try{const d=await call('/api/reader/google',{method:'POST',body:JSON.stringify({credential:response.credential,acceptedTerms:$('consent').checked})});localStorage.setItem(KEY,d.token);setReader(d.reader);$('authStatus').textContent='Signed in with Google. Welcome, '+d.reader.display_name+'.';refresh();}
  catch(e){$('authStatus').textContent=e.message;}
 };
 async function setupGoogle(){
