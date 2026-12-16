@@ -166,7 +166,7 @@ export default {
     if (method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (path === "/" && method === "GET") {
       return json({ success: true, service: "Disha Portfolio Admin API", status: "online",
-        endpoints: ["/api/setup", "/api/login", "/api/me", "/api/logout", "/api/content", "/api/media", "/api/track", "/api/analytics", "/api/reader/session", "/api/reader/me", "/api/reader/logout", "/api/feed", "/api/feed/posts", "/api/feed/posts/:id/comments", "/api/feed/posts/:id/like", "/api/feed/report", "/api/articles/request", "/api/admin/community"] }, 200, origin);
+        endpoints: ["/api/setup", "/api/login", "/api/me", "/api/logout", "/api/content", "/api/media", "/api/track", "/api/analytics", "/api/reader/session", "/api/reader/me", "/api/reader/logout", "/api/feed", "/api/feed/posts", "/api/feed/posts/:id/comments", "/api/feed/posts/:id/like", "/api/admin/feed/posts", "/api/feed/report", "/api/articles/request", "/api/admin/community"] }, 200, origin);
     }
     if (!env.PORTFOLIO_DB) return json({ error: "Database binding missing" }, 500, origin);
     const db = env.PORTFOLIO_DB;
@@ -394,6 +394,26 @@ export default {
         ]);
         return json({success:true},200,origin);
       }
+      if (path === "/api/admin/feed/posts" && method === "POST") {
+        const admin = await currentAdmin(request, db);
+        if (!admin) return json({error:"Owner sign-in required."},401,origin);
+        const body = await readJson(request);
+        const content = typeof body?.body === "string" ? body.body.trim() : "";
+        if (!content || content.length > 1200) return json({error:"Notes must contain 1 to 1,200 characters."},400,origin);
+        let ownerReader = await db.prepare("SELECT id FROM readers WHERE email=?").bind(admin.email).first();
+        if (!ownerReader) {
+          const ownerId = crypto.randomUUID();
+          await db.prepare("INSERT INTO readers(id,email,display_name) VALUES(?,?,?)")
+            .bind(ownerId,admin.email,admin.name).run();
+          ownerReader = {id:ownerId};
+        } else {
+          await db.prepare("UPDATE readers SET display_name=? WHERE id=?").bind(admin.name,ownerReader.id).run();
+        }
+        const id = crypto.randomUUID();
+        await db.prepare("INSERT INTO feed_posts(id,reader_id,body) VALUES(?,?,?)").bind(id,ownerReader.id,content).run();
+        return json({success:true,id,display_name:admin.name},201,origin);
+      }
+
       if (path === "/api/feed" && method === "GET") {
         const rows=await db.prepare(`SELECT p.id,p.body,p.created_at,r.display_name,
           (SELECT COUNT(*) FROM feed_likes l WHERE l.post_id=p.id) AS likes,
