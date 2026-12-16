@@ -353,7 +353,13 @@ export default {
           return json({items:rows.results||[]},200,origin);
         }
         if(kind==="reports"){
-          const rows=await db.prepare("SELECT * FROM feed_reports ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END,created_at DESC LIMIT 150").all();
+          const rows=await db.prepare(`SELECT f.*, CASE WHEN f.target_type='post' THEN p.body ELSE c.body END AS target_body,
+          COALESCE(r.display_name,'Reader') AS reporter_name
+          FROM feed_reports f
+          LEFT JOIN feed_posts p ON f.target_type='post' AND p.id=f.target_id
+          LEFT JOIN feed_comments c ON f.target_type='comment' AND c.id=f.target_id
+          LEFT JOIN readers r ON r.id=f.reader_id
+          ORDER BY CASE f.status WHEN 'open' THEN 0 ELSE 1 END,f.created_at DESC LIMIT 150`).all();
           return json({items:rows.results||[]},200,origin);
         }
         const rows=await db.prepare("SELECT a.*,r.display_name,r.email FROM article_requests a JOIN readers r ON r.id=a.reader_id ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END,created_at DESC LIMIT 150").all();
@@ -365,6 +371,8 @@ export default {
         if(!id||!["hide","restore","resolve","approve","reject","changes"].includes(action)) return json({error:"Invalid moderation action."},400,origin);
         if(type==="post"&&["hide","restore"].includes(action)){
           await db.prepare("UPDATE feed_posts SET status=? WHERE id=?").bind(action==="hide"?"hidden":"published",id).run();
+        } else if(type==="comment"&&["hide","restore"].includes(action)){
+          await db.prepare("UPDATE feed_comments SET status=? WHERE id=?").bind(action==="hide"?"hidden":"published",id).run();
         } else if(type==="request"&&["approve","reject","changes"].includes(action)){
           await db.prepare("UPDATE article_requests SET status=?,admin_note=? WHERE id=?").bind(action==="approve"?"approved":action==="reject"?"rejected":"changes_requested",String(body.note||"").slice(0,1000),id).run();
         } else if(type==="report"&&action==="resolve"){
