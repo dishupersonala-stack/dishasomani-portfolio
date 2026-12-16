@@ -1,0 +1,14 @@
+/* Hamburger navigation for the live portfolio */
+.ds-site-header{display:flex!important;align-items:center;justify-content:space-between;gap:14px;max-width:1040px;margin:0 auto 12px;padding:12px 22px}
+.ds-brand{font:700 16px 'Instrument Sans',system-ui,sans-serif;color:var(--ink)!important;text-decoration:none}
+.ds-menu-button{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #d3dae3;border-radius:12px;background:#fff;color:#182230;cursor:pointer;position:relative;z-index:1201}
+.ds-menu-button svg{width:24px;height:24px}
+.ds-site-header nav{display:none!important;position:fixed!important;z-index:1200!important;top:0!important;left:0!important;bottom:0!important;width:min(86vw,380px)!important;max-width:380px!important;height:100dvh!important;overflow-y:auto!important;background:#fff!important;color:#182230!important;padding:82px 22px 28px!important;box-shadow:18px 0 50px #0002!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;margin:0!important;max-width:380px!important}
+.ds-site-header nav.ds-open{display:flex!important}
+.ds-site-header nav a{display:block;padding:15px 5px;border-bottom:1px solid #e4ded4;font:600 16px 'Instrument Sans',system-ui,sans-serif!important;color:#202020!important;text-decoration:none!important;opacity:1!important}
+.ds-site-header nav a[aria-current=page]{font-weight:800!important;border-left:3px solid #648e86;padding-left:12px}
+.ds-account-block{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:22px 0 0;padding:20px 0 0;border-top:1px solid #e4ded4}
+.ds-account-heading{font:700 11px 'Space Mono',monospace;letter-spacing:.14em;color:#68665f;padding:0 4px 6px}
+.ds-account-action{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border:1px solid #648e86;border-radius:10px;background:#648e86;color:#fff!important;font-weight:700;text-decoration:none!important}
+.ds-account-signout{font:600 14px 'Instrument Sans',system-ui,sans-serif;cursor:pointer;background:#fff;color:#202020!important;border-color:#e4ded4}
+.ds-menu-overlay.ds-visible{display:block;position:fixed;inset:0;z-index:1190;background:#10141888}
