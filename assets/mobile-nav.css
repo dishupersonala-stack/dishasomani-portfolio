@@ -29,3 +29,13 @@
  .ds-account-heading{display:block;font:700 11px 'Space Mono',monospace;letter-spacing:.14em;color:var(--ds-muted);padding:0 4px 6px}
  .ds-account-action{width:100%;min-height:48px;justify-content:center;border-radius:10px!important}
 }
+
+/* Navigation is a hamburger-led drawer at every viewport size. */
+.ds-site-header{display:flex!important;align-items:center;justify-content:space-between;gap:14px}
+.ds-menu-button{display:inline-flex!important;flex:0 0 46px;order:-1;position:relative;z-index:1201}
+.ds-site-header nav{display:none!important;position:fixed!important;z-index:1200!important;top:0!important;left:0!important;bottom:0!important;width:min(86vw,380px)!important;max-width:380px!important;height:100dvh!important;overflow-y:auto!important;background:var(--ds-surface)!important;color:var(--ds-ink)!important;padding:82px 22px 28px!important;box-shadow:18px 0 50px #0002!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+.ds-site-header nav.ds-open{display:flex!important}
+.ds-site-header nav a{display:block;padding:15px 5px;border-bottom:1px solid var(--ds-line);font-size:17px;color:var(--ds-ink)!important;text-decoration:none!important;opacity:1!important}
+.ds-site-header nav a[aria-current=page]{font-weight:800;border-left:3px solid var(--ds-section-ink,var(--ds-accent));padding-left:12px}
+.ds-menu-overlay.ds-visible{display:block;position:fixed;inset:0;z-index:1190;background:#10141888}
+@media(min-width:761px){.ds-site-header nav{display:none!important}.ds-site-header nav.ds-open{display:flex!important}}
