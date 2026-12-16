@@ -12,3 +12,15 @@
 .ds-account-action{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border:1px solid #648e86;border-radius:10px;background:#648e86;color:#fff!important;font-weight:700;text-decoration:none!important}
 .ds-account-signout{font:600 14px 'Instrument Sans',system-ui,sans-serif;cursor:pointer;background:#fff;color:#202020!important;border-color:#e4ded4}
 .ds-menu-overlay.ds-visible{display:block;position:fixed;inset:0;z-index:1190;background:#10141888}
+
+/* Dark-mode navigation and persistent, visible hamburger control. */
+.ds-menu-button{box-shadow:0 2px 12px #17211f12}
+.ds-site-header nav a.ds-feed-link{margin:10px 0;padding:14px 15px!important;border:1px solid #648e86!important;border-radius:12px;background:#e6f1ed;color:#315b50!important;font-weight:800!important}
+:root[data-ds-theme="dark"] .ds-site-header nav{background:#171D21!important;color:#F7F7F2!important;border-right:1px solid #465159!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a{color:#F7F7F2!important;border-color:#465159!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a[aria-current="page"]{border-left-color:#A8D8CC!important;color:#fff!important}
+:root[data-ds-theme="dark"] .ds-account-block{border-color:#465159!important}
+:root[data-ds-theme="dark"] .ds-account-heading{color:#C5CDD0!important}
+:root[data-ds-theme="dark"] .ds-account-action{background:#5B827B!important;color:#fff!important;border-color:#83B5A9!important}
+:root[data-ds-theme="dark"] .ds-account-signout{background:#222A2F!important;color:#F7F7F2!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a.ds-feed-link{background:#2A413C!important;color:#E8F5F0!important;border-color:#7FB5A8!important}
