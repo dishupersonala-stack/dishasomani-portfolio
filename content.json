@@ -1,632 +1,636 @@
 {
- "consultancyName": "Disha Somani",
- "sections": [
-  "hire",
-  "articles",
-  "scripts",
-  "brands",
-  "praise",
-  "legal",
-  "agreements",
-  "learning",
-  "writing",
-  "documents",
-  "discovery"
- ],
- "profile": {
-  "name": "Disha Somani",
-  "handle": "@_dishaa__25_",
-  "initials": "DS",
-  "photo": "",
-  "role": "Senior Content Writer at Karo Startup",
-  "tagline": "I write the stories behind Indian startups and brands, so people stop scrolling and start reading.",
-  "about": "Corporate law graduate (BBA LLB Hons), now writing stories. MBA in Marketing at NMIMS, in progress. Kolkata. Bengali, English, Hindi.",
-  "stats": [
-   {
-    "n": "6",
-    "label": "articles"
-   },
-   {
-    "n": "8",
-    "label": "scripts"
-   },
-   {
-    "n": "30+",
-    "label": "brands"
-   }
+  "consultancyName": "Disha Somani",
+  "sections": [
+    "hire",
+    "articles",
+    "scripts",
+    "brands",
+    "praise",
+    "legal",
+    "agreements",
+    "learning",
+    "writing",
+    "documents",
+    "discovery"
   ],
-  "links": [
-   {
-    "text": "LinkedIn",
-    "url": "https://linkedin.com/in/disha-somani2002"
-   },
-   {
-    "text": "Substack",
-    "url": "https://open.substack.com/pub/wunny07"
-   }
-  ],
-  "email": "dishasomani25@gmail.com"
- },
- "hire": {
-  "kicker": "Work with me",
-  "headline": "Every founder has a story. Most brands never tell it well.",
-  "sub": "Find it, tell it, and keep telling it.",
-  "intro": "Brand storytelling for founders and small teams.",
-  "introRest": "I find the story that belongs to you, then turn it into content people read, remember and share.",
-  "services": [
-   {
-    "t": "Find the story.",
-    "d": "A few honest conversations, then one clear story the brand can tell for years."
-   },
-   {
-    "t": "Turn it into content.",
-    "d": "Posts, carousels, short video scripts and captions in one voice, on a weekly rhythm."
-   },
-   {
-    "t": "Write the long version.",
-    "d": "Founder profiles, blogs and search-friendly articles in plain language."
-   },
-   {
-    "t": "Guide your writers.",
-    "d": "Briefs, reviews and a simple style guide so quality holds when I step away."
-   }
-  ]
- },
- "articles": [
-  {
-   "tag": "Data story",
-   "color": "ink",
-   "headline": "19.4 lakh orders. 670+ districts.",
-   "title": "GoKwik's KwikAtlas maps online shopping across 670+ districts ahead of Black Friday 2026.",
-   "text": "A launch story built on 19.4 lakh orders worth over ₹250 crore, showing where Indian shoppers buy, how they pay and where deliveries come back, from 7.3% in Bengaluru to 22.6% in Patna.",
-   "date": "November 2026",
-   "url": "https://www.karostartup.com/article/gokwiks-kwikatlas-maps-online-shopping-across-670-districts-ahead-of-black-friday-2026"
+  "profile": {
+    "name": "Disha Somani",
+    "handle": "@_dishaa__25_",
+    "initials": "DS",
+    "photo": "",
+    "role": "Senior Content Writer at Karo Startup",
+    "tagline": "I write the stories behind Indian startups and brands, so people stop scrolling and start reading.",
+    "about": "Corporate law graduate (BBA LLB Hons), now writing stories. MBA in Marketing at NMIMS, in progress. Kolkata. Bengali, English, Hindi.",
+    "stats": [
+      {
+        "n": "6",
+        "label": "articles"
+      },
+      {
+        "n": "8",
+        "label": "scripts"
+      },
+      {
+        "n": "30+",
+        "label": "brands"
+      }
+    ],
+    "links": [
+      {
+        "text": "LinkedIn",
+        "url": "https://linkedin.com/in/disha-somani2002"
+      },
+      {
+        "text": "Substack",
+        "url": "https://open.substack.com/pub/wunny07"
+      },
+      {
+        "text": "Instagram",
+        "url": "https://www.instagram.com/_dishaa__25_/"
+      }
+    ],
+    "email": "dishasomani25@gmail.com"
   },
-  {
-   "tag": "Reporting",
-   "color": "yellow",
-   "headline": "3x revenue. 10,000 shrimp farmers.",
-   "title": "Aquapulse targets 3x revenue growth, to expand shrimp farmer network to 10,000.",
-   "text": "A growth story on an aquaculture startup, built around the founders' own words and the small farmers at the centre of the model.",
-   "date": "September 2026",
-   "url": "https://www.karostartup.com/article/aquapulse-targets-3x-revenue-growth-to-expand-shrimp-farmer-network-to-10000"
-  },
-  {
-   "tag": "Brand profile",
-   "color": "indigo",
-   "headline": "A father-daughter brand for everyday style.",
-   "title": "How Discov Accessories is building a new-age Indian accessories brand around everyday style.",
-   "text": "A profile of a father-daughter brand that helps women style their everyday looks, from its fine-jewellery-inspired range to the way it sorts products into eight styling categories.",
-   "date": "September 2026",
-   "url": "https://www.karostartup.com/article/how-discov-accessories-is-building-a-new-age-indian-accessories-brand-around-everyday-style"
-  },
-  {
-   "tag": "Funding news",
-   "color": "coral",
-   "headline": "₹10 crore for India's secondhand market.",
-   "title": "Vingo raises $1.2 million in seed funding led by IndiaQuotient to build India's next gen C2C marketplace.",
-   "text": "A funding story on a three-year-old secondhand marketplace that raised ₹10 crore, and what it plans to build with it in a fast-growing resale market.",
-   "date": "August 2026",
-   "url": "https://www.karostartup.com/article/vingo-raises-12-million-in-seed-funding-led-by-indiaquotient-to-build-indias-next-gen-c2c-marketplace"
-  },
-  {
-   "tag": "Data story",
-   "color": "yellow",
-   "headline": "Nearly 70% still struggle with invoices.",
-   "title": "Nearly 70% of Indian businesses still struggle with manual invoice processing despite digital adoption.",
-   "text": "A study of more than 2,400 product demos turned into a clear story on where small businesses lose time, with invoices named as the biggest pain point by 69.6% of them.",
-   "date": "August 2026",
-   "url": "https://www.karostartup.com/article/nearly-70-of-indian-businesses-still-struggle-with-manual-invoice-processing-despite-digital-adoption-ai-accountant-study-finds"
-  },
-  {
-   "tag": "Founder story",
-   "color": "ink",
-   "headline": "From ₹14,000 a month to an AI startup.",
-   "title": "From ₹14,000 a month to building an AI empire: the BeSpoke AI Stylist story.",
-   "text": "A founder's climb from a small accounting job in Noida to a self-funded fashion-tech startup, after investors told him to come back with traction.",
-   "date": "April 2026",
-   "url": "https://www.karostartup.com/article/from-14000-a-month-to-building-an-ai-empire-bespoke-ai-stylist-story"
-  }
- ],
- "scripts": [
-  {
-   "color": "yellow",
-   "kind": "reel script",
-   "title": "The Hidden Business Model of PVR Cinemas",
-   "quote": "If you pay ₹200 for a movie ticket… did you know the theatre doesn’t even keep half of it?",
-   "text": "Explains how cinema chains really earn, from the way ticket money is split to popcorn margins, and ends on one line: the ticket pays for the movie, but the popcorn pays for the theatre.",
-   "full": [
-    "If you pay ₹200 for a movie ticket…",
-    "Did you know the theatre doesn’t even keep half of it?",
-    "Yes.",
-    "In many cases the cinema earns less than the film producer.",
-    "So then the real question is…",
-    "How do cinema chains like PVR INOX actually make money?",
-    "# Ticket Revenue Reality",
-    "Most people think theatres earn from tickets.",
-    "But that’s only partly true.",
-    "Here’s how the revenue split works:",
-    "Week 1 ticket revenue split:",
-    "• Theatre: ~50%",
-    "• Producer: ~50%",
-    "If the film underperforms, theatres can get a small bonus.",
-    "Split becomes:",
-    "• Theatre: ~52.5%",
-    "• Producer: ~47.5%",
-    "But if the film becomes a big hit, things change dramatically.",
-    "Week 2:",
-    "• Theatre share drops to ~37.5%",
-    "Week 3 onwards:",
-    "• Theatre may keep only ~30% per ticket",
-    "Which means…",
-    "the bigger the film becomes, the less money theatres earn from tickets.",
-    "# The Real Business Model",
-    "So where does the money come from?",
-    "The answer is simple.",
-    "Food and beverages.",
-    "That popcorn you buy for ₹350?",
-    "It costs theatres less than ₹30–₹40 to produce.",
-    "Margins can be 80–90%.",
-    "In fact, for many cinemas:",
-    "Food and beverage contributes 35–40% of total profits.",
-    "# Other Revenue Streams",
-    "Theatres also make money from:",
-    "• advertising before movies",
-    "• brand partnerships",
-    "• premium seating & IMAX tickets",
-    "• corporate bookings",
-    "In fact, pre-movie ads alone generate hundreds of crores annually for large cinema chains.",
-    "# The Controversial Truth",
-    "Theatres are not really in the movie ticket business.",
-    "They are in the popcorn and advertising business.",
-    "Movies simply bring people inside the building.",
-    "# Final Line",
-    "Next time you buy popcorn at the cinema…",
-    "Remember:",
-    "The ticket pays for the movie.",
-    "But the popcorn pays for the theatre. 🍿"
-   ]
-  },
-  {
-   "color": "ink",
-   "kind": "brand reel script",
-   "title": "The ₹8,000 Kilo, for Avaan Excess Baggage",
-   "quote": "₹8,000. I paid it. And I couldn’t stop thinking about it the whole flight.",
-   "text": "A 45-second script planned second by second, with the picture, the voiceover and the on-screen words for every beat, turning one angry airport moment into a brand story.",
-   "full": [
-    "REEL: “The ₹8,000 Kilo”",
-    "# 0:00–0:04 — Hook",
-    "VISUAL: Airport check-in scale, close on the digits ticking past the limit, red warning light.",
-    "ON-SCREEN TEXT: “₹8,000.”",
-    "VO (Meera): “I paid it. And I couldn’t stop thinking about it the whole flight.”",
-    "# 0:04–0:10 — Why her, not someone else",
-    "VISUAL: Cuts of old cargo/warehouse footage, Meera walking through a logistics floor.",
-    "VO: “I’d already spent twenty years in express cargo by then. I’d worked at Gati. I knew exactly what it actually costs to move a kilo of anything, anywhere.”",
-    "# 0:10–0:16 — The reframe",
-    "VO: “So when an airline charged me eight thousand rupees for excess baggage, I didn’t see a bad travel day. I saw a business built to make you feel powerless at the counter.”",
-    "ON-SCREEN TEXT: “It’s not a shipping problem. It’s a trust problem.”",
-    "# 0:16–0:22 — The build",
-    "VISUAL: Scrappy montage. Sketches, a small kiosk going up, a box being taped and labelled.",
-    "VO: “So I built the thing I wished existed when I was standing at that counter. No hidden math. No hoping the scale is kind to you. Just send your bag ahead, and go live your trip.”",
-    "ON-SCREEN TEXT: “Avaan Excess Baggage.”",
-    "# 0:22–0:30 — The growth montage (fast cuts, energy picks up here)",
-    "VISUAL: Kiosk signage across Delhi, Mumbai, Hyderabad, Jaipur. Map animation lighting up across India, then the globe. Quick logo flashes: GMR, Adani Airports, Taj Hotels, MakeMyTrip.",
-    "VO: “That one frustrating flight turned into a network across 25,000 pin codes in India, and 190 countries beyond it.”",
-    "ON-SCREEN TEXT: “25,000+ pin codes. 190+ countries.”",
-    "# 0:30–0:38 — Bring it back to human",
-    "VISUAL: A traveller handing off a bag at the kiosk, smiling, walking away lighter, literally and visually.",
-    "VO (warm, a little wry): “Because honestly, arguing with a weighing scale shouldn’t be part of anyone’s trip.”",
-    "ON-SCREEN TEXT: “Travel light. Literally.”",
-    "# 0:38–0:45 — Close",
-    "VISUAL: Logo animates in on Transit Mauve, arrow supergraphic sweeps through frame.",
-    "VO: “That’s Avaan. Simply send.”",
-    "ON-SCREEN TEXT: “avaan | Simply send.”"
-   ]
-  },
-  {
-   "color": "coral",
-   "kind": "Hinglish voiceover",
-   "title": "Zilingo and Sheroes, two women founders",
-   "quote": "Ek business ₹7,000 crore ka bana, aur khatam ho gaya. Doosra business aaj bhi 2 crore+ logon ko empower kar raha hai.",
-   "text": "Two founders, two very different endings, told in the Hindi and English mix that Indian audiences actually speak, and closed with a number on how many jobs women entrepreneurs could create.",
-   "full": [
-    "Ek business ₹7,000 crore ka bana, aur khatam ho gaya. Doosra business aaj bhi 2 crore+ logon ko empower kar raha hai. Hum baat kar rhe hain Zilingo aur Sheroes ki.",
-    "Pehli kahani, Ankiti Bose ki. McKinsey aur Sequoia mein kaam karne ke baad, 2015 mein unhone Zilingo banaya, Southeast Asia ka fashion supply chain platform.",
-    "Sequoia, Temasek jaise bade investors ne paisa lagaya. Company ki valuation $1 billion+ tak pahunch gayi thi. Lekin 2022 mein, accounting mein irregularities ke allegations lage. Ankiti ko board ne nikaal diya. 2023 mein company liquidate ho gayi.",
-    "Doosri kahani, Sairee Chahal ki. 2014 mein unhone Sheroes banaya, India ki women-only digital platform, jo career, mental health, aur financial independence pe focus karta hai.",
-    "Koi flashy Silicon Valley funding rounds nahi. Slow, steady growth.",
-    "Aaj Sheroes ke network mein 20 million+ women hain. Sairee ne baad mein Mahila Money bhi banaya joki hai women ke liye ek neo-bank.",
-    "Dono hi women founders ne, dono ne barriers tod ke apna space banaya, apni kismat aajmai. Lekin inki kahaniyan prove karti hain, sirf funding ya valuation success nahi hai.",
-    "Sustainable growth, trust, aur transparency, yeh wahi cheezein hain jo ek business ko zinda rakhti hain.",
-    "India ka business environment bohot tezi se badal raha hai, aur women entrepreneurs is growth aur innovation ko aage badhane mein ek bahut bada role nibha rahi hain.",
-    "Bain & Co. aur Google ki ek joint analysis ke mutabik, agar India mein women entrepreneurs ko sahi support mile, toh woh 2030 tak 15–17 crore (150–170 million) naye jobs create kar sakti hain.",
-    "Aise hi unfiltered founder stories ke liye, follow karo KaroStartup."
-   ]
-  },
-  {
-   "color": "indigo",
-   "kind": "news video script",
-   "title": "Raghav Chadha goes undercover as a Blinkit delivery partner",
-   "quote": "It is being said that in order to understand a system, one has to suffer through it.",
-   "text": "A fast news story built from a viral ₹762-for-15-hours income post, with the footage, the voiceover and the on-screen text planned together, and a closing line that leaves the viewer thinking.",
-   "full": [
-    "Visual: Raghav Chadha in the yellow Blinkit vest struggling to manage the heavy bag or riding through traffic.",
-    "Voiceover: It is being said that in order to understand a system, one has to suffer through it. AAP MP Raghav Chadha has just done that.",
-    "Visual: Screenshot of the viral income post (₹762 for 15 hours)",
-    "Text on screen: 15 Hours = ₹762? ????",
-    "Voiceover: It all began with a screenshot going viral and a lunch date. However, Raghav Chadha didn’t just sit and chat about it. He decided to go undercover and find out whether it’s a ‘10-minute promise’ or a ‘10-minute death trap’.",
-    "Visuals: videos of Blinkit drivers transition to an accident of any Blinkit driver",
-    "Text on screen: Is it safe?",
-    "Voiceover: For years, they said 10 minute delivery was the future but is it SAFE?",
-    "Followed by",
-    "Visual: video with audio of the driver saying ‘Raghav Chadha’ about the accident",
-    "Text on screen: Your delivery can wait a little longer",
-    "Voiceover: Quick delivery is great, but not at the expense of a life.",
-    "Visual: Raghav having lunch with the delivery boy.",
-    "Text on screen: ‘Satyamev Jayate’",
-    "Voiceover: The outcome? Complete victory. After his campaign, the government intervened. Today, Blinkit, Swiggy, and Zepto have finally agreed to do away with the ‘10-minute’ name.",
-    "# Outro",
-    "Visual: A delivery partner riding away",
-    "Voiceover: It took one MP one day to alter the rules. Think about what will happen when the system begins to listen each day."
-   ]
-  },
-  {
-   "color": "cream",
-   "kind": "story video script",
-   "title": "Ambrish Verma",
-   "quote": "The boy who once thought acting industry was just for nepo kids…",
-   "text": "A first-person story told scene by scene: a son who secretly left his corporate job, sat in cafés hiding it from his parents, and turned that pain into writing.",
-   "full": [
-    "# Scene 1",
-    "The boy who once thought acting industry was just for nepo kids",
-    "Today he is directing, acting, producing, and screenwriting all by himself",
-    "This is the story of AMBRISH VERMA.",
-    "# Scene 2",
-    "I was born in a simple middle-class family where survival mattered more than dreams.",
-    "# Scene 3",
-    "So I did what every “good son” is expected to do. Completed my MBA, got a corporate job, and started paying my education loan quietly.",
-    "# Scene 4",
-    "From the outside, my life looked sorted. But inside… I felt lost every single day.",
-    "# Scene 5",
-    "Every morning, I left home dressed for the office. My parents thought their son was building a secure future.",
-    "# Scene 6",
-    "But in 2019, I secretly left my job… and never told them.",
-    "# Scene 7",
-    "Instead of going to office, I spent hours sitting alone in cafés across Gurgaon and Delhi wondering what I’ll do now.",
-    "# Scene 8",
-    "The guilt slowly started crushing me. Education loan on my head, parents trusting me blindly. And I’m lying to them every single day.",
-    "# Scene 9",
-    "Some nights were so heavy… I genuinely felt like I was disappointing everyone who ever believed in me.",
-    "# Scene 10",
-    "That pain slowly became writing. The fear, confusion, pressure, helplessness… all turned into characters in Sapne Vs Everyone and TVF Pitchers.",
-    "# Scene 11",
-    "I wasn’t writing stories. I was writing my real life onto paper… hoping someday somebody would understand how this pain feels.",
-    "# Scene 12",
-    "The same boy who once slept hungry and questioned his own dreams… is now living the life he prayed for."
-   ]
-  },
-  {
-   "color": "yellow",
-   "kind": "story video script",
-   "title": "Tilak Varma",
-   "quote": "The boy who once didn’t even have a proper cricket kit… is now playing for India and the IPL.",
-   "text": "A first-person journey from a middle-class Hyderabad family and an electrician father to the IPL, built scene by scene on sacrifice and one coach’s line: just focus on your bat.",
-   "full": [
-    "# Scene 1",
-    "The boy who once didn’t even have a proper cricket kit… is now playing for India and the IPL.",
-    "# Scene 2",
-    "I was born in Hyderabad in a small middle-class family where every expense had to be carefully managed.",
-    "# Scene 3",
-    "My father worked as an electrician, and there were days we struggled just to have food.",
-    "# Scene 4",
-    "People around us thought cricket was too expensive for a family like ours. Some even felt I should focus on studies instead.",
-    "# Scene 5",
-    "There were moments I felt guilty watching my parents sacrifice their comfort just to support my dream.",
-    "# Scene 6",
-    "I still remember days when others had expensive kits and proper coaching… while I quietly tried to hide what I didn’t have.",
-    "# Scene 7",
-    "Sometimes the pressure, financial struggles, and constant comparisons made me feel like I was losing everything.",
-    "# Scene 8",
-    "When I thought my dream was slowly slipping away, my coach told me, “Don’t worry about money… just focus on your bat.”",
-    "# Scene 9",
-    "Then came the IPL. The same boy people once underestimated was suddenly playing beside the biggest stars in cricket.",
-    "# Scene 10",
-    "Today, millions know Tilak Varma and my success is worth crores. But deep inside, I’m still that boy trying to make my parents feel every sacrifice was worth it."
-   ]
-  },
-  {
-   "color": "ink",
-   "kind": "story video script",
-   "title": "Sahil Barua, CEO of Delhivery",
-   "quote": "From young age, I sounded more curious to everyone. And that curiosity of mine helped me to spot opportunities everyone ignored.",
-   "text": "A first-person founder story told in thirteen scenes, from a Hyderabad childhood and IIT Delhi to the broken state of Indian deliveries and the question that started Delhivery in 2011.",
-   "full": [
-    "# Scene 1",
-    "From young age, I sounded more curious to everyone. And that curiosity of mine helped me to spot opportunities everyone ignored.",
-    "This is the story of the CEO of Delhivery, India’s largest fully integrated logistics and supply chain services company.",
-    "# Scene 2",
-    "I grew up in the city of Hyderabad, where I was exposed to a stable academic environment.",
-    "# Scene 3",
-    "When I rolled into IIT Delhi, I didn’t just study, I learned how to solve problems at scale.",
-    "# Scene 4",
-    "A stable job, a predictable life. Everything looked perfect until I noticed something was broken.",
-    "# Scene 5",
-    "India was changing, online shopping was rising, but deliveries? Slow, messy, unreliable.",
-    "# Scene 6",
-    "Everyone was building e-commerce, but no one was fixing logistics. This thought hit hard on me.",
-    "# Scene 7",
-    "In 2011, I decided to change it. With a small team of mine, Delhivery was born. Not as a giant, but as a simple delivery service.",
-    "# Scene 8",
-    "No roadmap, no perfect system, just long and exhausting days. But the constant problems and pressure made us work harder.",
-    "# Scene 9",
-    "Started as local deliveries, slowly started to grow into something bigger. A network, a system, a backbone.",
-    "# Scene 10",
-    "Small warehouses transformed into large ones, trucks started moving across highways, and a fast-moving delivery network was grown.",
-    "# Scene 11",
-    "Step by step, city by city, Delhivery started its evolution all across India.",
-    "# Scene 12",
-    "Today, I lead one of India’s most powerful logistics companies.",
-    "# Scene 13",
-    "I didn’t start with a struggle, I started with a question. That curiosity was my mark of success and it changed an entire industry."
-   ]
-  },
-  {
-   "color": "coral",
-   "kind": "news video script",
-   "title": "Delhi AI Summit, and the billboards that stole the show",
-   "quote": "It doesn’t feel like a conference. It feels like India stepping into a different world.",
-   "text": "A short news script on the Delhi AI Summit, where founders were building and pitching, and one startup’s funny billboards across the city got as much attention as the stage.",
-   "full": [
-    "# 1st part",
-    "When we think of Delhi we think of chole bhature or Sarojini.",
-    "Delhi is hosting the Delhi AI Summit.",
-    "Where global AI leaders are discussing the future of AI.",
-    "# 2nd part",
-    "The AI summit in Delhi is going crazy. People are not just sitting through panels. They are building, pitching startups, networking, and making deals.",
-    "It doesn’t feel like a conference. It feels like India stepping into a different world.",
-    "# 3rd part",
-    "While we talk about the craziness going on at the Delhi Summit, there is another one taking the show, just like chole bhature.",
-    "Emergent’s OOH campaigns captured attention across the city.",
-    "With funny billboards and a great marketing strategy."
-   ]
-  }
- ],
- "scriptsCaption": "Reels, brand films, news and founder stories, with the picture and the words planned together.",
- "brands": {
-  "groups": [
-   {
-    "title": "Startups and growth brands",
-    "big": true,
-    "names": [
-     "Vaani",
-     "Avaan",
-     "Procurio",
-     "Airdonex",
-     "Cartesia",
-     "Testpress",
-     "TPStreams",
-     "SGA Pulse",
-     "Pixxel",
-     "GoKwik",
-     "Eloelo",
-     "Odoo",
-     "Accel x Moneyview",
-     "Homerun x Rahul Dravid",
-     "Sarkar x Viveki Wine",
-     "OWLED x Wispr Flow"
+  "hire": {
+    "kicker": "Work with me",
+    "headline": "Every founder has a story. Most brands never tell it well.",
+    "sub": "Find it, tell it, and keep telling it.",
+    "intro": "Brand storytelling for founders and small teams.",
+    "introRest": "I find the story that belongs to you, then turn it into content people read, remember and share.",
+    "services": [
+      {
+        "t": "Find the story.",
+        "d": "A few honest conversations, then one clear story the brand can tell for years."
+      },
+      {
+        "t": "Turn it into content.",
+        "d": "Posts, carousels, short video scripts and captions in one voice, on a weekly rhythm."
+      },
+      {
+        "t": "Write the long version.",
+        "d": "Founder profiles, blogs and search-friendly articles in plain language."
+      },
+      {
+        "t": "Guide your writers.",
+        "d": "Briefs, reviews and a simple style guide so quality holds when I step away."
+      }
     ]
-   },
-   {
-    "title": "Larger brands and public companies",
-    "big": false,
-    "names": [
-     "Amazon",
-     "Flipkart",
-     "Zomato",
-     "Nugget by Zomato",
-     "Groww",
-     "PhonePe",
-     "Reliance JioHotstar",
-     "Jio Payment Solutions",
-     "JioMart",
-     "AJIO",
-     "VinFast",
-     "Mazagon Dock Shipbuilders",
-     "Indian Overseas Bank",
-     "DAS Offshore",
-     "Galgotias University",
-     "INDmoney x Anthropic",
-     "Reliance IPO"
+  },
+  "articles": [
+    {
+      "tag": "Data story",
+      "color": "ink",
+      "headline": "19.4 lakh orders. 670+ districts.",
+      "title": "GoKwik's KwikAtlas maps online shopping across 670+ districts ahead of Black Friday 2026.",
+      "text": "A launch story built on 19.4 lakh orders worth over ₹250 crore, showing where Indian shoppers buy, how they pay and where deliveries come back, from 7.3% in Bengaluru to 22.6% in Patna.",
+      "date": "November 2026",
+      "url": "https://www.karostartup.com/article/gokwiks-kwikatlas-maps-online-shopping-across-670-districts-ahead-of-black-friday-2026"
+    },
+    {
+      "tag": "Reporting",
+      "color": "yellow",
+      "headline": "3x revenue. 10,000 shrimp farmers.",
+      "title": "Aquapulse targets 3x revenue growth, to expand shrimp farmer network to 10,000.",
+      "text": "A growth story on an aquaculture startup, built around the founders' own words and the small farmers at the centre of the model.",
+      "date": "September 2026",
+      "url": "https://www.karostartup.com/article/aquapulse-targets-3x-revenue-growth-to-expand-shrimp-farmer-network-to-10000"
+    },
+    {
+      "tag": "Brand profile",
+      "color": "indigo",
+      "headline": "A father-daughter brand for everyday style.",
+      "title": "How Discov Accessories is building a new-age Indian accessories brand around everyday style.",
+      "text": "A profile of a father-daughter brand that helps women style their everyday looks, from its fine-jewellery-inspired range to the way it sorts products into eight styling categories.",
+      "date": "September 2026",
+      "url": "https://www.karostartup.com/article/how-discov-accessories-is-building-a-new-age-indian-accessories-brand-around-everyday-style"
+    },
+    {
+      "tag": "Funding news",
+      "color": "coral",
+      "headline": "₹10 crore for India's secondhand market.",
+      "title": "Vingo raises $1.2 million in seed funding led by IndiaQuotient to build India's next gen C2C marketplace.",
+      "text": "A funding story on a three-year-old secondhand marketplace that raised ₹10 crore, and what it plans to build with it in a fast-growing resale market.",
+      "date": "August 2026",
+      "url": "https://www.karostartup.com/article/vingo-raises-12-million-in-seed-funding-led-by-indiaquotient-to-build-indias-next-gen-c2c-marketplace"
+    },
+    {
+      "tag": "Data story",
+      "color": "yellow",
+      "headline": "Nearly 70% still struggle with invoices.",
+      "title": "Nearly 70% of Indian businesses still struggle with manual invoice processing despite digital adoption.",
+      "text": "A study of more than 2,400 product demos turned into a clear story on where small businesses lose time, with invoices named as the biggest pain point by 69.6% of them.",
+      "date": "August 2026",
+      "url": "https://www.karostartup.com/article/nearly-70-of-indian-businesses-still-struggle-with-manual-invoice-processing-despite-digital-adoption-ai-accountant-study-finds"
+    },
+    {
+      "tag": "Founder story",
+      "color": "ink",
+      "headline": "From ₹14,000 a month to an AI startup.",
+      "title": "From ₹14,000 a month to building an AI empire: the BeSpoke AI Stylist story.",
+      "text": "A founder's climb from a small accounting job in Noida to a self-funded fashion-tech startup, after investors told him to come back with traction.",
+      "date": "April 2026",
+      "url": "https://www.karostartup.com/article/from-14000-a-month-to-building-an-ai-empire-bespoke-ai-stylist-story"
+    }
+  ],
+  "scripts": [
+    {
+      "color": "yellow",
+      "kind": "reel script",
+      "title": "The Hidden Business Model of PVR Cinemas",
+      "quote": "If you pay ₹200 for a movie ticket… did you know the theatre doesn’t even keep half of it?",
+      "text": "Explains how cinema chains really earn, from the way ticket money is split to popcorn margins, and ends on one line: the ticket pays for the movie, but the popcorn pays for the theatre.",
+      "full": [
+        "If you pay ₹200 for a movie ticket…",
+        "Did you know the theatre doesn’t even keep half of it?",
+        "Yes.",
+        "In many cases the cinema earns less than the film producer.",
+        "So then the real question is…",
+        "How do cinema chains like PVR INOX actually make money?",
+        "# Ticket Revenue Reality",
+        "Most people think theatres earn from tickets.",
+        "But that’s only partly true.",
+        "Here’s how the revenue split works:",
+        "Week 1 ticket revenue split:",
+        "• Theatre: ~50%",
+        "• Producer: ~50%",
+        "If the film underperforms, theatres can get a small bonus.",
+        "Split becomes:",
+        "• Theatre: ~52.5%",
+        "• Producer: ~47.5%",
+        "But if the film becomes a big hit, things change dramatically.",
+        "Week 2:",
+        "• Theatre share drops to ~37.5%",
+        "Week 3 onwards:",
+        "• Theatre may keep only ~30% per ticket",
+        "Which means…",
+        "the bigger the film becomes, the less money theatres earn from tickets.",
+        "# The Real Business Model",
+        "So where does the money come from?",
+        "The answer is simple.",
+        "Food and beverages.",
+        "That popcorn you buy for ₹350?",
+        "It costs theatres less than ₹30–₹40 to produce.",
+        "Margins can be 80–90%.",
+        "In fact, for many cinemas:",
+        "Food and beverage contributes 35–40% of total profits.",
+        "# Other Revenue Streams",
+        "Theatres also make money from:",
+        "• advertising before movies",
+        "• brand partnerships",
+        "• premium seating & IMAX tickets",
+        "• corporate bookings",
+        "In fact, pre-movie ads alone generate hundreds of crores annually for large cinema chains.",
+        "# The Controversial Truth",
+        "Theatres are not really in the movie ticket business.",
+        "They are in the popcorn and advertising business.",
+        "Movies simply bring people inside the building.",
+        "# Final Line",
+        "Next time you buy popcorn at the cinema…",
+        "Remember:",
+        "The ticket pays for the movie.",
+        "But the popcorn pays for the theatre. 🍿"
+      ]
+    },
+    {
+      "color": "ink",
+      "kind": "brand reel script",
+      "title": "The ₹8,000 Kilo, for Avaan Excess Baggage",
+      "quote": "₹8,000. I paid it. And I couldn’t stop thinking about it the whole flight.",
+      "text": "A 45-second script planned second by second, with the picture, the voiceover and the on-screen words for every beat, turning one angry airport moment into a brand story.",
+      "full": [
+        "REEL: “The ₹8,000 Kilo”",
+        "# 0:00–0:04 — Hook",
+        "VISUAL: Airport check-in scale, close on the digits ticking past the limit, red warning light.",
+        "ON-SCREEN TEXT: “₹8,000.”",
+        "VO (Meera): “I paid it. And I couldn’t stop thinking about it the whole flight.”",
+        "# 0:04–0:10 — Why her, not someone else",
+        "VISUAL: Cuts of old cargo/warehouse footage, Meera walking through a logistics floor.",
+        "VO: “I’d already spent twenty years in express cargo by then. I’d worked at Gati. I knew exactly what it actually costs to move a kilo of anything, anywhere.”",
+        "# 0:10–0:16 — The reframe",
+        "VO: “So when an airline charged me eight thousand rupees for excess baggage, I didn’t see a bad travel day. I saw a business built to make you feel powerless at the counter.”",
+        "ON-SCREEN TEXT: “It’s not a shipping problem. It’s a trust problem.”",
+        "# 0:16–0:22 — The build",
+        "VISUAL: Scrappy montage. Sketches, a small kiosk going up, a box being taped and labelled.",
+        "VO: “So I built the thing I wished existed when I was standing at that counter. No hidden math. No hoping the scale is kind to you. Just send your bag ahead, and go live your trip.”",
+        "ON-SCREEN TEXT: “Avaan Excess Baggage.”",
+        "# 0:22–0:30 — The growth montage (fast cuts, energy picks up here)",
+        "VISUAL: Kiosk signage across Delhi, Mumbai, Hyderabad, Jaipur. Map animation lighting up across India, then the globe. Quick logo flashes: GMR, Adani Airports, Taj Hotels, MakeMyTrip.",
+        "VO: “That one frustrating flight turned into a network across 25,000 pin codes in India, and 190 countries beyond it.”",
+        "ON-SCREEN TEXT: “25,000+ pin codes. 190+ countries.”",
+        "# 0:30–0:38 — Bring it back to human",
+        "VISUAL: A traveller handing off a bag at the kiosk, smiling, walking away lighter, literally and visually.",
+        "VO (warm, a little wry): “Because honestly, arguing with a weighing scale shouldn’t be part of anyone’s trip.”",
+        "ON-SCREEN TEXT: “Travel light. Literally.”",
+        "# 0:38–0:45 — Close",
+        "VISUAL: Logo animates in on Transit Mauve, arrow supergraphic sweeps through frame.",
+        "VO: “That’s Avaan. Simply send.”",
+        "ON-SCREEN TEXT: “avaan | Simply send.”"
+      ]
+    },
+    {
+      "color": "coral",
+      "kind": "Hinglish voiceover",
+      "title": "Zilingo and Sheroes, two women founders",
+      "quote": "Ek business ₹7,000 crore ka bana, aur khatam ho gaya. Doosra business aaj bhi 2 crore+ logon ko empower kar raha hai.",
+      "text": "Two founders, two very different endings, told in the Hindi and English mix that Indian audiences actually speak, and closed with a number on how many jobs women entrepreneurs could create.",
+      "full": [
+        "Ek business ₹7,000 crore ka bana, aur khatam ho gaya. Doosra business aaj bhi 2 crore+ logon ko empower kar raha hai. Hum baat kar rhe hain Zilingo aur Sheroes ki.",
+        "Pehli kahani, Ankiti Bose ki. McKinsey aur Sequoia mein kaam karne ke baad, 2015 mein unhone Zilingo banaya, Southeast Asia ka fashion supply chain platform.",
+        "Sequoia, Temasek jaise bade investors ne paisa lagaya. Company ki valuation $1 billion+ tak pahunch gayi thi. Lekin 2022 mein, accounting mein irregularities ke allegations lage. Ankiti ko board ne nikaal diya. 2023 mein company liquidate ho gayi.",
+        "Doosri kahani, Sairee Chahal ki. 2014 mein unhone Sheroes banaya, India ki women-only digital platform, jo career, mental health, aur financial independence pe focus karta hai.",
+        "Koi flashy Silicon Valley funding rounds nahi. Slow, steady growth.",
+        "Aaj Sheroes ke network mein 20 million+ women hain. Sairee ne baad mein Mahila Money bhi banaya joki hai women ke liye ek neo-bank.",
+        "Dono hi women founders ne, dono ne barriers tod ke apna space banaya, apni kismat aajmai. Lekin inki kahaniyan prove karti hain, sirf funding ya valuation success nahi hai.",
+        "Sustainable growth, trust, aur transparency, yeh wahi cheezein hain jo ek business ko zinda rakhti hain.",
+        "India ka business environment bohot tezi se badal raha hai, aur women entrepreneurs is growth aur innovation ko aage badhane mein ek bahut bada role nibha rahi hain.",
+        "Bain & Co. aur Google ki ek joint analysis ke mutabik, agar India mein women entrepreneurs ko sahi support mile, toh woh 2030 tak 15–17 crore (150–170 million) naye jobs create kar sakti hain.",
+        "Aise hi unfiltered founder stories ke liye, follow karo KaroStartup."
+      ]
+    },
+    {
+      "color": "indigo",
+      "kind": "news video script",
+      "title": "Raghav Chadha goes undercover as a Blinkit delivery partner",
+      "quote": "It is being said that in order to understand a system, one has to suffer through it.",
+      "text": "A fast news story built from a viral ₹762-for-15-hours income post, with the footage, the voiceover and the on-screen text planned together, and a closing line that leaves the viewer thinking.",
+      "full": [
+        "Visual: Raghav Chadha in the yellow Blinkit vest struggling to manage the heavy bag or riding through traffic.",
+        "Voiceover: It is being said that in order to understand a system, one has to suffer through it. AAP MP Raghav Chadha has just done that.",
+        "Visual: Screenshot of the viral income post (₹762 for 15 hours)",
+        "Text on screen: 15 Hours = ₹762? ????",
+        "Voiceover: It all began with a screenshot going viral and a lunch date. However, Raghav Chadha didn’t just sit and chat about it. He decided to go undercover and find out whether it’s a ‘10-minute promise’ or a ‘10-minute death trap’.",
+        "Visuals: videos of Blinkit drivers transition to an accident of any Blinkit driver",
+        "Text on screen: Is it safe?",
+        "Voiceover: For years, they said 10 minute delivery was the future but is it SAFE?",
+        "Followed by",
+        "Visual: video with audio of the driver saying ‘Raghav Chadha’ about the accident",
+        "Text on screen: Your delivery can wait a little longer",
+        "Voiceover: Quick delivery is great, but not at the expense of a life.",
+        "Visual: Raghav having lunch with the delivery boy.",
+        "Text on screen: ‘Satyamev Jayate’",
+        "Voiceover: The outcome? Complete victory. After his campaign, the government intervened. Today, Blinkit, Swiggy, and Zepto have finally agreed to do away with the ‘10-minute’ name.",
+        "# Outro",
+        "Visual: A delivery partner riding away",
+        "Voiceover: It took one MP one day to alter the rules. Think about what will happen when the system begins to listen each day."
+      ]
+    },
+    {
+      "color": "cream",
+      "kind": "story video script",
+      "title": "Ambrish Verma",
+      "quote": "The boy who once thought acting industry was just for nepo kids…",
+      "text": "A first-person story told scene by scene: a son who secretly left his corporate job, sat in cafés hiding it from his parents, and turned that pain into writing.",
+      "full": [
+        "# Scene 1",
+        "The boy who once thought acting industry was just for nepo kids",
+        "Today he is directing, acting, producing, and screenwriting all by himself",
+        "This is the story of AMBRISH VERMA.",
+        "# Scene 2",
+        "I was born in a simple middle-class family where survival mattered more than dreams.",
+        "# Scene 3",
+        "So I did what every “good son” is expected to do. Completed my MBA, got a corporate job, and started paying my education loan quietly.",
+        "# Scene 4",
+        "From the outside, my life looked sorted. But inside… I felt lost every single day.",
+        "# Scene 5",
+        "Every morning, I left home dressed for the office. My parents thought their son was building a secure future.",
+        "# Scene 6",
+        "But in 2019, I secretly left my job… and never told them.",
+        "# Scene 7",
+        "Instead of going to office, I spent hours sitting alone in cafés across Gurgaon and Delhi wondering what I’ll do now.",
+        "# Scene 8",
+        "The guilt slowly started crushing me. Education loan on my head, parents trusting me blindly. And I’m lying to them every single day.",
+        "# Scene 9",
+        "Some nights were so heavy… I genuinely felt like I was disappointing everyone who ever believed in me.",
+        "# Scene 10",
+        "That pain slowly became writing. The fear, confusion, pressure, helplessness… all turned into characters in Sapne Vs Everyone and TVF Pitchers.",
+        "# Scene 11",
+        "I wasn’t writing stories. I was writing my real life onto paper… hoping someday somebody would understand how this pain feels.",
+        "# Scene 12",
+        "The same boy who once slept hungry and questioned his own dreams… is now living the life he prayed for."
+      ]
+    },
+    {
+      "color": "yellow",
+      "kind": "story video script",
+      "title": "Tilak Varma",
+      "quote": "The boy who once didn’t even have a proper cricket kit… is now playing for India and the IPL.",
+      "text": "A first-person journey from a middle-class Hyderabad family and an electrician father to the IPL, built scene by scene on sacrifice and one coach’s line: just focus on your bat.",
+      "full": [
+        "# Scene 1",
+        "The boy who once didn’t even have a proper cricket kit… is now playing for India and the IPL.",
+        "# Scene 2",
+        "I was born in Hyderabad in a small middle-class family where every expense had to be carefully managed.",
+        "# Scene 3",
+        "My father worked as an electrician, and there were days we struggled just to have food.",
+        "# Scene 4",
+        "People around us thought cricket was too expensive for a family like ours. Some even felt I should focus on studies instead.",
+        "# Scene 5",
+        "There were moments I felt guilty watching my parents sacrifice their comfort just to support my dream.",
+        "# Scene 6",
+        "I still remember days when others had expensive kits and proper coaching… while I quietly tried to hide what I didn’t have.",
+        "# Scene 7",
+        "Sometimes the pressure, financial struggles, and constant comparisons made me feel like I was losing everything.",
+        "# Scene 8",
+        "When I thought my dream was slowly slipping away, my coach told me, “Don’t worry about money… just focus on your bat.”",
+        "# Scene 9",
+        "Then came the IPL. The same boy people once underestimated was suddenly playing beside the biggest stars in cricket.",
+        "# Scene 10",
+        "Today, millions know Tilak Varma and my success is worth crores. But deep inside, I’m still that boy trying to make my parents feel every sacrifice was worth it."
+      ]
+    },
+    {
+      "color": "ink",
+      "kind": "story video script",
+      "title": "Sahil Barua, CEO of Delhivery",
+      "quote": "From young age, I sounded more curious to everyone. And that curiosity of mine helped me to spot opportunities everyone ignored.",
+      "text": "A first-person founder story told in thirteen scenes, from a Hyderabad childhood and IIT Delhi to the broken state of Indian deliveries and the question that started Delhivery in 2011.",
+      "full": [
+        "# Scene 1",
+        "From young age, I sounded more curious to everyone. And that curiosity of mine helped me to spot opportunities everyone ignored.",
+        "This is the story of the CEO of Delhivery, India’s largest fully integrated logistics and supply chain services company.",
+        "# Scene 2",
+        "I grew up in the city of Hyderabad, where I was exposed to a stable academic environment.",
+        "# Scene 3",
+        "When I rolled into IIT Delhi, I didn’t just study, I learned how to solve problems at scale.",
+        "# Scene 4",
+        "A stable job, a predictable life. Everything looked perfect until I noticed something was broken.",
+        "# Scene 5",
+        "India was changing, online shopping was rising, but deliveries? Slow, messy, unreliable.",
+        "# Scene 6",
+        "Everyone was building e-commerce, but no one was fixing logistics. This thought hit hard on me.",
+        "# Scene 7",
+        "In 2011, I decided to change it. With a small team of mine, Delhivery was born. Not as a giant, but as a simple delivery service.",
+        "# Scene 8",
+        "No roadmap, no perfect system, just long and exhausting days. But the constant problems and pressure made us work harder.",
+        "# Scene 9",
+        "Started as local deliveries, slowly started to grow into something bigger. A network, a system, a backbone.",
+        "# Scene 10",
+        "Small warehouses transformed into large ones, trucks started moving across highways, and a fast-moving delivery network was grown.",
+        "# Scene 11",
+        "Step by step, city by city, Delhivery started its evolution all across India.",
+        "# Scene 12",
+        "Today, I lead one of India’s most powerful logistics companies.",
+        "# Scene 13",
+        "I didn’t start with a struggle, I started with a question. That curiosity was my mark of success and it changed an entire industry."
+      ]
+    },
+    {
+      "color": "coral",
+      "kind": "news video script",
+      "title": "Delhi AI Summit, and the billboards that stole the show",
+      "quote": "It doesn’t feel like a conference. It feels like India stepping into a different world.",
+      "text": "A short news script on the Delhi AI Summit, where founders were building and pitching, and one startup’s funny billboards across the city got as much attention as the stage.",
+      "full": [
+        "# 1st part",
+        "When we think of Delhi we think of chole bhature or Sarojini.",
+        "Delhi is hosting the Delhi AI Summit.",
+        "Where global AI leaders are discussing the future of AI.",
+        "# 2nd part",
+        "The AI summit in Delhi is going crazy. People are not just sitting through panels. They are building, pitching startups, networking, and making deals.",
+        "It doesn’t feel like a conference. It feels like India stepping into a different world.",
+        "# 3rd part",
+        "While we talk about the craziness going on at the Delhi Summit, there is another one taking the show, just like chole bhature.",
+        "Emergent’s OOH campaigns captured attention across the city.",
+        "With funny billboards and a great marketing strategy."
+      ]
+    }
+  ],
+  "scriptsCaption": "Reels, brand films, news and founder stories, with the picture and the words planned together.",
+  "brands": {
+    "groups": [
+      {
+        "title": "Startups and growth brands",
+        "big": true,
+        "names": [
+          "Vaani",
+          "Avaan",
+          "Procurio",
+          "Airdonex",
+          "Cartesia",
+          "Testpress",
+          "TPStreams",
+          "SGA Pulse",
+          "Pixxel",
+          "GoKwik",
+          "Eloelo",
+          "Odoo",
+          "Accel x Moneyview",
+          "Homerun x Rahul Dravid",
+          "Sarkar x Viveki Wine",
+          "OWLED x Wispr Flow"
+        ]
+      },
+      {
+        "title": "Larger brands and public companies",
+        "big": false,
+        "names": [
+          "Amazon",
+          "Flipkart",
+          "Zomato",
+          "Nugget by Zomato",
+          "Groww",
+          "PhonePe",
+          "Reliance JioHotstar",
+          "Jio Payment Solutions",
+          "JioMart",
+          "AJIO",
+          "VinFast",
+          "Mazagon Dock Shipbuilders",
+          "Indian Overseas Bank",
+          "DAS Offshore",
+          "Galgotias University",
+          "INDmoney x Anthropic",
+          "Reliance IPO"
+        ]
+      }
+    ],
+    "note": "All of this was done at Karo Startup, and there is more. Some of it came through agencies, and some came directly from the brands."
+  },
+  "praise": [
+    {
+      "type": "image",
+      "src": "images/chinhari.jpg",
+      "alt": "Instagram story from Chinhari crediting the writer of their Karo Startup post",
+      "caption": "Chinhari credits the writer of their founder story."
+    },
+    {
+      "type": "image",
+      "src": "images/chef-amar-xavier.jpg",
+      "alt": "Instagram message from Chef Amar Xavier thanking the writer for a beautiful write up",
+      "caption": "Chef Amar Xavier says thank you for the write-up."
+    },
+    {
+      "type": "image",
+      "src": "images/desi-aroma-dm.jpg",
+      "alt": "Instagram chat with Desi Aroma agreeing to talk about sharing their story",
+      "caption": "Desi Aroma replies to my outreach: \"definitely we can talk about it\"."
+    },
+    {
+      "type": "image",
+      "src": "images/ammas-spices.jpg",
+      "alt": "Instagram chat with Amma's Spices saying they would love to take the story forward",
+      "caption": "Amma's Spices replies: \"We would surely love to take this forward.\""
+    },
+    {
+      "type": "image",
+      "src": "images/ishq.jpg",
+      "alt": "Instagram chat with ishq saying they are happy to share their story",
+      "caption": "ishq replies: \"Happy to share our story.\""
+    },
+    {
+      "type": "image",
+      "src": "images/desi-aroma-post.jpg",
+      "alt": "Karo Startup post about a Haryana couple who built their own masala brand",
+      "caption": "Karo Startup post on Desi Aroma, a couple who built their own masala brand."
+    },
+    {
+      "type": "image",
+      "src": "images/kioko-post.jpg",
+      "alt": "Karo Startup post about a doctor who left her job to build the phone case brand Kioko",
+      "caption": "Karo Startup post on Kioko, phone cases that crossed ₹14 lakhs in 4 months."
+    }
+  ],
+  "praiseCaption": "I also reach out to founders myself. Conversations about their stories have started with Desi Aroma, Amma's Spices and ishq.",
+  "legal": {
+    "kicker": "My legal side",
+    "headline": "Where I started: corporate law.",
+    "intro": "Before writing, I trained and worked in corporate law.",
+    "text": "BBA LLB (Hons) in Corporate Law from Birla Global University, Bhubaneswar (2020 to 2025). I read contracts, drafted legal papers and did legal research, and that habit of checking every detail now shapes how I write.",
+    "items": [
+      {
+        "when": "June to August 2025",
+        "role": "Legal Executive (contract), QuisLex Legal Services, Hyderabad",
+        "what": "Reviewed large sets of documents for legal cases, and checked company papers for a merger to spot risks (due diligence)."
+      },
+      {
+        "when": "January to March 2025",
+        "role": "Legal Intern (Real Estate), Proplex Consultancy LLP, Kolkata",
+        "what": "Drafted property papers such as sale deeds, lease deeds, gift deeds, mortgage deeds and powers of attorney, and checked property titles."
+      },
+      {
+        "when": "June to July 2024",
+        "role": "Legal Intern, Adv. Suvashish Pattanaik, Advocate & Associates (Odisha High Court), Cuttack",
+        "what": "Drafted petitions and case files, and did legal research on Manupatra and SCC Online."
+      },
+      {
+        "when": "January to February 2024",
+        "role": "Legal Intern, Quant Legal Tech",
+        "what": "Worked on legal tools for contract management and document automation, and reviewed contracts."
+      },
+      {
+        "when": "June to July 2023",
+        "role": "Content Law Intern, Truth and Youth",
+        "what": "Researched media law, digital rights and content rules in India."
+      },
+      {
+        "when": "January to February 2022",
+        "role": "Legal Intern, Odisha Human Rights Commission, Bhubaneswar",
+        "what": "Reviewed human rights petitions and did legal research and case records."
+      }
+    ],
+    "extra": "Mock Parliament, intra-university mediation competition and intra-university moot court at Birla Global University."
+  },
+  "discovery": [],
+  "sheetCsvUrl": "",
+  "chatTawk": "",
+  "learning": {
+    "headline": "Always learning.",
+    "text": "Courses and certifications I have done, and the ones I am doing now.",
+    "items": [
+      {
+        "name": "MBA in Marketing Management",
+        "by": "NMIMS (online)",
+        "when": "Ongoing",
+        "status": "In progress"
+      },
+      {
+        "name": "Diploma in Advanced Contract Drafting, Negotiation and Dispute Resolution",
+        "by": "LawSikho",
+        "when": "Ongoing",
+        "status": "In progress"
+      },
+      {
+        "name": "International Contract Negotiation, Drafting and Enforcement",
+        "by": "LawSikho",
+        "when": "Ongoing",
+        "status": "In progress"
+      },
+      {
+        "name": "Training Program on How to Use AI to Grow Your Legal Practice",
+        "by": "LawSikho",
+        "when": "Ongoing",
+        "status": "In progress"
+      },
+      {
+        "name": "Contract Drafting Program",
+        "by": "LawSikho",
+        "when": "October 2026",
+        "status": "Completed"
+      },
+      {
+        "name": "AI Tools & ChatGPT Workshop",
+        "by": "be10x",
+        "when": "May 2026",
+        "status": "Completed"
+      }
     ]
-   }
+  },
+  "custom": [],
+  "cv": {
+    "label": "Download my CV",
+    "url": "",
+    "file": "docs/Disha-Somani-CV.pdf"
+  },
+  "documents": [
+    {
+      "title": "The Hidden Business Model of PVR Cinemas",
+      "file": "docs/script-pvr-cinemas.pdf"
+    },
+    {
+      "title": "The ₹8,000 Kilo, for Avaan Excess Baggage",
+      "file": "docs/script-avaan-excess-baggage.pdf"
+    },
+    {
+      "title": "Zilingo and Sheroes, two women founders",
+      "file": "docs/script-zilingo-sheroes.pdf"
+    },
+    {
+      "title": "Raghav Chadha goes undercover as a Blinkit delivery partner",
+      "file": "docs/script-raghav-chadha-blinkit.pdf"
+    },
+    {
+      "title": "Ambrish Verma",
+      "file": "docs/script-ambrish-verma.pdf"
+    },
+    {
+      "title": "Tilak Varma",
+      "file": "docs/script-tilak-varma.pdf"
+    },
+    {
+      "title": "Sahil Barua, CEO of Delhivery",
+      "file": "docs/script-sahil-barua-delhivery.pdf"
+    },
+    {
+      "title": "Delhi AI Summit, and the billboards that stole the show",
+      "file": "docs/script-delhi-ai-summit.pdf"
+    },
+    {
+      "title": "Writing samples: startup stories and brand copy",
+      "file": "docs/Disha-Somani-Writing-Samples.pdf"
+    },
+    {
+      "title": "My portfolio as a Word document",
+      "file": "docs/Disha-Somani-Portfolio.docx"
+    }
   ],
-  "note": "All of this was done at Karo Startup, and there is more. Some of it came through agencies, and some came directly from the brands."
- },
- "praise": [
-  {
-   "type": "image",
-   "src": "images/chinhari.jpg",
-   "alt": "Instagram story from Chinhari crediting the writer of their Karo Startup post",
-   "caption": "Chinhari credits the writer of their founder story."
+  "writing": {
+    "headline": "My thoughts and my writing, in one place.",
+    "url": "https://open.substack.com/pub/wunny07",
+    "text": "Poems and essays, away from briefs and deadlines."
   },
-  {
-   "type": "image",
-   "src": "images/chef-amar-xavier.jpg",
-   "alt": "Instagram message from Chef Amar Xavier thanking the writer for a beautiful write up",
-   "caption": "Chef Amar Xavier says thank you for the write-up."
-  },
-  {
-   "type": "image",
-   "src": "images/desi-aroma-dm.jpg",
-   "alt": "Instagram chat with Desi Aroma agreeing to talk about sharing their story",
-   "caption": "Desi Aroma replies to my outreach: \"definitely we can talk about it\"."
-  },
-  {
-   "type": "image",
-   "src": "images/ammas-spices.jpg",
-   "alt": "Instagram chat with Amma's Spices saying they would love to take the story forward",
-   "caption": "Amma's Spices replies: \"We would surely love to take this forward.\""
-  },
-  {
-   "type": "image",
-   "src": "images/ishq.jpg",
-   "alt": "Instagram chat with ishq saying they are happy to share their story",
-   "caption": "ishq replies: \"Happy to share our story.\""
-  },
-  {
-   "type": "image",
-   "src": "images/desi-aroma-post.jpg",
-   "alt": "Karo Startup post about a Haryana couple who built their own masala brand",
-   "caption": "Karo Startup post on Desi Aroma, a couple who built their own masala brand."
-  },
-  {
-   "type": "image",
-   "src": "images/kioko-post.jpg",
-   "alt": "Karo Startup post about a doctor who left her job to build the phone case brand Kioko",
-   "caption": "Karo Startup post on Kioko, phone cases that crossed ₹14 lakhs in 4 months."
+  "agreements": {
+    "headline": "Contracts I have drafted.",
+    "text": "Sample agreements with names and details removed.",
+    "items": []
   }
- ],
- "praiseCaption": "I also reach out to founders myself. Conversations about their stories have started with Desi Aroma, Amma's Spices and ishq.",
- "legal": {
-  "kicker": "My legal side",
-  "headline": "Where I started: corporate law.",
-  "intro": "Before writing, I trained and worked in corporate law.",
-  "text": "BBA LLB (Hons) in Corporate Law from Birla Global University, Bhubaneswar (2020 to 2025). I read contracts, drafted legal papers and did legal research, and that habit of checking every detail now shapes how I write.",
-  "items": [
-   {
-    "when": "June to August 2025",
-    "role": "Legal Executive (contract), QuisLex Legal Services, Hyderabad",
-    "what": "Reviewed large sets of documents for legal cases, and checked company papers for a merger to spot risks (due diligence)."
-   },
-   {
-    "when": "January to March 2025",
-    "role": "Legal Intern (Real Estate), Proplex Consultancy LLP, Kolkata",
-    "what": "Drafted property papers such as sale deeds, lease deeds, gift deeds, mortgage deeds and powers of attorney, and checked property titles."
-   },
-   {
-    "when": "June to July 2024",
-    "role": "Legal Intern, Adv. Suvashish Pattanaik, Advocate & Associates (Odisha High Court), Cuttack",
-    "what": "Drafted petitions and case files, and did legal research on Manupatra and SCC Online."
-   },
-   {
-    "when": "January to February 2024",
-    "role": "Legal Intern, Quant Legal Tech",
-    "what": "Worked on legal tools for contract management and document automation, and reviewed contracts."
-   },
-   {
-    "when": "June to July 2023",
-    "role": "Content Law Intern, Truth and Youth",
-    "what": "Researched media law, digital rights and content rules in India."
-   },
-   {
-    "when": "January to February 2022",
-    "role": "Legal Intern, Odisha Human Rights Commission, Bhubaneswar",
-    "what": "Reviewed human rights petitions and did legal research and case records."
-   }
-  ],
-  "extra": "Mock Parliament, intra-university mediation competition and intra-university moot court at Birla Global University."
- },
- "discovery": [],
- "sheetCsvUrl": "",
- "chatTawk": "",
- "learning": {
-  "headline": "Always learning.",
-  "text": "Courses and certifications I have done, and the ones I am doing now.",
-  "items": [
-   {
-    "name": "MBA in Marketing Management",
-    "by": "NMIMS (online)",
-    "when": "Ongoing",
-    "status": "In progress"
-   },
-   {
-    "name": "Diploma in Advanced Contract Drafting, Negotiation and Dispute Resolution",
-    "by": "LawSikho",
-    "when": "Ongoing",
-    "status": "In progress"
-   },
-   {
-    "name": "International Contract Negotiation, Drafting and Enforcement",
-    "by": "LawSikho",
-    "when": "Ongoing",
-    "status": "In progress"
-   },
-   {
-    "name": "Training Program on How to Use AI to Grow Your Legal Practice",
-    "by": "LawSikho",
-    "when": "Ongoing",
-    "status": "In progress"
-   },
-   {
-    "name": "Contract Drafting Program",
-    "by": "LawSikho",
-    "when": "October 2026",
-    "status": "Completed"
-   },
-   {
-    "name": "AI Tools & ChatGPT Workshop",
-    "by": "be10x",
-    "when": "May 2026",
-    "status": "Completed"
-   }
-  ]
- },
- "custom": [],
- "cv": {
-  "label": "Download my CV",
-  "url": "",
-  "file": "docs/Disha-Somani-CV.pdf"
- },
- "documents": [
-  {
-   "title": "The Hidden Business Model of PVR Cinemas",
-   "file": "docs/script-pvr-cinemas.pdf"
-  },
-  {
-   "title": "The ₹8,000 Kilo, for Avaan Excess Baggage",
-   "file": "docs/script-avaan-excess-baggage.pdf"
-  },
-  {
-   "title": "Zilingo and Sheroes, two women founders",
-   "file": "docs/script-zilingo-sheroes.pdf"
-  },
-  {
-   "title": "Raghav Chadha goes undercover as a Blinkit delivery partner",
-   "file": "docs/script-raghav-chadha-blinkit.pdf"
-  },
-  {
-   "title": "Ambrish Verma",
-   "file": "docs/script-ambrish-verma.pdf"
-  },
-  {
-   "title": "Tilak Varma",
-   "file": "docs/script-tilak-varma.pdf"
-  },
-  {
-   "title": "Sahil Barua, CEO of Delhivery",
-   "file": "docs/script-sahil-barua-delhivery.pdf"
-  },
-  {
-   "title": "Delhi AI Summit, and the billboards that stole the show",
-   "file": "docs/script-delhi-ai-summit.pdf"
-  },
-  {
-   "title": "Writing samples: startup stories and brand copy",
-   "file": "docs/Disha-Somani-Writing-Samples.pdf"
-  },
-  {
-   "title": "My portfolio as a Word document",
-   "file": "docs/Disha-Somani-Portfolio.docx"
-  }
- ],
- "writing": {
-  "headline": "My thoughts and my writing, in one place.",
-  "url": "https://open.substack.com/pub/wunny07",
-  "text": "Poems and essays, away from briefs and deadlines."
- },
- "agreements": {
-  "headline": "Contracts I have drafted.",
-  "text": "Sample agreements with names and details removed.",
-  "items": []
- }
 }
