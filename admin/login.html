@@ -51,7 +51,7 @@ a{color:var(--ink)}
   const form=document.getElementById('login');
   const button=document.getElementById('submit');
   const status=document.getElementById('status');
-  const TOKEN_KEY='disha_portfolio_admin_token';
+  
   function message(text,type){
     status.textContent=text;
     status.className=type||'';
@@ -78,15 +78,12 @@ a{color:var(--ink)}
         message(result.error||'Sign-in failed. Check your email and password and try again.','error');
         return;
       }
-      if(!result.token){message('Sign-in succeeded but no session token was returned. Please try again.','error');return}
-      sessionStorage.setItem(TOKEN_KEY,result.token);
-      const check=await fetch(API+'/api/me',{method:'GET',headers:{'Authorization':'Bearer '+result.token}});
+      const check=await fetch(API+'/api/me',{method:'GET',credentials:'include'});
       const session=await readJson(check);
       if(check.ok&&session.user){
         message('Signed in. Opening your dashboard…','success');
         window.location.href='dashboard.html';
       }else{
-        sessionStorage.removeItem(TOKEN_KEY);
         message(session.error||'Could not verify your admin session. Please sign in again.','error');
       }
     }catch(error){
