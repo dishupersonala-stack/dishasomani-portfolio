@@ -1,19 +1,13 @@
 (function(){
+ 'use strict';
  const root=document.documentElement,KEY='disha_theme_preference',media=matchMedia('(prefers-color-scheme: dark)');
- function apply(){
-  const saved=localStorage.getItem(KEY);
-  const mode=(saved==='light'||saved==='dark')?saved:(media.matches?'dark':'light');
-  root.dataset.dsTheme=mode;
-  const b=document.querySelector('.ds-theme-toggle');if(b)paint(b);
- }
- function current(){return root.dataset.dsTheme|| (media.matches?'dark':'light')}
- function paint(btn){const dark=current()==='dark';btn.innerHTML=(dark?'☀':'☾')+' <span>'+(dark?'Dark':'Light')+'</span>';btn.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' mode');btn.title='Change colour theme';}
- function mount(){
-  const nav=document.querySelector('header nav');if(!nav||document.querySelector('.ds-theme-toggle'))return;
-  const b=document.createElement('button');b.type='button';b.className='ds-theme-toggle';
-  b.addEventListener('click',()=>{const next=current()==='dark'?'light':'dark';localStorage.setItem(KEY,next);root.dataset.dsTheme=next;paint(b)});
-  nav.append(b);paint(b);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{apply();mount()});else{apply();mount()}
- media.addEventListener?.('change',()=>{if(!['light','dark'].includes(localStorage.getItem(KEY)))apply()});
+ const order=['system','light','dark'];
+ function preference(){const v=localStorage.getItem(KEY);return order.includes(v)?v:'system'}
+ function effective(){const p=preference();return p==='system'?(media.matches?'dark':'light'):p}
+ function paint(btn){const p=preference(),dark=effective()==='dark';const icon=p==='system'?'◐':p==='dark'?'☾':'☀';const label=p==='system'?'System':p==='dark'?'Dark':'Light';btn.innerHTML='<span aria-hidden="true">'+icon+'</span><span>'+label+'</span>';btn.setAttribute('aria-label','Colour theme: '+label+'. Tap to change.');btn.title='Theme: '+label+' · Tap to cycle';}
+ function apply(){const p=preference();root.dataset.dsTheme=effective();root.dataset.dsThemePreference=p;document.querySelectorAll('.ds-theme-toggle').forEach(paint);}
+ function mount(){const nav=document.querySelector('.ds-site-header nav,header nav,nav.page-links');if(!nav||document.querySelector('.ds-theme-toggle'))return;const b=document.createElement('button');b.type='button';b.className='ds-theme-toggle';b.addEventListener('click',()=>{const next=order[(order.indexOf(preference())+1)%order.length];localStorage.setItem(KEY,next);apply();});nav.append(b);paint(b);}
+ function init(){apply();mount();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ media.addEventListener?.('change',()=>{if(preference()==='system')apply();});
 })();
