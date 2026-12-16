@@ -55,8 +55,8 @@ const templates={
  'documents':{title:'Document name',file:''},
  'custom':{id:'new-section',label:'New section',tag:'Portfolio',color:'cream',headline:'New section headline',text:'Description',image:'',linkText:'Open',linkUrl:''}
 };
-function token(){return sessionStorage.getItem(TOKEN_KEY)||''}
-async function api(path,options={}){const headers=new Headers(options.headers||{});if(token())headers.set('Authorization','Bearer '+token());const r=await fetch(API+path,{...options,headers,credentials:'include',cache:'no-store'});let j={};try{j=await r.json()}catch(_){}if(!r.ok){if(r.status===401&&path!=='/api/login'){sessionStorage.removeItem(TOKEN_KEY);location.replace('login.html')}throw new Error(j.error||(r.status===401?'Please sign in again.':'Request failed ('+r.status+')'))}return j}
+function token(){return ''}
+async function api(path,options={}){const headers=new Headers(options.headers||{});const r=await fetch(API+path,{...options,headers,credentials:'include',cache:'no-store'});let j={};try{j=await r.json()}catch(_){}if(!r.ok){if(r.status===401&&path!=='/api/login'){location.replace('login.html')}throw new Error(j.error||(r.status===401?'Please sign in again.':'Request failed ('+r.status+')'))}return j}
 function say(t,k=''){status.textContent=t;status.className=k}
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function getAt(path){return path.reduce((v,k)=>v[k],data)}
@@ -120,7 +120,7 @@ function buildNav(){
 }
 async function save(){const buttons=[$('saveTop')];buttons.forEach(b=>b.disabled=true);say('Saving changes…');try{await api('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:data})});say('Saved successfully. Your live portfolio is updated.','ok')}catch(e){say(e.message,'err')}finally{buttons.forEach(b=>b.disabled=false)}}
 async function load(){
- const me=await api('/api/me');if(!me.user){sessionStorage.removeItem(TOKEN_KEY);location.href='login.html';return}
+ const me=await api('/api/me');if(!me.user){location.href='login.html';return}
  $('who').textContent='Signed in as '+me.user.name+' · '+me.user.email;
  const result=await api('/api/content');
  if(result.initialized&&result.content){data=result.content;say('Saved content loaded.','ok')}
@@ -133,7 +133,7 @@ async function load(){
 }
 async function analytics(){try{const a=await api('/api/analytics');$('totalViews').textContent=a.totalViews30Days??0;$('analyticsList').textContent=(a.daily||[]).slice(0,20).map(x=>x.day+' · '+x.section+' · '+x.views+' views').join('  |  ')||'No views recorded yet.'}catch(e){$('analyticsList').textContent=e.message}}
 $('saveTop').onclick=save;$('expand').onclick=()=>{collapsed=false;editor.querySelectorAll('details').forEach(x=>x.open=true)};$('collapse').onclick=()=>{collapsed=true;editor.querySelectorAll('details').forEach(x=>x.open=false)};
-$('logout').onclick=async()=>{const t=token();sessionStorage.removeItem(TOKEN_KEY);try{await fetch(API+'/api/logout',{method:'POST',headers:t?{'Authorization':'Bearer '+t}:{},credentials:'include'})}catch(_){}location.href='login.html'};
+$('logout').onclick=async()=>{try{await fetch(API+'/api/logout',{method:'POST',credentials:'include'})}catch(_){}location.href='login.html'};
 load().catch(e=>{say(e.message,'err');if(/session|sign in|unauthorized/i.test(e.message)){sessionStorage.removeItem(TOKEN_KEY);location.href='login.html'}});
 })();
 </script></body></html>
