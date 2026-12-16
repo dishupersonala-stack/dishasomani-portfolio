@@ -131,13 +131,14 @@ textarea{min-height:130px;resize:vertical}
 .art .body{flex:1}
 @media print{.dlg{box-shadow:none;max-height:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.like svg,.dots i{transition:none}}
- .admin-access{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;margin-top:8px;color:var(--muted);font:11px 'Space Mono',monospace;letter-spacing:.08em;text-decoration:none;opacity:.62;border:1px solid transparent;transition:opacity .2s,border-color .2s}.admin-access:hover,.admin-access:focus-visible{opacity:1;border-color:var(--ink);color:var(--ink)}
+ .page-links{max-width:900px;margin:0 auto 12px;padding:0 22px;display:flex;gap:14px;flex-wrap:wrap;font:12px 'Space Mono',monospace;letter-spacing:.04em}.page-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}.page-links a:hover{color:var(--ink);border-color:var(--ink)}.policy-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font:11px 'Space Mono',monospace}.policy-links a{color:var(--muted);text-decoration:none}.policy-links a:hover{color:var(--ink)}.admin-access{align-self:flex-end;display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;margin-top:8px;color:var(--muted);font:11px 'Space Mono',monospace;letter-spacing:.08em;text-decoration:none;opacity:.62;border:1px solid transparent;transition:opacity .2s,border-color .2s}.admin-access:hover,.admin-access:focus-visible{opacity:1;border-color:var(--ink);color:var(--ink)}
 </style>
 
 
 </head>
 <body>
 <a class="skip" href="#feed">Skip to the posts</a>
+<nav class="page-links" aria-label="Portfolio pages"><a href="./">Portfolio</a><a href="about.html">About</a><a href="writings.html">Writings</a><a href="feed.html">The Feed</a><a href="policies.html">Terms & policies</a></nav>
 <nav class="mode-switch" aria-label="Choose portfolio area">
   <button type="button" id="creative-mode" aria-pressed="true">✦ Creative &amp; Business</button>
   <button type="button" id="legal-mode" aria-pressed="false">§ Law &amp; Legal</button>
@@ -164,6 +165,7 @@ textarea{min-height:130px;resize:vertical}
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
       <span class="foot mono">Disha Somani / Kolkata / 2026</span>
+      <div class="policy-links"><a href="policies.html#terms">Terms & Conditions</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#community">Community Guidelines</a><a href="about.html">About this portfolio</a></div>
       <a class="admin-access" href="admin/login.html" aria-label="Private admin sign in">Admin access ↗</a>
     </section>
   </main>
