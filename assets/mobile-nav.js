@@ -1,7 +1,7 @@
 (function(){
  const API='https://dark-mud-185b.dishupersonala.workers.dev';
  const TOKEN='disha_portfolio_admin_token';
- const links=[['Home','home.html'],['Portfolio','./'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['Instagram','https://www.instagram.com/_dishaa__25_/'],['About','about.html'],['Terms & policies','policies.html']];
+ const links=[['Home','home.html'],['Portfolio','./'],['About','about.html'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['Instagram ↗','https://www.instagram.com/_dishaa__25_/'],['Terms & policies','policies.html']];
  function init(){
   let nav=document.querySelector('nav.page-links')||document.querySelector('body>header nav')||document.querySelector('header nav');
   if(!nav)return;
