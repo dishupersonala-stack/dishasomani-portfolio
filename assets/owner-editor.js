@@ -57,11 +57,11 @@ const st=document.createElement('style');st.textContent=`
 .owner-edit-mode [contenteditable=true]{outline:2px solid #A8D8CC;background:#FFFDF5;color:#17211F!important;border-radius:3px;min-width:2em}
 .owner-draft-notes{margin:20px 0 28px;padding:20px;border:1px solid var(--ds-line,#ddd);border-radius:18px;background:var(--ds-sand,#f3ede4);color:var(--ds-ink,#222)}.owner-draft-notes h2{margin-top:0}.owner-draft-card{padding:16px 0;border-top:1px solid var(--ds-line,#ddd)}.owner-draft-tag{font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--ds-accent,#648e86)}.owner-draft-body{white-space:pre-wrap}.owner-draft-actions{display:flex;gap:8px;flex-wrap:wrap}.owner-draft-actions button{border:1px solid #648e86;border-radius:8px;padding:9px 12px;background:#dcebe5;color:#18312c;font-weight:700}.owner-draft-actions .owner-draft-remove{background:transparent;color:inherit;border-color:var(--ds-line,#aaa)}.owner-added-content{margin:28px 0;display:grid;gap:14px}.owner-added-card{padding:20px;border:1px solid var(--ds-line,#ddd);border-radius:16px;background:var(--ds-surface,#fff);color:var(--ds-ink,#222)}.owner-added-card img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:12px}.owner-added-card h2{margin-top:0}.owner-block-delete{display:none}.owner-edit-mode .owner-block-delete{display:inline-flex;margin-top:10px;background:#f5e5e3;color:#632f2d;border:1px solid #d5aaa5;border-radius:8px;padding:8px 10px}
 @media(max-width:600px){.owner-bar{left:8px;right:8px;bottom:8px;gap:7px}.owner-bar .status{flex-basis:100%;order:2}.owner-bar button{padding:9px 10px;font-size:12px}}
-`;document.head.appendChild(st);
-})();
-/* Keep owner editing controls usable above mobile browser chrome. */
+
 .owner-bar{max-height:min(42vh,260px);overflow:auto;overscroll-behavior:contain}
 .owner-bar button{min-height:42px}
 .owner-edit-mode [data-owner-key]{cursor:text}
 .owner-edit-mode [data-owner-key]:focus{outline:2px solid #A8D8CC!important;outline-offset:4px}
 .owner-launch:focus-visible,.owner-bar button:focus-visible,.owner-pencil:focus-visible{outline:3px solid #F4C96B;outline-offset:3px}
+`;document.head.appendChild(st);
+})();
