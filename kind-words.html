@@ -3,5 +3,5 @@
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{const items=(d.praise||[]).filter(x=>x.type==='image'&&x.src);const root=document.getElementById('items');root.innerHTML=items.length?items.map(x=>'<article class="card"><img loading="lazy" src="'+esc(x.src)+'" alt="'+esc(x.alt||'Appreciation screenshot')+'"><p>'+esc(x.caption)+'</p></article>').join(''):'<div class="empty">No testimonials have been added yet. Add your screenshots in the owner workspace when ready.</div>'}).catch(()=>document.getElementById('items').textContent='Could not load the testimonial collection.');
 </script><script src="assets/theme.js"></script><script src="assets/mobile-nav.js"></script>
-<script src="assets/owner-editor.js?v=20261220-3"></script>
+<script src="assets/owner-editor.js?v=20261220-4"></script>
 </body></html>
