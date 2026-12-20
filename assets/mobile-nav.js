@@ -1,11 +1,12 @@
 (function(){
  const API='https://dark-mud-185b.dishupersonala.workers.dev';
  const TOKEN='disha_portfolio_admin_token';
- const links=[['Home','home.html'],['Portfolio','./'],['About','about.html'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['Instagram ↗','https://www.instagram.com/_dishaa__25_/'],['Terms & policies','policies.html']];
+ const links=[['Home','home.html'],['Portfolio','./'],['About','about.html'],['Writings','writings.html'],['The Feed','feed.html'],['Kind Words','kind-words.html'],['Journey','journey.html'],['Newsletter','newsletter.html'],['Download CV','docs/Disha-Somani-CV.pdf'],['Terms & policies','policies.html']];
  function init(){
   let nav=document.querySelector('nav.page-links')||document.querySelector('body>header nav')||document.querySelector('header nav');
   if(!nav)return;
   nav.classList.add('page-links');
+  nav.querySelectorAll('a[href*="instagram.com"]').forEach(a=>a.remove());
   const header=nav.closest('header')||document.createElement('header');
   if(!nav.closest('header')){header.className='ds-site-header';nav.parentNode.insertBefore(header,nav);header.appendChild(nav);}
   header.classList.add('ds-site-header');
