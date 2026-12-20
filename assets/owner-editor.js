@@ -45,7 +45,8 @@ function init(){const fallback=window.SITE||{};Promise.all([fetch(API+'/api/cont
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 const st=document.createElement('style');st.textContent=`
 #owner-tools{display:none!important}
-.owner-launch{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:9998;background:#315B50;color:#fff;border:1px solid #A8D8CC;border-radius:999px;padding:12px 16px;font-weight:750;box-shadow:0 3px 18px #0004;cursor:pointer}
+.owner-launch{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:9998;display:inline-grid;place-items:center;min-width:52px;min-height:52px;background:#315B50;color:#fff;border:1px solid #A8D8CC;border-radius:16px;padding:0 14px;font-weight:750;box-shadow:0 3px 18px #0004;cursor:pointer;white-space:nowrap}.owner-launch::before{content:'✎';font-size:22px;line-height:1}.owner-launch{font-size:13px}
+@media(max-width:600px){.owner-launch{width:52px;height:52px;padding:0;font-size:0;border-radius:15px}.owner-launch::before{font-size:23px}}
 .owner-bar{position:fixed;z-index:10000;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px;background:#172126;color:#F7F7F2;border:1px solid #A8D8CC;border-radius:14px;box-shadow:0 5px 30px #0008;font:13px system-ui}
 .owner-bar b{color:#BDE0D6;letter-spacing:.08em}.owner-bar .status{flex:1;min-width:180px;color:#E0E9E5}
 .owner-bar button{border:1px solid #8DB9AE;border-radius:9px;padding:10px 12px;background:#D8EAE4;color:#172A26;font-weight:750;cursor:pointer}
