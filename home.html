@@ -4,5 +4,5 @@
 (function(){const root=document.getElementById('home-latest');if(!root)return;const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{const items=(d.articles||[]).slice(0,3);root.innerHTML=items.length?items.map(a=>'<a class="latest-card" href="'+(a.url?esc(a.url):'writings.html')+'" '+(a.url?'target="_blank" rel="noopener"':'')+'><span class="date">'+esc(a.date||'Selected writing')+' · '+esc(a.tag||'Article')+'</span><b>'+esc(a.headline||a.title||'Untitled')+'</b><p>'+esc(a.text||'')+'</p><span class="eyebrow">Read ↗</span></a>').join(''):'<p class="muted">New writing will appear here.</p>';}).catch(()=>{root.textContent='Selected writing could not be loaded.';});})();
 </script><script src="assets/theme.js"></script>
 <script src="assets/mobile-nav.js"></script>
-<script src="assets/owner-editor.js"></script>
+<script src="assets/owner-editor.js?v=20261220-3"></script>
 </body></html>
