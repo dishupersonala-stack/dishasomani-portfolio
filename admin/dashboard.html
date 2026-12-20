@@ -39,7 +39,9 @@ const sections=[
  ['agreements','Contracts & agreements','Add sample agreements and supporting links.'],
  ['learning','Learning & certifications','Courses, credentials and current learning.'],
  ['writing','Personal writing','Your Substack headline, link and description.'],
- ['documents','CV & documents','Add public links to your CV and writing samples.'],
+ ['documents','CV & documents','Manage writing samples and supporting documents.'],
+ ['discovery','Discovery boards','Create and remove focused boards for legal, corporate, learning and other work.'],
+ ['daily','Daily feed','Publish a short public note to The Feed under your name.'],
  ['custom','Custom sections','Create additional portfolio cards.'],
  ['settings','Site settings','Section order, contact integrations and supporting settings.']
 ];
@@ -55,6 +57,7 @@ const templates={
  'agreements.items':{title:'Sample agreement',url:'',file:''},
  'learning.items':{name:'Course or certification',by:'Provider',when:'',status:'In progress'},
  'documents':{title:'Document name',file:''},
+ 'discovery':{title:'New discovery board',category:'Learning',description:'',items:[]},
  'custom':{id:'new-section',label:'New section',tag:'Portfolio',color:'cream',headline:'New section headline',text:'Description',image:'',linkText:'Open',linkUrl:''}
 };
 function token(){return localStorage.getItem(TOKEN_KEY)||''}
@@ -73,7 +76,15 @@ function field(label,value,path,wide=false){
  else if(typeof value==='string' && (value.length>100 || /text|about|description|quote|full|headline|intro|tagline|what|extra/i.test(String(path[path.length-1])))){input=document.createElement('textarea');input.value=value;input.oninput=()=>setAt(path,input.value)}
  else{input=document.createElement('input');input.type='text';input.value=value??'';input.oninput=()=>setAt(path,input.value)}
  if(/url|photo|image|src|file/i.test(String(path[path.length-1]))){input.placeholder='Paste a publicly accessible https:// link';}
- box.append(input);return box;
+ box.append(input);
+ if(/url|photo|image|src|file/i.test(String(path[path.length-1]))){
+  const upload=document.createElement('label');upload.className='small';upload.style.cssText='display:inline-flex;align-items:center;gap:7px;margin-top:7px;cursor:pointer;width:max-content;border:1px solid var(--blue);border-radius:8px;padding:8px 11px;background:var(--soft);color:var(--ink);font-weight:700';
+  upload.textContent='Choose from Photos / Files';
+  const picker=document.createElement('input');picker.type='file';picker.accept='image/*';picker.style.display='none';
+  picker.onchange=async()=>{const f=picker.files&&picker.files[0];if(!f)return;try{say('Preparing photo…');const url=await uploadImage(f);input.value=url;setAt(path,url);say('Photo uploaded. Save changes to publish it.','ok');}catch(e){say(e.message,'err')}finally{picker.value=''}};
+  upload.append(picker);box.append(upload);
+ }
+ return box;
 }
 function renderValue(value,path,label,container){
  if(Array.isArray(value)){
@@ -104,7 +115,22 @@ function renderValue(value,path,label,container){
  }
  container.append(field(label,value,path,true));
 }
+async function uploadImage(file){
+ if(!file.type.startsWith('image/'))throw Error('Choose an image from Photos or Files.');
+ const data=await new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,1800/Math.max(im.width,im.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(im.width*s));canvas.height=Math.max(1,Math.round(im.height*s));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);URL.revokeObjectURL(u);let q=.84,d=canvas.toDataURL('image/jpeg',q);while(d.length>620000&&q>.48){q-=.08;d=canvas.toDataURL('image/jpeg',q)}if(d.length>650000)return reject(Error('That image is too large. Choose a smaller photo.'));resolve(d)};im.onerror=()=>reject(Error('Could not read this image.'));im.src=u});
+ const headers=new Headers({'Content-Type':'application/json'});if(token())headers.set('Authorization','Bearer '+token());
+ const r=await fetch(API+'/api/media',{method:'POST',credentials:'include',headers,body:JSON.stringify({name:file.name||'Portfolio photo',mime:'image/jpeg',dataUrl:data})});const d=await r.json();if(!r.ok)throw Error(d.error||'Photo upload failed.');return d.url;
+}
+function renderDaily(){
+ const box=document.createElement('div');box.className='group';
+ const intro=document.createElement('p');intro.className='section-note';intro.textContent='A small public notebook connected to your portfolio. These notes are published to The Feed, not inserted as fake comments or testimonials.';box.append(intro);
+ const title=document.createElement('label');title.className='field';title.textContent='Note';const input=document.createElement('textarea');input.placeholder='A thought, observation or short paragraph…';input.maxLength=1200;input.style.cssText='width:100%;min-height:140px;padding:12px;border:1px solid #cbd3dd;border-radius:8px;font:inherit';title.append(input);box.append(title);
+ const count=document.createElement('p');count.className='hint';count.textContent='0 / 1,200 characters';input.oninput=()=>count.textContent=input.value.length+' / 1,200 characters';box.append(count);
+ const publish=document.createElement('button');publish.className='primary';publish.textContent='Publish to The Feed';publish.onclick=async()=>{const body=input.value.trim();if(!body)return say('Write a note first.','err');publish.disabled=true;say('Publishing note…');try{await api('/api/admin/feed/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body})});input.value='';count.textContent='0 / 1,200 characters';say('Your note is live on The Feed.','ok')}catch(e){say(e.message,'err')}finally{publish.disabled=false}};box.append(publish);
+ const help=document.createElement('p');help.className='hint';help.textContent='To remove or hide a published note, open Community desk → Posts. Your public Feed keeps the note and its comments together.';box.append(help);editor.append(box);
+}
 function render(){
+ if(active==='daily'){ $('sectionTitle').textContent='Daily feed';$('sectionHelp').textContent='Write and publish a short note to The Feed.';editor.replaceChildren();renderDaily();return; }
  $('sectionTitle').textContent=sections.find(x=>x[0]===active)?.[1]||active;
  $('sectionHelp').textContent=sections.find(x=>x[0]===active)?.[2]||'Edit this section of your portfolio.';
  editor.replaceChildren();
