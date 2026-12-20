@@ -75,7 +75,7 @@ function field(label,value,path,wide=false){
  else if(typeof value==='number'){input=document.createElement('input');input.type='number';input.value=value;input.oninput=()=>setAt(path,input.value===''?0:Number(input.value))}
  else if(typeof value==='string' && (value.length>100 || /text|about|description|quote|full|headline|intro|tagline|what|extra/i.test(String(path[path.length-1])))){input=document.createElement('textarea');input.value=value;input.oninput=()=>setAt(path,input.value)}
  else{input=document.createElement('input');input.type='text';input.value=value??'';input.oninput=()=>setAt(path,input.value)}
- if(/url|photo|image|src|file/i.test(String(path[path.length-1]))){input.placeholder='Paste a publicly accessible https:// link';}
+ if(/photo|image|src/i.test(String(path[path.length-1]))){input.placeholder='Paste a publicly accessible https:// link';}
  box.append(input);
  if(/url|photo|image|src|file/i.test(String(path[path.length-1]))){
   const upload=document.createElement('label');upload.className='small';upload.style.cssText='display:inline-flex;align-items:center;gap:7px;margin-top:7px;cursor:pointer;width:max-content;border:1px solid var(--blue);border-radius:8px;padding:8px 11px;background:var(--soft);color:var(--ink);font-weight:700';
