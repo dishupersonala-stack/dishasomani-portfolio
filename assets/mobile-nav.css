@@ -42,3 +42,36 @@
 .ds-site-header>.ds-menu-button{grid-column:3;grid-row:1;justify-self:end;order:initial!important;width:48px;height:48px;min-width:48px;min-height:48px}
 .ds-site-header nav{grid-column:1/-1}
 @media(max-width:520px){.ds-site-header{padding:10px 14px!important;gap:8px!important}.ds-site-header>.ds-theme-toggle{padding:9px 11px!important;font-size:12px!important}.ds-site-header>.ds-menu-button{width:46px;height:46px;min-width:46px;min-height:46px}}
+
+
+/* Navigation drawer repair: single column, proper stacking and readable surface. */
+.ds-site-header{position:relative!important;z-index:1300!important}
+.ds-site-header nav,.ds-site-header nav.ds-open{
+ box-sizing:border-box!important;display:none!important;position:fixed!important;z-index:1302!important;
+ inset:0 auto 0 0!important;width:min(86vw,380px)!important;max-width:380px!important;
+ height:100vh!important;height:100dvh!important;margin:0!important;
+ padding:88px 22px max(30px,env(safe-area-inset-bottom))!important;
+ flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ background:var(--ds-surface,#fff)!important;color:var(--ds-ink,#202020)!important;
+}
+.ds-site-header nav.ds-open{display:flex!important}
+.ds-site-header nav>a,.ds-site-header nav>.ds-account-block{
+ position:static!important;display:block!important;box-sizing:border-box!important;
+ flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ float:none!important;transform:none!important;
+}
+.ds-site-header nav>a{padding:15px 5px!important;margin:0!important;white-space:normal!important}
+.ds-site-header nav>.ds-account-block{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ margin:22px 0 0!important;padding:20px 0 0!important;
+}
+.ds-menu-overlay.ds-visible{display:block!important;position:fixed!important;inset:0!important;z-index:1290!important;background:rgba(10,14,17,.62)!important}
+.ds-site-header nav a[href*="instagram.com"]{display:none!important}
+:root[data-ds-theme="dark"] .ds-site-header nav{
+ background:#20282D!important;color:#F3F1EA!important;border-right:1px solid #526168!important;box-shadow:18px 0 50px #0008!important;
+}
+:root[data-ds-theme="dark"] .ds-site-header nav a{color:#F3F1EA!important;border-color:#465257!important}
+:root[data-ds-theme="dark"] .ds-site-header nav .ds-account-heading{color:#C5D0CC!important}
+:root[data-ds-theme="dark"] .ds-site-header nav .ds-account-action{background:#5B827B!important;color:#fff!important;border-color:#83B5A9!important}
+:root[data-ds-theme="dark"] .ds-site-header nav .ds-account-signout{background:#293338!important;color:#F3F1EA!important}
