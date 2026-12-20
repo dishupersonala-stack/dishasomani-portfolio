@@ -210,3 +210,26 @@ body[data-ds-section="home"] .tile:nth-child(6n){background:var(--ds-sky)}
 .social-link.social-instagram .social-mark{background:linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7);color:#fff}
 :root[data-ds-theme="dark"] .social-link.social-linkedin .social-mark{background:#0A66C2;color:#fff}
 :root[data-ds-theme="dark"] .social-link.social-substack .social-mark{background:#F36B35;color:#fff}
+
+/* High-contrast dark palette across every page. */
+:root[data-ds-theme="dark"]{
+ --ds-ink:#F5F7F3;--ds-paper:#171D20;--ds-surface:#252E33;--ds-muted:#C7D0CD;--ds-line:#526066;
+ --ds-aqua:#263B36;--ds-blue:#293541;--ds-sand:#39332D;--ds-lavender:#342F40;--ds-rose:#3B3035;--ds-sky:#293940;
+}
+:root[data-ds-theme="dark"] body{background:var(--ds-paper)!important;color:var(--ds-ink)!important}
+:root[data-ds-theme="dark"] h1,:root[data-ds-theme="dark"] h2,:root[data-ds-theme="dark"] h3,:root[data-ds-theme="dark"] h4,
+:root[data-ds-theme="dark"] strong,:root[data-ds-theme="dark"] b,:root[data-ds-theme="dark"] label{color:#F5F7F3}
+:root[data-ds-theme="dark"] p,:root[data-ds-theme="dark"] li,:root[data-ds-theme="dark"] .lead,:root[data-ds-theme="dark"] .muted{color:#C7D0CD}
+:root[data-ds-theme="dark"] .ds-menu-button{background:#263238!important;color:#F5F7F3!important;border-color:#718087!important}
+:root[data-ds-theme="dark"] .ds-theme-toggle{background:#263238!important;color:#F5F7F3!important;border-color:#718087!important}
+:root[data-ds-theme="dark"] .ds-site-header nav{background:#20292D!important;color:#F5F7F3!important;border-right:1px solid #526066!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a{color:#F5F7F3!important;border-color:#46545A!important}
+:root[data-ds-theme="dark"] .ds-site-header nav a[aria-current=page]{color:#fff!important;border-left-color:#A8D8CC!important}
+:root[data-ds-theme="dark"] .ds-account-heading{color:#D2DAD7!important}
+:root[data-ds-theme="dark"] .ds-account-action{background:#5B827B!important;color:#fff!important;border-color:#91C4B7!important}
+:root[data-ds-theme="dark"] .ds-account-signout{background:#303B40!important;color:#F5F7F3!important}
+:root[data-ds-theme="dark"] .card,:root[data-ds-theme="dark"] .panel,:root[data-ds-theme="dark"] .post,:root[data-ds-theme="dark"] .item{background:#252E33!important;color:#F5F7F3!important;border-color:#526066!important}
+:root[data-ds-theme="dark"] input,:root[data-ds-theme="dark"] textarea,:root[data-ds-theme="dark"] select{background:#20292D!important;color:#F5F7F3!important;border-color:#718087!important}
+:root[data-ds-theme="dark"] input::placeholder,:root[data-ds-theme="dark"] textarea::placeholder{color:#AEBBB6!important}
+:root[data-ds-theme="dark"] a{color:#A8D8CC}
+:root[data-ds-theme="dark"] a:hover{color:#E3F4EE}
