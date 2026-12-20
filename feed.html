@@ -37,6 +37,6 @@ $('posts').addEventListener('submit',async e=>{if(!e.target.matches('.comment-fo
 (async()=>{const adminToken=localStorage.getItem('disha_portfolio_admin_token')||'';if(!adminToken)return;try{const check=await fetch(API+'/api/me',{headers:{Authorization:'Bearer '+adminToken},credentials:'include',cache:'no-store'});if(!check.ok)return;const data=await check.json();if(!data.user)return;$('ownerNote').hidden=false;$('ownerNoteForm').onsubmit=async e=>{e.preventDefault();$('ownerNoteStatus').textContent='Publishing…';try{const r=await fetch(API+'/api/admin/feed/posts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+adminToken},credentials:'include',body:JSON.stringify({body:$('ownerNoteBody').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not publish note.');$('ownerNoteForm').reset();$('ownerNoteStatus').textContent='Your note is live on The Feed.';refresh();}catch(err){$('ownerNoteStatus').textContent=err.message;}};}catch(e){}})();
 (async()=>{if(token()){try{const d=await call('/api/reader/me');setReader(d.reader)}catch{localStorage.removeItem(KEY)}}setupGoogle();refresh()})();
 </script><script src="assets/theme.js"></script>
-<script src="assets/mobile-nav.js"></script>
+<script src="assets/mobile-nav.js?v=20261220-2"></script>
 <script src="assets/owner-editor.js?v=20261220-7"></script>
 </body></html>
