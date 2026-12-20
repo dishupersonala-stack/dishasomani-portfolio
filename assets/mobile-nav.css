@@ -34,3 +34,11 @@
 .ds-site-header{position:relative;z-index:1100}
 .ds-site-header nav{overscroll-behavior:contain}
 .ds-site-header nav a[href*="instagram.com"]{background:#F8EDF3;color:#8C4169;border:1px solid #E8C7D9;border-radius:12px}
+
+/* Final mobile header alignment: brand left, theme control, hamburger in the far corner. */
+.ds-site-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;justify-content:initial!important;gap:10px!important;width:100%;padding:12px 18px!important;min-height:68px}
+.ds-site-header>.ds-brand{grid-column:1;grid-row:1;justify-self:start;order:initial!important}
+.ds-site-header>.ds-theme-toggle{grid-column:2;grid-row:1;justify-self:end;order:initial!important}
+.ds-site-header>.ds-menu-button{grid-column:3;grid-row:1;justify-self:end;order:initial!important;width:48px;height:48px;min-width:48px;min-height:48px}
+.ds-site-header nav{grid-column:1/-1}
+@media(max-width:520px){.ds-site-header{padding:10px 14px!important;gap:8px!important}.ds-site-header>.ds-theme-toggle{padding:9px 11px!important;font-size:12px!important}.ds-site-header>.ds-menu-button{width:46px;height:46px;min-width:46px;min-height:46px}}
