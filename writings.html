@@ -12,6 +12,6 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 (async()=>{try{const cfg=await call('/api/auth/config');if(!cfg.googleClientId){$('request').hidden=true;const note=document.createElement('p');note.className='small muted';note.textContent='Article submissions will open soon. You can still read the published work and explore The Feed.';$('request').insertAdjacentElement('afterend',note);}}catch(_){}})();
 $('request').onsubmit=async e=>{e.preventDefault();$('status').textContent='Sending…';try{await call('/api/articles/request',{method:'POST',body:JSON.stringify({title:$('title').value,pitch:$('pitch').value})});$('request').reset();$('status').textContent='Your idea has been sent for review.'}catch(e){$('status').textContent=e.message+' If you are not signed in, join The Feed first.'}};
 </script><script src="assets/theme.js"></script>
-<script src="assets/mobile-nav.js"></script>
+<script src="assets/mobile-nav.js?v=20261220-2"></script>
 <script src="assets/owner-editor.js?v=20261220-7"></script>
 </body></html>
